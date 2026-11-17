@@ -6,6 +6,8 @@ Interactive explainers on data and AI platform topics, published with GitHub Pag
 
 | Guide | Link |
 |---|---|
+| OneLake at a glance (visual tour) | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake-at-a-glance/) |
+| OneLake: an interactive guide | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake/) |
 | Fabric data agent tool in Foundry is retiring: your options | [Open](https://amruthasatishkumar.github.io/data-ai-guides/fabric-foundry-data-agent-migration/) |
 | Use Claude to design data cleaning for a Fabric lakehouse | [Open](https://amruthasatishkumar.github.io/data-ai-guides/claude-fabric-lakehouse-cleaning/) |
 | Fabric data agent to Claude via MCP: a governed reference architecture | [Open](https://amruthasatishkumar.github.io/data-ai-guides/fabric-data-agent-to-claude-mcp/) |
