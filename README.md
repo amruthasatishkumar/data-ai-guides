@@ -6,6 +6,7 @@ Interactive explainers on data and AI platform topics, published with GitHub Pag
 
 | Guide | Link |
 |---|---|
+| Microsoft Ignite 2026: every announcement, sorted | [Open](https://amruthasatishkumar.github.io/data-ai-guides/ignite-2026-announcements/) |
 | OneLake at a glance (visual tour) | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake-at-a-glance/) |
 | OneLake: an interactive guide | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake/) |
 | Fabric data agent tool in Foundry is retiring: your options | [Open](https://amruthasatishkumar.github.io/data-ai-guides/fabric-foundry-data-agent-migration/) |

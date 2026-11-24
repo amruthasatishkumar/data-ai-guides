@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Ignite 2026: every announcement, sorted | Data &amp; AI Guides</title>
+<meta name="description" content="An interactive, searchable map of the Microsoft Ignite 2026 announcements, grouped by area with release status for each.">
+<style>
+  :root {
+    --bg:#f4f7fa; --surface:#ffffff; --surface2:#f8fafc; --ink:#1b2430; --muted:#5b6676; --line:#dbe3ec;
+    --navy:#12355b; --teal:#0f766e; --focus:#2563eb; --shadow:0 8px 22px rgba(18,53,91,.10);
+    --ga:#15803d; --ga-bg:#e7f6ec; --pre:#a15c07; --pre-bg:#fdf1de; --lim:#6d28d9; --lim-bg:#f1eafd;
+    --fr:#0369a1; --fr-bg:#e3f1fb; --ann:#475569; --ann-bg:#eef1f5;
+  }
+  html[data-theme="dark"] {
+    --bg:#0f1621; --surface:#172231; --surface2:#1c2a3c; --ink:#e6edf5; --muted:#a3b1c2; --line:#2b3b50;
+    --navy:#9cc7f5; --teal:#5fd3c4; --shadow:0 8px 22px rgba(0,0,0,.35);
+    --ga:#6ee7a0; --ga-bg:#173527; --pre:#f6c36b; --pre-bg:#3a2c12; --lim:#c4a7ff; --lim-bg:#2c2247;
+    --fr:#7cc6f2; --fr-bg:#13304a; --ann:#c3cedb; --ann-bg:#263446;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",Aptos,Arial,sans-serif; line-height:1.55; }
+  a { color:var(--navy); }
+  button, input, select { font:inherit; color:inherit; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  .skip { position:absolute; left:-999px; top:8px; background:#fff; color:#000; padding:8px 12px; border-radius:6px; z-index:50; }
+  .skip:focus { left:12px; }
+
+  .hero { background:linear-gradient(120deg,#0b2440 0%,#12355b 50%,#0f5a63 100%); color:#fff; padding:34px 0 30px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%; border:2px solid rgba(127,214,205,.25); box-shadow:0 0 0 50px rgba(127,214,205,.06), 0 0 0 110px rgba(127,214,205,.04); pointer-events:none; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+  .topbar a { color:#bfe3ff; font-size:14px; text-decoration:none; }
+  .topbar a:hover { text-decoration:underline; }
+  .theme-btn { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:20px; padding:5px 12px; cursor:pointer; font-size:13px; }
+  .eyebrow { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:#7fd6cd; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:40px; line-height:1.15; margin:8px 0 10px; max-width:820px; }
+  .lede { color:#d5e3f2; max-width:760px; margin:0; font-size:17px; }
+  .stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:24px; position:relative; z-index:1; }
+  .stat { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:10px; padding:12px 14px; text-align:left; cursor:pointer; color:#fff; transition:background .15s, transform .15s; }
+  .stat:hover { background:rgba(255,255,255,.15); transform:translateY(-1px); }
+  .stat b { display:block; font-size:28px; line-height:1.1; font-family:Georgia,serif; }
+  .stat span { font-size:12.5px; color:#cfe0f1; }
+  .disclaimer { margin-top:18px; max-width:900px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); border-left:4px solid #ffd58a; border-radius:8px; padding:10px 14px; font-size:13.5px; color:#e6eef7; position:relative; z-index:1; }
+  .disclaimer b { color:#ffd58a; }
+
+  section.block { padding-top:30px; padding-bottom:6px; }
+  h2 { font-family:Georgia,"Times New Roman",serif; font-size:27px; color:var(--navy); margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 16px; max-width:820px; }
+
+  .themes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .theme { text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; cursor:pointer; position:relative; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .theme:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .theme[aria-pressed="true"] { border-color:var(--teal); box-shadow:0 0 0 2px var(--teal) inset; }
+  .theme .num { position:absolute; right:14px; top:12px; font-size:12px; font-weight:700; color:var(--teal); background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:1px 8px; }
+  .theme h3 { margin:0 0 6px; font-size:16.5px; color:var(--navy); padding-right:46px; }
+  .theme p { margin:0; font-size:14px; color:var(--muted); }
+
+  .glance { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .grow { display:grid; grid-template-columns:230px 1fr 44px; gap:12px; align-items:center; padding:7px 6px; border-radius:8px; cursor:pointer; border:0; background:none; width:100%; text-align:left; }
+  .grow:hover, .grow[aria-pressed="true"] { background:var(--surface2); }
+  .gname { font-weight:600; font-size:14.5px; display:flex; align-items:center; gap:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .bar { display:flex; height:16px; border-radius:8px; overflow:hidden; background:var(--surface2); }
+  .bar i { display:block; height:100%; transition:width .6s ease; }
+  .gtot { font-weight:700; text-align:right; font-size:14px; color:var(--muted); }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin:12px 6px 2px; font-size:13px; color:var(--muted); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+
+  .toolbar { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:12px 0 10px; margin-top:22px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .row + .row { margin-top:8px; }
+  .search { flex:1 1 280px; position:relative; }
+  .search input { width:100%; border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:9px 12px 9px 34px; font-size:15px; }
+  .search svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:.55; }
+  .chip { border:1px solid var(--line); background:var(--surface); border-radius:20px; padding:5px 12px; font-size:13px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .chip:hover { border-color:var(--navy); }
+  .chip[aria-pressed="true"] { background:var(--navy); color:var(--bg); border-color:var(--navy); }
+  .chip .c { font-weight:700; opacity:.7; font-size:12px; }
+  .lbl { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:2px; }
+  select { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:5px 8px; font-size:13px; }
+  .tbtn { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:5px 10px; font-size:13px; font-weight:600; cursor:pointer; }
+  .tbtn:hover { border-color:var(--navy); }
+  .tbtn[aria-pressed="true"] { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .result { font-size:13.5px; color:var(--muted); margin:14px 0 4px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .filters-btn { display:none; }
+  .toolbar.stuck .filters-btn { display:inline-block; }
+  .toolbar.stuck:not(.expanded) .row.more { display:none; }
+  .active-theme { background:var(--surface); border:1px solid var(--teal); color:var(--teal); border-radius:20px; padding:2px 6px 2px 10px; font-weight:600; display:none; align-items:center; gap:4px; }
+  .active-theme button { border:0; background:none; cursor:pointer; color:inherit; font-size:15px; line-height:1; padding:0 4px; }
+
+  .group { margin:22px 0 8px; }
+  .ghead { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; border-bottom:2px solid var(--line); padding-bottom:6px; margin-bottom:12px; }
+  .ghead h3 { margin:0; font-size:20px; color:var(--navy); display:flex; align-items:center; gap:9px; }
+  .ghead small { color:var(--muted); font-size:13.5px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--cat,#999); border-radius:10px; padding:14px 15px 12px; display:flex; flex-direction:column; transition:box-shadow .15s; animation:fade .25s ease both; }
+  .card:hover { box-shadow:var(--shadow); }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+  .ctop { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px; }
+  .prod { font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .pill { font-size:11px; font-weight:700; border-radius:12px; padding:2px 9px; white-space:nowrap; }
+  .s-ga { color:var(--ga); background:var(--ga-bg); } .s-preview { color:var(--pre); background:var(--pre-bg); }
+  .s-limited { color:var(--lim); background:var(--lim-bg); } .s-frontier { color:var(--fr); background:var(--fr-bg); }
+  .s-announced { color:var(--ann); background:var(--ann-bg); }
+  .card h4 { margin:0 0 6px; font-size:16.5px; line-height:1.3; }
+  .card p { margin:0 0 8px; font-size:14.2px; }
+  .note { font-size:13px; color:var(--muted); font-style:italic; }
+  .why { background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13.5px; margin:2px 0 10px; }
+  .why b { color:var(--teal); }
+  .cfoot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px dashed var(--line); }
+  .cfoot a { font-size:13px; font-weight:600; text-decoration:none; }
+  .cfoot a:hover { text-decoration:underline; }
+  .pick { font-size:11px; font-weight:700; color:var(--teal); letter-spacing:.04em; }
+  .star { border:1px solid var(--line); background:var(--surface); border-radius:16px; padding:3px 10px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .star[aria-pressed="true"] { background:#fff4d6; border-color:#e0a400; color:#7a5200; }
+  html[data-theme="dark"] .star[aria-pressed="true"] { background:#3d3210; color:#ffd36b; border-color:#a77d10; }
+  mark { background:#fff1a8; color:inherit; border-radius:2px; padding:0 1px; }
+  html[data-theme="dark"] mark { background:#5c4d0d; }
+  .empty { display:none; text-align:center; padding:40px 10px; color:var(--muted); }
+
+  .fab { position:fixed; right:22px; bottom:22px; z-index:30; background:var(--navy); color:var(--bg); border:0; border-radius:26px; padding:11px 18px; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.25); cursor:pointer; }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(420px,100%); background:var(--surface); border-left:1px solid var(--line); box-shadow:-10px 0 30px rgba(0,0,0,.18); z-index:40; transform:translateX(105%); transition:transform .25s ease; display:flex; flex-direction:column; visibility:hidden; }
+  .drawer.open { transform:none; visibility:visible; }
+  .dhead { padding:16px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  .dhead h3 { margin:0; color:var(--navy); }
+  .dbody { padding:12px 18px; overflow:auto; flex:1; }
+  .dbody ol { padding-left:20px; margin:0; }
+  .dbody li { margin-bottom:10px; font-size:14px; }
+  .dbody li small { display:block; color:var(--muted); }
+  .dfoot { padding:12px 18px; border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap; }
+  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:#12355b; color:#fff; padding:9px 16px; border-radius:8px; font-size:14px; opacity:0; transition:all .25s; z-index:60; pointer-events:none; }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+
+  .sources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .src { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:14px; }
+  .src a { font-weight:700; }
+  .defs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+  .def { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; color:var(--muted); }
+  .def .pill { display:inline-block; margin-bottom:6px; }
+  .site-foot { max-width:1180px; margin:34px auto 90px; padding:14px 24px 0; border-top:1px solid var(--line); font:13px/1.55 "Segoe UI",Arial,sans-serif; color:var(--muted); }
+  .faq { display:grid; gap:8px; max-width:900px; }
+  .faq details { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:2px 14px; }
+  .faq summary { cursor:pointer; font-weight:600; padding:10px 0; color:var(--navy); }
+  .faq details[open] summary { border-bottom:1px dashed var(--line); }
+  .faq p { margin:10px 0 12px; font-size:14.5px; }
+  .site-foot a { color:var(--navy); }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  @media (max-width:980px) { .stats { grid-template-columns:repeat(3,1fr); } .themes { grid-template-columns:1fr 1fr; } .defs { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) { h1 { font-size:30px; } .themes, .sources, .defs { grid-template-columns:1fr; } .grow { grid-template-columns:1fr 34px; } .grow .bar { grid-column:1 / -1; grid-row:2; } .stats { grid-template-columns:repeat(2,1fr); } .cards { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+  @media print { .toolbar, .fab, .drawer, .themes, .theme-btn, .star, #glance { display:none !important; } .hero { background:#fff; color:#000; } .hero * { color:#000 !important; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#explorer">Skip to the announcements</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="../">&larr; Data &amp; AI Guides</a>
+      <button class="theme-btn" id="themeBtn" type="button">Dark mode</button>
+    </div>
+    <div class="eyebrow">Microsoft Ignite 2026 &middot; November 17 to 20 &middot; San Francisco and online</div>
+    <h1>Every Ignite 2026 announcement, sorted and searchable</h1>
+    <p class="lede">The announcements from the Book of News and Microsoft's Ignite launch blogs, split into individual updates, grouped into nine areas, and labeled with the release status each source gives. Filter by area or status, search, and build a shortlist to share.</p>
+    <div class="stats" id="stats"></div>
+    <div class="disclaimer" role="note"><b>Disclaimer:</b> This explainer was put together by Amrutha Satishkumar and is shared as is. It summarizes public announcements and is not maintained or updated regularly, so verify details against the linked sources and official documentation before relying on them. It is personal work and is not official guidance from any organization.</div>
+  </div>
+</header>
+
+<main>
+  <section class="block wrap" aria-labelledby="themesTitle">
+    <h2 id="themesTitle">The big themes</h2>
+    <p class="sub">Six storylines run through the announcements. Select one to see every related update in the explorer below.</p>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <section class="block wrap" id="glance" aria-labelledby="glanceTitle">
+    <h2 id="glanceTitle">At a glance</h2>
+    <p class="sub">How many updates landed in each area, and how far along they are. Select an area to filter the explorer.</p>
+    <div class="glance">
+      <div id="glanceRows"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section class="block" id="explorer" aria-labelledby="explorerTitle">
+    <div class="wrap"><h2 id="explorerTitle">Explore the announcements</h2>
+      <p class="sub">Items marked <span class="pick">DATA &amp; AI PICK</span> include a short note on why they matter for data and AI teams. Use <b>Save</b> to add items to your shortlist.</p></div>
+    <div id="tbSentinel" aria-hidden="true"></div>
+    <div class="toolbar" id="toolbar"><div class="wrap">
+      <div class="row">
+        <label class="search"><span class="vh">Search announcements</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search, for example: PostgreSQL, MCP, Fabric IQ, agents" autocomplete="off">
+        </label>
+        <button class="tbtn filters-btn" id="filtersBtn" type="button" aria-expanded="false" aria-controls="catChips statusChips quickChips">Filters</button>
+        <button class="tbtn" id="picksBtn" type="button" aria-pressed="false">Data &amp; AI picks only</button>
+        <label class="lbl" for="groupSel">Group by</label>
+        <select id="groupSel"><option value="cat">Area</option><option value="status">Status</option><option value="none">No grouping</option></select>
+        <button class="tbtn" id="shareBtn" type="button">Copy link to this view</button>
+        <button class="tbtn" id="resetBtn" type="button">Reset</button>
+      </div>
+      <div class="row more" id="roleChips" role="group" aria-label="View as"><span class="lbl">View as</span></div>
+      <div class="row more" id="catChips" role="group" aria-label="Filter by area"><span class="lbl">Area</span></div>
+      <div class="row more" id="statusChips" role="group" aria-label="Filter by status"><span class="lbl">Status</span></div>
+      <div class="row more" id="quickChips" role="group" aria-label="Quick searches"><span class="lbl">Quick search</span></div>
+    </div></div>
+    <div class="wrap">
+      <div class="result"><span id="count" aria-live="polite"></span><span class="active-theme" id="activeTheme"><span id="activeThemeName"></span><button type="button" id="clearTheme" aria-label="Clear theme filter">&times;</button></span></div>
+      <div id="results"></div>
+      <div class="empty" id="empty">No announcements match these filters. Try clearing a filter or the search box.</div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="statusTitle">
+    <h2 id="statusTitle">What the status labels mean</h2>
+    <p class="sub">Labels follow the wording in each source. Where one announcement mixes statuses, it is split into separate items. Where two Microsoft sources differ, the more specific product blog is used. Generally available does not always mean every tenant or region has it yet: Microsoft 365 features roll out in phases, and Azure availability varies by region and cloud.</p>
+    <div class="defs" id="defs"></div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Common questions</h2>
+    <p class="sub">Short answers to questions people tend to ask first. Links filter the explorer to the related announcements.</p>
+    <div class="faq">
+      <details><summary>Does "generally available" mean I can turn it on today?</summary><p>Not always. General availability means the feature is released for production use, but Microsoft 365 features roll out in phases and Azure services arrive region by region. Check the Microsoft 365 Message Center, the Microsoft 365 roadmap or Azure regional availability for your tenant before you plan around a date. Frontier program items need enrollment in that early access program.</p></details>
+      <details><summary>Do I need a new license for Microsoft IQ?</summary><p>No. Microsoft says Microsoft IQ is built on products customers already use, with no new SKU or subscription. Individual capabilities still follow their own product licensing. Fabric IQ in Copilot Chat and Cowork does not consume additional Copilot Credits. <a href="#q=Microsoft%20IQ">See the Microsoft IQ updates</a>.</p></details>
+      <details><summary>What is the difference between Azure HorizonDB and Fabric HorizonDB?</summary><p>Both are PostgreSQL. Azure HorizonDB is a fully managed, generally available service for mission-critical applications. Fabric HorizonDB is a serverless, Fabric-native database in preview that pauses when idle, backs Fabric apps, and can join live data with OneLake analytics in one query. <a href="#q=HorizonDB">See all HorizonDB updates</a>.</p></details>
+      <details><summary>Can our Power BI metrics show up in Copilot, ChatGPT or Claude?</summary><p>Yes, with different statuses. Power BI semantic models and Fabric IQ in Microsoft Copilot are generally available, Fabric IQ in Excel is in preview, and Fabric IQ connectors for ChatGPT and Claude are in preview. Fabric data agents in Copilot are coming soon. <a href="#q=Fabric%20IQ">See the Fabric IQ updates</a>.</p></details>
+      <details><summary>Are preview features supported for production?</summary><p>Previews are for evaluation. Features, pricing and limits can change, and some previews have no service-level agreement. Review the supplemental preview terms for each product, and keep a plan B for anything business critical. <a href="#status=preview">See every public preview</a>.</p></details>
+      <details><summary>How do we keep track of, and control, all the agents people are building?</summary><p>Several announcements work together: Agent 365 for inventory, governance, cost and risk; Entra Agent ID for agent identities; Defender, Intune and Windows for agents running on devices; Purview for data protection; and Global Secure Access for MCP and agent network traffic. <a href="#theme=govern">See the agent governance theme</a>.</p></details>
+      <details><summary>Can we keep data and AI workloads in our own environment?</summary><p>There are more options: Foundry models and agents on your own AKS clusters, AKS Flex nodes on your own servers, DocumentDB on Azure Arc and Azure Local, Windows Server 2028 hybrid AI, and confidential computing. Most of these are in preview. <a href="#theme=infra">See the infrastructure theme</a>.</p></details>
+      <details><summary>Are these available in government clouds?</summary><p>Copilot Cowork is generally available in GCC, with GCC High to follow. For most Azure, Fabric, Foundry and security announcements, the sources describe worldwide availability and do not confirm government cloud timing, so check each service's government cloud documentation. <a href="#q=GCC">See the GCC update</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="srcTitle">
+    <h2 id="srcTitle">Sources</h2>
+    <p class="sub">Every item links to the announcement it came from. The set was drawn from these public Microsoft sources, reviewed on November 24, 2026.</p>
+    <div class="sources">
+      <div class="src"><a href="https://news.microsoft.com/events/ignite/2026/book-of-news/">Microsoft Ignite 2026 Book of News</a><br>Microsoft's official guide to the event's announcements across Azure, Foundry, GitHub, Copilot, Edge, Microsoft IQ, Security and Windows.</div>
+      <div class="src"><a href="https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/microsoft-fabric-is-fueling-frontier-transformation/5422989">Microsoft Fabric is Fueling Frontier Transformation</a><br>The Fabric Updates Blog Ignite post, with Fabric IQ, Fabric apps, Fabric HorizonDB, observability and OneLake updates.</div>
+      <div class="src"><a href="https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/">Introducing the new Microsoft IQ</a><br>The Azure Blog launch post for Microsoft IQ, with Work IQ, Fabric IQ, Foundry IQ, Web IQ and continuous improvement details.</div>
+      <div class="src"><a href="https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/">Microsoft Ignite 2026: What's new in Azure</a><br>The Azure Blog overview of infrastructure, modernization, operations, databases, Fabric apps and Microsoft IQ.</div>
+      <div class="src"><a href="https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/">Copilot at Microsoft Ignite</a><br>The Microsoft Copilot blog post on Home, Office in Copilot, Autopilot, Workspaces, Code, role skills and Agent 365.</div>
+      <div class="src"><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/whats-new-in-copilot-cowork-at-ignite-2026/4572242">What's new in Copilot Cowork at Ignite 2026</a> and <a href="https://techcommunity.microsoft.com/blog/publicsectorblog/copilot-cowork-is-now-generally-available-in-gcc-delegate-multi-step-work-inside/4574184">Cowork in GCC</a><br>Tech Community posts with Cowork release statuses and the government cloud announcement.</div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab" type="button" aria-controls="drawer" aria-expanded="false">My shortlist (<span id="fabCount">0</span>)</button>
+<aside class="drawer" id="drawer" aria-label="My shortlist">
+  <div class="dhead"><h3>My shortlist</h3><button class="tbtn" id="closeDrawer" type="button">Close</button></div>
+  <div class="dbody" id="drawerBody"></div>
+  <div class="dfoot">
+    <button class="tbtn" id="copyList" type="button">Copy as text</button>
+    <button class="tbtn" id="showList" type="button">Show only these</button>
+    <button class="tbtn" id="clearList" type="button">Clear</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="site-foot">
+  <b>Last updated:</b> November 24, 2026. Content checked against the Microsoft Ignite 2026 Book of News and Microsoft's Ignite launch blogs on November 24, 2026.<br>
+  Product features change often, especially in preview. For the latest information, always check the linked announcements and the official product documentation on Microsoft Learn.<br>
+  This is an independent explainer, not official product documentation. <a href="../">More guides</a>
+</footer>
+
+<script>
+const BON = "https://news.microsoft.com/events/ignite/2026/book-of-news/";
+const FAB = "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/microsoft-fabric-is-fueling-frontier-transformation/5422989";
+const MIQ = "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/";
+const AZB = "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/";
+const ITEMS = [
+// Data & analytics
+{ c:"data", p:"Fabric IQ", t:"Semantic views in Fabric IQ", s:"preview", d:"The first semantic layer based on the Apache Ossie open standard. Define governed business metrics and semantics directly where the data lives in OneLake, in an open format built for interoperability.", w:"Brings Power BI style semantic modeling to the wider data estate, so every engine and agent can share the same metric definitions.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric IQ and Power BI semantic models in Microsoft Copilot", s:"ga", d:"Users get answers in Copilot grounded in trusted semantic models and business context. Copilot Chat and Cowork users get Fabric IQ without consuming additional Copilot Credits.", w:"The measures analysts already maintain become the answers people get in Copilot, so numbers match the reports.", u:MIQ, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric data agents in Microsoft Copilot", s:"announced", d:"Fabric data agents are coming to Microsoft Copilot, so users can attach a data agent to a prompt and combine its answer with Work IQ context.", n:"General availability is coming soon, according to the Fabric and Microsoft IQ announcements.", w:"Data agents you have already built and tuned in Fabric become usable where people work every day.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ + Excel", t:"Fabric IQ in Excel with Edit with Copilot", s:"preview", d:"Ask questions of governed semantic models from Excel and create live, Fabric-connected PivotTables.", w:"Brings governed metrics into the tool many finance and operations teams still live in.", u:MIQ, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric IQ connectors for ChatGPT and Claude", s:"preview", d:"Bring insights from Power BI semantic models into ChatGPT and Claude, so a revenue figure there matches the one in your quarterly business review.", w:"Lets organizations that use several AI assistants keep one governed source of business metrics.", u:BON, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ + GitHub Copilot", t:"Fabric IQ ontologies in GitHub Copilot", s:"preview", d:"Gives developers governed business context as they write code, so generated code reflects how the business works.", u:FAB, th:["context","apps"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric IQ MCP", s:"ga", d:"Connect any compatible agent or app to Fabric IQ under your existing Fabric permissions.", w:"A standard, permission-aware way to bring Fabric business context into custom agents and third-party tools.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Data agents and ontologies in Fabric IQ MCP and Skills for Fabric", s:"preview", d:"Fabric IQ MCP and Skills for Fabric now also support Fabric data agents and ontologies.", u:FAB, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"IQ sharing for ontologies", s:"preview", d:"Share Fabric IQ ontologies with customers and partners, so business context crosses company boundaries along with the data. Partners can build an ontology once and share it.", n:"Several partners are building IQ sharing integrations, with availability coming soon.", w:"Software providers can ship business context with their data, so customers do not have to recreate definitions.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Microsoft Fabric", t:"Observability for Fabric data agents and operations agents", s:"preview", d:"Troubleshoot agent issues where you already work: the Azure portal, the Fabric Monitor hub, Foundry observability, or a coding agent through MCP or APIs. Agent traces also land in Workspace Monitoring.", n:"Exporting Fabric data agent insights to Azure Monitor and Application Insights is coming soon.", w:"Production data agents need the same tracing and incident workflow as any other workload before teams can trust them at scale.", u:FAB, k:1, th:["govern","improve"] },
+{ c:"data", p:"OneLake + Salesforce", t:"Share Salesforce Data 360 data into OneLake with zero ETL", s:"preview", d:"Salesforce Data 360 customer data can be shared securely into OneLake with no ETL and no duplication, ready for analytics and AI.", w:"CRM data joins the rest of the estate in OneLake without building and maintaining extract pipelines.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"OneLake + Salesforce", t:"Salesforce Data 360 Data Federation with Fabric OneLake", s:"ga", d:"Query and analyze supported OneLake data directly from Salesforce Data 360 over a two-way, zero copy connection, leaving the source data in Fabric.", w:"CRM workflows can use enterprise financial and operational data without copying it out of Fabric.", u:"https://aka.ms/AA1457n5", k:1, th:["context"] },
+{ c:"data", p:"OneLake + Microsoft Foundry", t:"Azure AI Search support for OneLake with OneLake security", s:"preview", d:"Agents and apps built on indexed OneLake data return only what each user is allowed to see, using the OneLake security permissions you already defined.", w:"Removes one of the hardest parts of retrieval over governed data: rebuilding fine-grained access controls in the search index.", u:FAB, k:1, th:["context","govern"] },
+{ c:"data", p:"OneLake catalog", t:"OneLake catalog becomes the focal point of data governance", s:"announced", d:"Microsoft is positioning the OneLake catalog at the center of its data governance strategy, with new capabilities that bring data, business context and governance together for AI.", n:"Details and statuses are in the OneLake Ignite blog post linked from the Fabric announcement.", u:FAB, th:["govern"] },
+{ c:"data", p:"Microsoft Fabric", t:"Copilot Credits as a billing option for Fabric", s:"announced", d:"A new usage-based billing option for Microsoft Fabric alongside existing capacity-based options. Apps built in Microsoft Copilot that use Fabric backend services consume Copilot Credits.", w:"Worth factoring into cost planning: some Fabric usage can now be billed per use instead of only through capacity.", u:AZB, k:1, th:["apps"] },
+
+// Databases
+{ c:"db", p:"Azure HorizonDB", t:"Azure HorizonDB is generally available", s:"ga", d:"A fully managed, PostgreSQL-compatible database for mission-critical apps, with built-in vector search, Microsoft Entra ID authentication, private endpoints, customer-managed keys and multi-zone replication.", w:"Transactions, vectors and AI in one PostgreSQL service, so retrieval and application data do not need separate stores.", u:"https://aka.ms/ignite26/horizondb", k:1, th:["postgres","apps"] },
+{ c:"db", p:"Azure HorizonDB", t:"AI model management, AI Functions and AI Pipelines in Azure HorizonDB", s:"preview", d:"Manage generative and ranking models alongside your data, and invoke models directly from SQL queries without affecting application performance.", u:"https://aka.ms/ignite26/horizondb", th:["postgres"] },
+{ c:"db", p:"Azure HorizonDB", t:"Mirroring Azure HorizonDB into Microsoft Fabric", s:"preview", d:"Make Azure HorizonDB operational data available in Fabric for analytics alongside other business data.", w:"Operational PostgreSQL data reaches OneLake for analytics and AI without hand-built pipelines.", u:"https://aka.ms/ignite26/horizondb", k:1, th:["postgres"] },
+{ c:"db", p:"PostgreSQL", t:"PostgreSQL extension for Visual Studio Code", s:"ga", d:"AI-enabled database management, query plans and monitoring inside VS Code.", u:"https://aka.ms/ignite26/horizondb", th:["postgres"] },
+{ c:"db", p:"Microsoft Fabric", t:"Microsoft Fabric HorizonDB: serverless PostgreSQL in Fabric", s:"preview", d:"A Fabric-native PostgreSQL database. Databases provision in seconds, scale automatically, pause when idle and resume on the next query. It also serves as the PostgreSQL backend for Fabric apps.", w:"Built for the bursty, short-lived databases that agents and prototypes create, on the same governed platform as your analytics.", u:"https://aka.ms/AAncdv4", k:1, th:["postgres","apps"] },
+{ c:"db", p:"Microsoft Fabric", t:"Translytical queries in Fabric HorizonDB", s:"preview", d:"One PostgreSQL query joins live tables in Fabric HorizonDB with analytical data in OneLake, running on Fabric Data Warehouse scale-out compute, with no data movement or new query language.", w:"Apps and agents can act on live and historical data together instead of stitching two systems.", u:"https://aka.ms/AAncdv4", k:1, th:["postgres","apps"] },
+{ c:"db", p:"Microsoft Fabric", t:"Fabric HorizonDB mirroring and reverse ETL", s:"preview", d:"Fabric HorizonDB tables copy into Fabric for analytics with no separate pipelines, and enriched data from Fabric Data Warehouse flows back so apps and agents can read it quickly.", u:"https://aka.ms/AAncdv4", th:["postgres"] },
+{ c:"db", p:"Microsoft Fabric", t:"Database Hub in Fabric is generally available", s:"ga", d:"One place to discover, monitor and manage databases across Azure, Fabric, on-premises environments and other clouds.", w:"A single view of the database estate helps teams spot bottlenecks early and apply governance consistently.", u:"https://aka.ms/ignite26/databases", k:1, th:["govern"] },
+{ c:"db", p:"Microsoft Fabric + PostgreSQL", t:"Database agents for SQL and PostgreSQL", s:"preview", d:"AI-assisted operations that watch operational signals, detect engine-specific issues, explain why they matter, and recommend fixes or carry out approved actions within existing permissions. Available in Database Hub and the PostgreSQL extension for VS Code.", w:"Moves database teams from reactive monitoring toward assisted operations, with people approving every action.", u:"https://aka.ms/ignite26/databases", k:1, th:["govern"] },
+{ c:"db", p:"Azure Cosmos DB", t:"Azure Cosmos DB Shell", s:"ga", d:"An interactive shell in VS Code and the Azure portal to explore resources, query and manage data, with MCP integration for AI-assisted workflows.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"AI-assisted data modeler in the Cosmos DB extension for VS Code", s:"preview", d:"Account insights, AI-powered recommendations and guided data modeling for partition keys and container configuration, inside VS Code.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"Rust SDK for Azure Cosmos DB", s:"ga", d:"A native Rust client with built-in performance and resilience features for distributed production applications.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"Semantic reranker in Azure Cosmos DB", s:"ga", d:"Uses an AI model to reorder candidate search results by the meaning and context of the query and content.", w:"Better retrieval quality for RAG and agent grounding directly in the operational database.", u:"https://aka.ms/ignite26/cosmosdb", k:1, th:["context"] },
+{ c:"db", p:"Azure Cosmos DB", t:"Relevance scores in Cosmos DB full-text search", s:"ga", d:"FuzzyBM25 score projection makes full-text search relevance scores available to applications.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"Azure Backup for Azure Cosmos DB", s:"ga", d:"An independent, vault-based protection layer with central backup policies, monitoring, retention and recovery.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure DocumentDB", t:"Azure DocumentDB extension for Visual Studio Code", s:"ga", d:"Connect to clusters, browse databases and collections, inspect documents and run queries in VS Code.", u:"https://aka.ms/ignite26/documentdb" },
+{ c:"db", p:"Azure DocumentDB", t:"Near-instant Azure DocumentDB cluster provisioning", s:"ga", d:"New M10 through M30 clusters are ready much faster, so developers and AI agents can start testing sooner.", u:"https://aka.ms/ignite26/documentdb" },
+{ c:"db", p:"Azure DocumentDB", t:"DocumentDB enabled by Azure Arc", s:"preview", d:"Run MongoDB-compatible workloads across hybrid and multicloud environments for sovereignty, residency and infrastructure-control needs.", u:"https://aka.ms/ignite26/documentdb", th:["infra"] },
+{ c:"db", p:"Azure DocumentDB", t:"DocumentDB on Azure Local", s:"preview", d:"Run MongoDB-compatible document workloads on Azure Local infrastructure, keeping apps and data in your own environment.", u:"https://aka.ms/ignite26/documentdb", th:["infra"] },
+{ c:"db", p:"Azure DocumentDB", t:"Fine-grained RBAC for DocumentDB databases and collections", s:"preview", d:"Scope custom roles and permissions to individual databases and collections for least-privilege access.", u:"https://aka.ms/ignite26/documentdb" },
+{ c:"db", p:"Azure Managed Redis", t:"Redis 8 in Azure Managed Redis", s:"preview", d:"JSON, search, time series, vector search and other data types in one Redis version, for recommendations, reuse of similar AI responses, and agent context and memory.", u:"https://aka.ms/ignite26/AMR" },
+{ c:"db", p:"Azure Managed Redis", t:"Azure Managed Redis agent kit", s:"preview", d:"Brings Redis and Azure guidance into AI-assisted development, reviewing how apps use Azure Managed Redis and suggesting reliability, networking and performance changes.", u:"https://aka.ms/ignite26/AMR" },
+{ c:"db", p:"Azure SQL", t:"Zone redundancy for SQL Managed Instance Next-gen General Purpose", s:"ga", d:"Service components spread across availability zones in supported regions to protect against datacenter outages, with no application changes.", u:"https://aka.ms/ignite26/mssql" },
+{ c:"db", p:"Azure SQL", t:"Flexible memory for zone-redundant SQL Managed Instance", s:"ga", d:"On Premium-series hardware, adjust memory independently of processor cores.", u:"https://aka.ms/ignite26/mssql" },
+{ c:"db", p:"Azure SQL", t:"Managed Instance link for multi-database availability groups", s:"ga", d:"One link replicates every database in a SQL Server Always On availability group to Azure SQL Managed Instance in near real time, for minimal-downtime migration and disaster recovery in Azure.", u:"https://aka.ms/ignite26/mssql" },
+{ c:"db", p:"Azure SQL", t:"Azure SQL Database container for local development", s:"preview", d:"Run the Azure SQL Database engine locally with no subscription or credit card, using the same T-SQL, system views, protocol and driver behavior. Supports ledger, vector search, embedding workflows and CI testing. Local development is free.", w:"Faster inner-loop development and CI tests against the real engine, including its vector features.", u:"https://aka.ms/ignite26/mssql", k:1, th:["apps"] },
+{ c:"db", p:"Azure Database Migration Service", t:"Oracle to PostgreSQL data migration in Azure DMS", s:"preview", d:"Combined with assessment, schema conversion and application conversion in the PostgreSQL extension for VS Code, this gives a first-party path from Oracle to PostgreSQL.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database Migration Service", t:"Migrate Azure Database for PostgreSQL to Azure HorizonDB with DMS", s:"preview", d:"A managed move with connectivity validation, data copy, continuous sync for online migrations, monitoring and planned cutover.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Burstable v2 compute for PostgreSQL", s:"preview", d:"More flexible compute for development and workloads with changing demand.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Cobalt 200 compute for Azure Database for PostgreSQL", s:"ga", d:"Microsoft-designed Arm64 compute alongside the Intel and AMD x64 options.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres","infra"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"AMD v6 confidential compute for PostgreSQL", s:"ga", d:"Helps protect data while it is in use.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Immutable point-in-time restore for PostgreSQL", s:"ga", d:"Protects backups against changes or deletion.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Snapshot-based Azure Backup for PostgreSQL (version 2)", s:"preview", d:"Azure Backup for flexible server and elastic clusters supports larger databases with snapshot-based backups and direct restore.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"In-place conversion to zone-redundant high availability", s:"ga", d:"Convert same-zone high availability to zone-redundant high availability without recreating servers.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+// Microsoft IQ & context
+{ c:"iq", p:"Microsoft IQ", t:"Microsoft IQ, the enterprise context management platform", s:"ga", d:"Brings Work IQ, Fabric IQ, Foundry IQ and Web IQ together with more than 350 third-party connectors, plus continuous improvement in Foundry, so apps and agents reuse what the organization knows. Built on products customers already use, with no new SKU or subscription.", w:"Instead of rebuilding context for every agent, data definitions, documents and work signals are captured once, governed in one place and reused.", u:MIQ, k:1, th:["context"] },
+{ c:"iq", p:"Microsoft IQ", t:"Enterprise context available to any agent through MCP", s:"ga", d:"Context capabilities are generally available across Microsoft Copilot, GitHub Copilot, Microsoft Foundry and any agent harness through the Model Context Protocol.", u:BON, k:1, w:"The same governed context reaches Microsoft and third-party agents, so you are not locked into one assistant.", th:["context"] },
+{ c:"iq", p:"Microsoft IQ", t:"Reusable plugins, skills, tools and agents", s:"ga", d:"Discover and reuse the building blocks of enterprise AI in Microsoft Copilot and through Microsoft IQ APIs: plugins, skills with reusable instructions, callable tools, and published agents.", u:BON, th:["context"] },
+{ c:"iq", p:"Microsoft IQ", t:"Business plugins in Microsoft IQ", s:"frontier", d:"Domain experts curate scenario guidance once, telling agents which context, tools, skills and authoritative sources to use. Guidance is inherited through the organizational hierarchy and governed with sensitivity labels, change auditing and insights.", w:"A way to make expert know-how repeatable across agents, with fewer tokens spent on irrelevant context.", u:BON, k:1, th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"Knowledge graphs in Foundry IQ", s:"preview", d:"Connect entities and relationships across documents and organize content into topics, so agents can trace connections (for example from a regulation to suppliers to affected products) and answer broad, collection-level questions with citations.", w:"Grounding that follows relationships across documents, not just matching passages.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"Microsoft-Retriever-1", s:"preview", d:"A new retrieval model that runs iterative search and query planning for faster, more efficient agent grounding.", u:"https://aka.ms/miq-ignitelaunchblog", th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"Foundry IQ Serverless", s:"preview", d:"A Foundry IQ resource in every new Foundry project, on a usage-based, serverless plan with no capacity to provision and free monthly allowances.", n:"Generally available in December 2026, according to the Microsoft IQ launch blog.", w:"Lowers the cost and effort of starting with grounded agents: pay for the knowledge agents use, not reserved capacity.", u:MIQ, k:1, th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"SharePoint indexed knowledge source in Foundry IQ", s:"ga", d:"Bring SharePoint content into Foundry IQ retrieval while respecting source permissions.", w:"A supported, permission-aware path to ground custom agents in SharePoint content.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["context","govern"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ for every Azure customer", s:"ga", d:"Bring fresh web knowledge (pages, news, images and videos) into agents and apps, with no waitlist and pricing starting at $1 per 1,000 calls.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Auto and Auto Advanced modes", s:"ga", d:"Auto unifies Web, Images, Videos, News, Places and Weather in one call. Auto Advanced evaluates results, refines the query and retrieves more for complex questions.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Scopes", s:"ga", d:"Include or exclude specific URLs, domains, sites and paths that agents can use for grounding.", u:"https://aka.ms/webiqnews", th:["context","govern"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Places and Weather", s:"ga", d:"Places covers 207.5 million real-world entities for location-aware experiences, and Weather brings Microsoft weather intelligence into agents.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Commerce", s:"limited", d:"Structured product data across more than 40 billion listings, including IDs, images, pricing, availability and multi-merchant offers, for shopping agents. In private preview.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Health-aware ranking in Web IQ", s:"ga", d:"Ranks credible, cited health sources ahead of forums and blogs, using source credibility signals informed by National Academy of Medicine principles. No new integration or SKU.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Bring Your Own License in Web IQ", s:"announced", d:"Combine content you license from publishers with Web IQ web results.", n:"The Microsoft IQ launch blog lists this as a new enterprise control without a release status.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Business Applications in Work IQ", s:"ga", d:"Adds CRM and ERP records to the grounding set, giving agents a fuller view of the business.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Work IQ Retrieve", s:"ga", d:"Returns grounded, permission-trimmed Microsoft 365 content and federated connector data in a single call.", w:"A simpler, permission-aware retrieval call for custom agents that need Microsoft 365 context.", u:MIQ, k:1, th:["context","govern"] },
+{ c:"iq", p:"Work IQ", t:"Real-time meeting context in Work IQ", s:"ga", d:"Lets agents act on meeting content while the meeting is still in progress.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Long-running tasks and agent-to-agent support in Work IQ", s:"ga", d:"Agents can manage multi-step work and ask clarifying questions along the way.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Granular MCP policies in Work IQ", s:"ga", d:"Scope Work IQ access by path, audience and trusted app, rather than relying on one tenant-wide switch.", u:MIQ, th:["context","govern"] },
+{ c:"iq", p:"Work IQ", t:"Work IQ plugins for OpenAI and Anthropic", s:"ga", d:"Extend Work IQ organizational context into the ChatGPT and Claude ecosystems.", n:"The Book of News describes the Anthropic integration as coming soon; the Microsoft IQ launch blog lists both plugins as generally available.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Work IQ memory and Office content creation", s:"preview", d:"Agents remember useful user and organizational context, and create and edit real Word, Excel and PowerPoint content.", n:"The Book of News lists memory as generally available; the Microsoft IQ launch blog lists it as public preview, which is used here.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Listen events and human-approval policies in Work IQ", s:"preview", d:"Agents can respond when something happens, such as a new message or business event, and agent policies can require human approval before consequential actions.", u:MIQ, th:["context","govern"] },
+// Foundry, models & agents
+{ c:"ai", p:"Microsoft Foundry", t:"Multi-turn evaluation", s:"ga", d:"Assess entire conversations, not single responses, against your quality standards.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Safety evaluation in rubric evaluators", s:"preview", d:"Generate task-specific rubric evaluators from curated, verified golden datasets, now with safety support in preview alongside quality evaluation.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve","govern"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Insights in Foundry", s:"ga", d:"Automatically analyzes production signals, groups recurring failures such as hallucinations and token spikes, and ranks the most frequent issues and fixes to investigate.", w:"Turns raw traces into a prioritized list of what to fix next in a production agent.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Human annotation of agent traces", s:"preview", d:"Add expert ratings, comments and expected answers to traces, and curate golden datasets so evaluations reflect the business's judgment.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Agent optimizer", s:"ga", d:"Proposes and tests candidate agent changes against your evaluations, then ranks them so you can compare results and choose what to deploy.", w:"A measured, repeatable way to improve quality or cut cost per successful outcome, with approval before anything ships.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Managed Training", s:"preview", d:"An automated, end-to-end way to adapt supported models with organizational data when agent changes stop producing gains, tested against the same baseline.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Programmed Training", s:"preview", d:"AI engineers write their own training loops, including supervised fine-tuning and reinforcement learning, on supported open-weight models while Foundry runs the compute.", u:MIQ, th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Microsoft-Decision-1.1", s:"ga", d:"A fast, low-cost model for structured decisions such as routing, classification, prioritization and verification, with calibrated confidence scores. Built on Gemma 4 26B A4B, adds image input, and is more than twice as fast as Microsoft-Decision-1. Available in Foundry, OpenRouter and Vercel.", w:"Replaces hard-coded rules and reserves larger, costlier models for the steps that need deep reasoning.", u:"https://aka.ms/decision-model-ga", k:1, th:["improve"] },
+{ c:"ai", p:"Microsoft AI models", t:"MAI-Code-2 and MAI-Code-2-Flash", s:"ga", d:"MAI-Code-2 handles demanding agentic coding, and MAI-Code-2-Flash handles high-volume everyday coding. Both are generally available in GitHub.", n:"MAI-Code-2-Flash is in private preview in Foundry.", u:"https://aka.ms/foundrymodelsignite2026" },
+{ c:"ai", p:"Microsoft AI models", t:"MAI-Image-2.7 and MAI-Image-2.7-Flash", s:"preview", d:"Sharper editing and more consistent image generation, to keep one look across a campaign.", u:"https://aka.ms/foundrymodelsignite2026" },
+{ c:"ai", p:"Microsoft AI models", t:"MAI-Cyber-2-Flash", s:"preview", d:"A model built for cybersecurity: code vulnerability discovery, validation and remediation. Available in preview only within Codename MDASH.", u:"https://aka.ms/foundrymodelsignite2026", th:["govern"] },
+{ c:"ai", p:"Foundry Models", t:"Expanded model router", s:"announced", d:"Model router now draws on a pool of the top 50 models in Foundry, works in AI Gateway, and supports the messages and responses APIs, so apps can optimize for quality, cost and performance automatically.", n:"The source describes these updates without a release status.", u:"https://aka.ms/foundrymodelsignite2026", th:["improve"] },
+{ c:"ai", p:"Foundry Models", t:"Video generation models from fal", s:"preview", d:"Kling, LTX and MiniMax video models are available in Foundry. Foundry offers more than 11,000 models in total.", u:"https://aka.ms/foundrymodelsignite2026" },
+{ c:"ai", p:"Foundry Models", t:"Baseten on Foundry", s:"preview", d:"Baseten's inference platform in Foundry for running open models optimized for speed, throughput and cost, with serverless pay-as-you-go deployment globally or in the US Data Zone.", u:"https://aka.ms/foundrymodelsignite2026", th:["infra"] },
+
+// Apps & developers
+{ c:"apps", p:"Microsoft Fabric", t:"Rayfin and Fabric apps are generally available", s:"ga", d:"Rayfin is the open-source SDK and CLI, and Fabric apps the managed experience, for building and deploying complete business apps on Fabric with databases, authentication, data APIs, security and governance built in. Use SQL database or Fabric HorizonDB, connect to semantic models, warehouses and lakehouses, and govern apps centrally in the OneLake Governance hub. More than 100,000 apps were built during preview.", w:"Removes the separate backend stack from data apps and keeps them on governed data and existing access controls.", u:"https://aka.ms/FabricApps-Ignite26", k:1, th:["apps"] },
+{ c:"apps", p:"Microsoft Fabric", t:"Conversational experiences embedded in Fabric apps", s:"preview", d:"Embed chat experiences powered by Power BI semantic models and Fabric data agents into custom apps.", u:FAB, k:1, w:"Puts governed Q&A over business data inside line-of-business apps, not just in reports.", th:["apps","context"] },
+{ c:"apps", p:"Power BI", t:"Data app creation in Power BI Desktop", s:"preview", d:"Start from a trusted semantic model, describe the app in natural language, then generate, edit and publish it to Fabric. Apps can capture input and write data back. Available to Power BI Pro, with Premium Per User support in the coming months, and Pro customers gain Fabric database capabilities.", w:"Report authors can build planning, approval and data collection apps on the same semantic model, within existing licensing.", u:"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/microsoft-fabric-is-fueling-frontier-transformation/5422989", k:1, th:["apps"] },
+{ c:"apps", p:"Microsoft Copilot + Fabric", t:"Build apps in Microsoft Copilot with a Fabric backend", s:"frontier", d:"Business users describe the app they need in Copilot, with the option of Fabric as a ready-made backend for databases, storage and data APIs. Apps that use these services consume Copilot Credits.", u:FAB, k:1, w:"Ideas from business teams can become apps on governed data without IT assembling infrastructure first.", th:["apps"] },
+{ c:"apps", p:"Copilot Managed Runtime", t:"Copilot Managed Runtime, now with an optional Fabric data backend", s:"ga", d:"Microsoft-managed hosting, execution and governance for apps built in Copilot Code, Copilot Cowork, Copilot Studio or compatible third-party tools. Apps that need persistent data can use Fabric for database, storage and data APIs.", u:"https://aka.ms/CopilotManagedRuntime-Ignite-Blog", th:["apps","govern"] },
+{ c:"apps", p:"Copilot Managed Runtime", t:"Agents and Workflows in Copilot Managed Runtime", s:"announced", d:"Build custom Copilot Studio agents and workflows locally in your preferred dev tool, keep them in version control such as GitHub, and publish to Copilot Studio with the CLI.", n:"Announced as a first iteration, without a release status.", u:"https://aka.ms/CopilotManagedRuntime-Ignite-Blog", th:["apps"] },
+{ c:"apps", p:"Microsoft Copilot", t:"Copilot Code", s:"frontier", d:"Anyone can build dashboards, trackers and apps with natural language, using the same agentic technology as GitHub Copilot. Cloud projects run in a sandbox inside your tenant, a local sandbox limits device access, and supported apps publish through Copilot Managed Runtime.", n:"Generally available in December. Available now through the Frontier program on Windows, web, iOS and Android.", u:"https://aka.ms/MicrosoftIgnite26Blog", th:["apps","govern"] },
+{ c:"apps", p:"Microsoft Copilot SDK", t:"Microsoft Copilot SDK 2.0", s:"ga", d:"An improved Copilot harness on a native Rust runtime for embedding agents in apps and for multi-tenant, high-scale deployments. Uses the same harness running across Microsoft and GitHub, in six programming languages.", w:"A supported, production-grade agent loop you can embed, instead of building and maintaining your own orchestration.", u:"https://aka.ms/copilot-sdk/blog-2.0", k:1, th:["apps"] },
+{ c:"apps", p:"GitHub Copilot", t:"GitHub Copilot modernization: governance rulebooks and bring your own model", s:"ga", d:"Agent governance rulebooks and bring-your-own-model support in the CLI and IDEs for modernization projects.", u:"https://aka.ms/modernization-ignite26" },
+{ c:"apps", p:"GitHub Copilot", t:"New GitHub Copilot modernization scenarios", s:"preview", d:"Integrated application and database modernization, and migration from BizTalk to Azure Logic Apps.", u:"https://aka.ms/modernization-ignite26" },
+// Infrastructure & operations
+{ c:"infra", p:"Azure compute", t:"Azure Cobalt 200 virtual machines", s:"ga", d:"Microsoft's Arm-based VMs deliver up to 50% better CPU performance than Cobalt 100, with consistent-speed and boost modes, plus new Mpsv4 (large in-memory databases) and Lpsv5 (up to 23 TB of built-in storage) types. Planned for 24 Azure regions by year end.", w:"Agents do much of their work on general-purpose CPUs around the model, so faster CPUs shorten agent tasks and can reduce machine count.", u:"https://aka.ms/Cobalt200VMs-GA", k:1, th:["infra"] },
+{ c:"infra", p:"Microsoft Foundry + AKS", t:"Deploy Foundry models and agents to your own AKS clusters", s:"preview", d:"Deploy open-weight models and agents from Foundry to your Azure Kubernetes Service clusters with your existing infrastructure, security policies and governance. Choose GPUs and regions for cost, latency and data residency while Foundry handles setup.", w:"One developer workflow from experiment to production, while platform teams keep control of residency, cost and security.", u:"https://aka.ms/ai-infra-ignite26", k:1, th:["infra"] },
+{ c:"infra", p:"Azure AI infrastructure", t:"Agent Grid", s:"preview", d:"Secures interactions among agents, models, tools and Azure services with centralized policy enforcement.", u:"https://aka.ms/ai-infra-ignite26", th:["infra","govern"] },
+{ c:"infra", p:"Azure Kubernetes Service", t:"Agent Sandbox extension for AKS", s:"preview", d:"Runs agent-written code in sandboxes isolated at the virtual machine level.", u:"https://aka.ms/ai-infra-ignite26", th:["infra","govern"] },
+{ c:"infra", p:"Azure Kubernetes Service", t:"Flex nodes for AKS", s:"preview", d:"Extend the same AKS clusters to your own servers outside Azure.", u:"https://aka.ms/ai-infra-ignite26", th:["infra"] },
+{ c:"infra", p:"Confidential computing", t:"VR72 multi-GPU confidential computing", s:"preview", d:"Extends confidential computing to large models that span more than one GPU.", u:"https://aka.ms/acc-ignite2026", th:["infra"] },
+{ c:"infra", p:"Confidential computing", t:"Azure Confidential Enclaves and AKS Kata CoCo confidential containers", s:"preview", d:"Create a smaller trusted execution environment inside a larger VM, so less of the surrounding system has to be trusted.", u:"https://aka.ms/acc-ignite2026", th:["infra"] },
+{ c:"infra", p:"Confidential computing", t:"Azure Confidential Clean Room", s:"preview", d:"Bring data from several organizations together for multiparty analytics while protecting each participant's raw data from other collaborators and from cloud operators.", w:"Joint analytics with partners, such as shared benchmarking, without handing over raw records.", u:"https://aka.ms/acc-ignite2026", k:1, th:["infra","govern"] },
+{ c:"infra", p:"Azure Chaos Studio", t:"Chaos Studio Workspaces", s:"ga", d:"Organize resilience tests with reusable disruption scenarios, such as losing an availability zone or a database failover, and repeat them over time.", u:"https://aka.ms/chaosstudio/workspaces-ga" },
+{ c:"infra", p:"Azure Chaos Studio", t:"Chaos Studio extension for AKS", s:"ga", d:"Introduce controlled disruptions to Kubernetes pods with fewer permissions and observe how apps respond and recover.", u:"https://aka.ms/chaosstudio/workspaces-ga" },
+{ c:"infra", p:"Azure Copilot", t:"Azure Copilot deployment agent", s:"ga", d:"Go from requirements described in natural language to deployed cloud workloads.", u:AZB },
+{ c:"infra", p:"Azure Copilot", t:"Azure Copilot spaces and custom skills", s:"preview", d:"Tailor operations agents with persistent context and your own skills.", u:"https://aka.ms/ignite2026/agenticops" },
+{ c:"infra", p:"Azure Workload Center", t:"Agentic operations for Oracle and SAP workloads", s:"limited", d:"Extends agentic operations to Oracle and SAP for workload health monitoring and configuration validation.", n:"The Azure Blog describes this as a limited preview.", u:AZB },
+{ c:"infra", p:"Azure SRE Agent", t:"Enterprise controls for Azure SRE Agent", s:"preview", d:"Customer-managed keys for agent data, Entra Agent ID and Agent 365 integration, cross-agent communication, Microsoft Teams integration and multicloud investigations.", u:"https://aka.ms/ignite2026/agenticops", th:["govern"] },
+{ c:"infra", p:"Azure Monitor", t:"Azure Monitor health models", s:"ga", d:"Turn telemetry into a real-time health graph linking architecture, dependencies and business priorities, so people and agents can separate platform issues from app failures and prioritize by business impact.", u:"https://aka.ms/ignite2026/agenticops" },
+{ c:"infra", p:"Azure Catalyst", t:"Azure Catalyst", s:"ga", d:"A new unified experience for agentic modernization across Azure and GitHub that brings discovery, planning, migration, modernization and code intelligence together for infrastructure, apps and data.", w:"One plan shared by IT and developers for moving apps and databases, including finding vulnerable code and databases to modernize first.", u:"https://aka.ms/modernization-ignite26", k:1 },
+{ c:"infra", p:"Azure Catalyst", t:"Azure Catalyst agent", s:"ga", d:"Formerly the Azure Copilot migration agent. Plans migrations from estate-wide insights.", u:"https://aka.ms/modernization-ignite26" },
+{ c:"infra", p:"Azure Catalyst", t:"Deeper modernization in the Azure Catalyst agent", s:"preview", d:"Richer estate insights, AI-powered application discovery, modernization strategy and cost comparisons, and planning and execution across applications, databases, storage and networking.", u:"https://aka.ms/modernization-ignite26" },
+{ c:"infra", p:"Windows Server", t:"Windows Server 2028", s:"preview", d:"In preview through the Windows Server Insider Program: hardened Server Core, a new security baseline, Trusted Launch for VMs, post-quantum cryptography, automated certificate management, NVMe over Fabrics, booting from ReFS, and management through Intune, Azure Arc and Windows Admin Center.", u:"https://aka.ms/WindowsServer2028Announcement" },
+{ c:"infra", p:"Windows Server", t:"Hybrid intelligence in Windows Server 2028", s:"limited", d:"Run enterprise AI inference close to on-premises apps and data with Windows ML, Foundry Local, vLLM and llama.cpp, Microsoft Execution Containers, Agent 365 integration, and AMD MI350P and NVIDIA GB300 support.", n:"Available to a limited number of customers through an early access program. Hardware requirements apply.", u:"https://aka.ms/WindowsServer2028Announcement", th:["infra"] },
+
+// Copilot & business apps
+{ c:"copilot", p:"Microsoft Copilot app", t:"Home in the Microsoft Copilot app", s:"ga", d:"The new starting point that brings Chat and Cowork together, now rolling out worldwide.", u:"https://aka.ms/MicrosoftIgnite26Blog" },
+{ c:"copilot", p:"Microsoft Copilot app", t:"Auto recommends moving from Chat to Cowork", s:"ga", d:"For complex tasks, Auto suggests switching to Cowork and carries your context with you.", u:"https://aka.ms/MicrosoftIgnite26Blog" },
+{ c:"copilot", p:"Copilot Cowork", t:"Auto effort levels and subagents in Cowork", s:"frontier", d:"Auto adjusts reasoning effort for each step using Microsoft-Decision-1.1, and for complex tasks splits the work across subagents that run side by side on different models, then combines the results. You can still set the effort level yourself.", u:"http://aka.ms/cowork-ignite2026", th:["improve"] },
+{ c:"copilot", p:"Copilot Cowork", t:"Proactive recommendations in Cowork", s:"frontier", d:"Work IQ reads signals across email, meetings and Teams chats and suggests the next task worth handing to Cowork, right below the composer.", u:"http://aka.ms/cowork-ignite2026", th:["context"] },
+{ c:"copilot", p:"Copilot Cowork", t:"Declarative agents in Cowork", s:"limited", d:"Cowork can invoke the declarative agents your organization has already built, so earlier agent work carries forward.", n:"In private preview through the Frontier program.", u:BON, th:["context"] },
+{ c:"copilot", p:"Copilot Cowork", t:"Brand Kit in Cowork", s:"ga", d:"Name your organization's brand kit in a prompt and Cowork applies its colors, fonts and brand voice as it creates documents and decks.", u:"http://aka.ms/cowork-ignite2026" },
+{ c:"copilot", p:"Copilot Cowork", t:"App building in Cowork", s:"ga", d:"Turn a recurring deliverable, such as a weekly tracker or leadership dashboard, into an app you publish and share. Apps run in your tenant on Copilot Managed Runtime and are managed in the Microsoft 365 admin center.", u:"http://aka.ms/cowork-ignite2026", th:["apps"] },
+{ c:"copilot", p:"Copilot Cowork", t:"New Sales, Planner and Viva Engage plugins for Cowork", s:"ga", d:"19 additional Sales plugin skills for account briefs, decks, business reviews and proposal responses from any CRM or Microsoft 365 data, plus Planner and Viva Engage plugins so plans, tasks and communities can be handed to Cowork.", u:"http://aka.ms/cowork-ignite2026" },
+{ c:"copilot", p:"Copilot Cowork", t:"Workforce Intelligence plugin", s:"frontier", d:"Brings people and org context from Work IQ into Cowork so leaders can get headcount, layers and spans, and skills views, and build shareable dashboards.", u:"http://aka.ms/cowork-ignite2026", th:["context"] },
+{ c:"copilot", p:"Copilot Cowork + Edge", t:"Cowork in Edge for Business", s:"ga", d:"Cowork completes multi-step tasks across websites from the Edge side pane or new tab page, only on sites you can already access, handing control back for sign-in or payment and asking before sensitive actions.", u:"http://aka.ms/cowork-ignite2026", th:["govern"] },
+{ c:"copilot", p:"Copilot Cowork", t:"Copilot Cowork in Government Community Cloud (GCC)", s:"ga", d:"Cowork is available to eligible Microsoft 365 Copilot users in GCC, operated inside the government boundary with existing identity, permissions and Purview controls. Usage is billed through Copilot Credits, with no separate Cowork license.", n:"GCC High is to follow; timing is subject to change. Anthropic models are not used in GCC.", u:"https://techcommunity.microsoft.com/blog/publicsectorblog/copilot-cowork-is-now-generally-available-in-gcc-delegate-multi-step-work-inside/4574184", th:["govern"] },
+{ c:"copilot", p:"Microsoft Copilot", t:"Role skills for sales, service, finance and legal", s:"ga", d:"Prebuilt skill sets for Copilot: 44 sales skills, 13 customer service skills, 30 finance skills and more than 20 legal skills, working with your CRM, case management, ERP and legal systems, with updates held for review.", n:"Microsoft's Copilot Ignite post describes these plugins and skills as available now.", u:"https://aka.ms/MicrosoftIgnite26Blog" },
+{ c:"copilot", p:"Microsoft Copilot", t:"Copilot plugin catalog", s:"announced", d:"A new catalog that makes Microsoft and partner plugins easy to discover, with the unified plugin registry for central management and control.", n:"The source does not give a release status for the catalog.", u:"https://aka.ms/MicrosoftIgnite26Blog", th:["govern"] },
+{ c:"copilot", p:"Microsoft Copilot app", t:"Office in Copilot", s:"ga", d:"Word, Excel and PowerPoint inside the Copilot app, so people move from a conversation to creating and coauthoring files. Files save to OneDrive and inherit permissions, sensitivity labels and compliance controls.", u:"https://aka.ms/MicrosoftIgnite26Blog" },
+{ c:"copilot", p:"Microsoft Copilot app", t:"Autopilot", s:"frontier", d:"A long-running agent for personal productivity with its own identity, memory and tools. It follows up on threads, runs recurring work and can be @mentioned by colleagues in Teams. Actions are tied to its own agent ID and visible to admins.", u:"https://aka.ms/MicrosoftIgnite26Blog", th:["govern"] },
+{ c:"copilot", p:"Microsoft Copilot app", t:"Copilot Workspaces", s:"frontier", d:"The evolution of Copilot Notebooks: a shared space where teams and Copilot work on an ongoing workstream, with Copilot surfacing what changed and what needs attention.", n:"Bringing your Autopilot into Workspaces is coming soon.", u:"https://aka.ms/MicrosoftIgnite26Blog" },
+{ c:"copilot", p:"Microsoft Copilot + Outlook", t:"Today: Today Brief and Today Feed", s:"limited", d:"A personalized view of priorities across email, calendar, chats and meetings, with drafted replies and scheduling changes to approve. Today Brief is a daily morning briefing; Today Feed refreshes through the day and uses Copilot Credits.", n:"Rolling out in private preview through the Frontier program.", u:"https://aka.ms/MicrosoftIgnite26Blog" },
+{ c:"copilot", p:"Dynamics 365", t:"Dynamics 365 Sales plugin in Copilot", s:"ga", d:"Account plans, meeting prep, deal insights against the quarterly forecast, decision-maker mapping, risk flags and PowerPoint deck creation, inside Copilot.", n:"Microsoft's Copilot post also mentions an updated Dynamics 365 Customer Service plugin; together the Dynamics 365 plugins bring more than 100 prebuilt skills.", u:BON },
+{ c:"copilot", p:"Dynamics 365", t:"Dynamics 365 ERP apps plugin in Copilot", s:"ga", d:"Brings finance and operations context and actions into Copilot Cowork and Excel, with business skills for processes such as purchase requisitions, requests for quotes and purchase orders.", u:BON },
+{ c:"copilot", p:"Dynamics 365", t:"Dynamics 365 Activate for SAP ECC to Dynamics 365 migration", s:"announced", d:"Agentic SAP ECC discovery, requirements analysis, configuration and data migration, with project context carried from assessment through implementation and teams validating every recommendation.", n:"Rolling out from Ignite and over the following weeks.", u:"https://aka.ms/D365Ignite2026" },
+{ c:"copilot", p:"Dynamics 365", t:"Salesforce migration experience in Dynamics 365 Activate", s:"ga", d:"The CRM migration experience from Salesforce to Dynamics 365.", u:"https://aka.ms/D365Ignite2026" },
+{ c:"copilot", p:"Salesforce", t:"Salesforce in Microsoft Copilot", s:"preview", d:"More than 38 prebuilt sales skills let sellers retrieve customer information and take supported actions within their Salesforce permissions through authenticated Salesforce MCP access, combined with Work IQ context.", u:"https://aka.ms/AA1457n5", th:["context"] },
+{ c:"copilot", p:"Salesforce", t:"Sales Cloud in Microsoft Teams", s:"limited", d:"Pipeline and quota progress, deal notifications and briefing materials inside Teams.", n:"Available in pilot.", u:"https://aka.ms/AA1457n5" },
+// Security & governance
+{ c:"sec", p:"Microsoft Agent 365", t:"Agent 365 cost management for AI services", s:"preview", d:"See what drives spend across usage-based AI services such as Copilot Cowork, Copilot Code, GitHub Copilot CLI, Copilot Studio, Copilot Managed Runtime and Work IQ APIs. Set spending policies, limits and alerts, and extend analysis through Microsoft Fabric for chargeback.", n:"Forecasting, plain-language questions and recommendations are in the Frontier program; value insights across non-Microsoft agents follow in December.", w:"Gives IT and finance a usage-based view of AI spend before it scales, with Fabric for custom chargeback reporting.", u:"https://techcommunity.microsoft.com/blog/ai-finops-blog/introducing-microsoft-agent-365-business-analytics-turn-ai-investment-into-busin/4574149", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Agent 365 Business Analytics", s:"frontier", d:"Helps business leaders understand AI spend by agent, service, model and user, measure value through success rate, satisfaction and assisted hours, and forecast cost scenarios.", u:"https://techcommunity.microsoft.com/blog/ai-finops-blog/introducing-microsoft-agent-365-business-analytics-turn-ai-investment-into-busin/4574149", th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Agent 365 visibility across more platforms and tenants", s:"announced", d:"Agent 365 broadens visibility through new connected platforms, including Anthropic, Databricks, OpenAI and Salesforce, and helps manage agents across multiple tenants.", n:"Microsoft's Copilot Ignite post announces this without a release status.", w:"Agents built on Databricks or other vendors' platforms can show up in the same inventory as Microsoft agents.", u:"https://aka.ms/MicrosoftIgnite26Blog", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Dynamic Agent Risk", s:"preview", d:"Fuses identity, access, data, endpoint, cloud and network signals with posture and blast radius into a continuously updated risk level for each agent, visible across the Microsoft 365 admin center, Defender, Entra, Intune and Purview. Partner signals from Check Point, Cyera, Darktrace and Zenity feed in through Microsoft Sentinel.", u:"https://aka.ms/secureAIannounce", th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Agent usage insights for Microsoft agents without an Agent 365 license", s:"ga", d:"Admins see agent overview, active users and usage metrics (sessions, exception rate, run time) for Microsoft prebuilt agents and agents built on Microsoft platforms, regardless of Agent 365 licensing.", n:"Viva Insights will also drop its Agent 365 license requirement for agent insights, keeping the 50 Copilot license minimum.", u:"https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753", th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Agent 365 action center", s:"announced", d:"A focused governance experience that starts by surfacing inactive and ownerless agents for review and cleanup.", n:"Expected to enter private preview in December.", u:"https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753", th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Use-case and task classification in Agent Map", s:"preview", d:"Understand what agents do and find agents doing similar work, to decide which to keep or consolidate.", u:"https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753", th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Plugin and skill governance for Copilot and Cowork", s:"ga", d:"Centrally manage which plugins and skills are available and assign them to users and groups from the Microsoft 365 admin center.", u:"https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753", th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Governance for MCP servers from AI gateways", s:"preview", d:"Bring MCP servers from Azure AI Gateway and third-party gateways such as LiteLLM into central governance, with visibility into tool use and dependencies and controls over availability.", w:"As agents connect to more tools through MCP, IT gets one place to see and control those connections.", u:"https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Agent 365", t:"Local and shadow agent governance", s:"preview", d:"More granular controls beyond blocking, and visibility into local and shadow MCP servers and their activity.", u:"https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753", th:["govern"] },
+{ c:"sec", p:"Microsoft Security", t:"Codename MDASH agentic code security", s:"preview", d:"More than 100 specialized AI agents in a four-stage pipeline map the attack surface, scan code, validate findings through agent debate, remove duplicates and, where possible, reproduce findings. New: fewer false positives, repository sharding, progress visibility and broader MAI Cyber model support.", n:"In preview for eligible organizations.", u:"https://aka.ms/perceptionignite", th:["govern"] },
+{ c:"sec", p:"Microsoft Defender + Sentinel", t:"Integrated Security Operations Center", s:"ga", d:"Core capabilities that bring SIEM and threat protection together as a shared foundation for people and agents in the SOC.", n:"The full breadth of SIEM capabilities and 90 days of included Defender data retention are in preview.", u:"https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/ignite-2026-whats-new-in-microsoft-defender--sentinel/4569975" },
+{ c:"sec", p:"Microsoft Defender", t:"Vulnerability shielding", s:"preview", d:"During an active attack, Defender autonomously deploys targeted, temporary controls to known vulnerable systems that are not yet patched, buying time for a permanent fix.", u:"https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/ignite-2026-whats-new-in-microsoft-defender--sentinel/4569975" },
+{ c:"sec", p:"Microsoft Defender", t:"Runtime protection for local AI agents on Windows", s:"ga", d:"Detects and stops malicious instructions while local agents run. Agent-native protection covers Claude Code, GitHub Copilot CLI and app, Claude Desktop and the VS Code extensions; network-based protection covers Open Claw, Ollama Desktop and ChatGPT desktop apps. Audit or Block mode, for Defender for Endpoint P2 customers.", w:"Local coding and chat agents act with the user's access, so prompt injection on the endpoint becomes a real data risk.", u:"https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/ignite-2026-whats-new-in-microsoft-defender--sentinel/4569975", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Defender", t:"Zero-day and emerging threats in Defender threat intelligence", s:"preview", d:"Tags, a zero-day widget, a latest-threats view filterable by industry and region, email alerts, and a playbook to validate protection and create tailored detections.", u:"https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/" },
+{ c:"sec", p:"Microsoft Security", t:"On-premises security initiative and On-Premises Baseline Security Mode", s:"announced", d:"Guidance, migration support and product investments for Exchange Server, SharePoint Server and Skype for Business Server: faster security updates, safer default configurations and temporary protections for emerging threats.", n:"Some protections are available today; more roll out over time and vary by product.", u:"https://aka.ms/OnpremSecInitiativeBlog" },
+{ c:"sec", p:"Microsoft Entra", t:"Agent ID for discovered local agents", s:"preview", d:"Automatically assigns an Agent ID to discovered local agents, starting with GitHub Copilot CLI and Claude Code, to separate agent activity from human activity.", w:"Gives every coding agent on a laptop its own identity, so access can be governed and audited separately from the developer.", u:"https://aka.ms/ignite/entra", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Entra", t:"Agent ID for Microsoft cloud agents", s:"preview", d:"Extends Agent ID to Microsoft Autopilot agents so admins can secure their identity and access to resources.", u:"https://aka.ms/ignite/entra", th:["govern"] },
+{ c:"sec", p:"Microsoft Entra", t:"Microsoft MCP Server for Enterprise", s:"ga", d:"Agents and apps reach Microsoft Entra data through a controlled, permissions-based interface using natural language.", u:"https://aka.ms/ignite/entra", th:["govern"] },
+{ c:"sec", p:"Microsoft Entra", t:"Entra identity and access previews", s:"preview", d:"Conditional Access policy plans, high assurance credentials across the account lifecycle, Backup and Recovery Premium with 30-day retention, cross-tenant configuration management, Privileged Identity Management improvements, dynamic membership groups (MemberOf Next and Transitive Reports To), and improved customer identity experiences.", u:"https://aka.ms/ignite/entra" },
+{ c:"sec", p:"Microsoft Entra Global Secure Access", t:"Agentic traffic acquisition", s:"ga", d:"Improves visibility and enforcement by selectively acquiring agentic network traffic.", u:"https://aka.ms/ignite/entra", th:["govern"] },
+{ c:"sec", p:"Microsoft Entra Global Secure Access", t:"MCP Firewall", s:"preview", d:"Control access to MCP servers, tools, resources, prompts, protocols and transports.", w:"A network-level control point for which MCP tools agents can actually reach.", u:"https://aka.ms/ignite/entra", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Entra Global Secure Access", t:"Network controls for local and unsanctioned agents", s:"preview", d:"Network visibility and control over local agents, destinations, MCP servers and resources; coordinated Intune, Defender and Global Secure Access policies for unsanctioned agents through Agent 365; and risk-aware adaptive access.", u:"https://aka.ms/ignite/entra", th:["govern"] },
+{ c:"sec", p:"Microsoft Perception", t:"Microsoft Perception is generally available", s:"ga", d:"Formerly Project Perception. Red, blue and green team agents and playbooks for common security work. The Triage Agent covers about 80% of alerts in a typical Defender queue, and agents now reason over AWS, Salesforce and Okta data. Includes governance controls, audit logging and a cost calculator.", u:"https://aka.ms/perceptionignite" },
+{ c:"sec", p:"Microsoft Perception", t:"Web App Pen Test Agent", s:"preview", d:"Validates exploitable weaknesses in authorized web applications and provides evidence and remediation guidance.", u:"https://aka.ms/perceptionignite" },
+{ c:"sec", p:"Microsoft Perception", t:"Reduce exposure risk playbook", s:"preview", d:"The Risk Reduction Agent assesses ways to reduce risk, coordinates patching through Intune with IT in control, or shields vulnerabilities when patching is not immediately possible.", u:"https://aka.ms/perceptionignite" },
+{ c:"sec", p:"Microsoft Perception", t:"Playbooks to secure AI agents", s:"limited", d:"Brings Microsoft 365 registry data and security signals into one view of the agent landscape, with prioritized remediation and coordinated response.", n:"In private preview.", u:"https://aka.ms/perceptionignite", th:["govern"] },
+{ c:"sec", p:"Microsoft Perception", t:"AI Readiness Initiatives", s:"announced", d:"Structured plans for patching and vulnerability management, phishing-resistant admin authentication, and agent discovery and governance, with progress measured from live tenant data.", n:"In preview in January.", u:"https://aka.ms/exposurenewsignite", th:["govern"] },
+{ c:"sec", p:"Microsoft Intune", t:"Local AI agent governance in Intune", s:"preview", d:"Discover agents on managed devices through Agent 365, mark devices with unapproved agents noncompliant, block them with Conditional Access, and set boundaries for approved agents with Microsoft Execution Containers.", u:"https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-at-ignite/4570003", th:["govern"] },
+{ c:"sec", p:"Microsoft Purview", t:"More precise automatic classification and labeling", s:"preview", d:"Scalable, up-to-date classification and labeling of sensitive data such as financial records and personal information, with less manual tuning.", u:"https://aka.ms/SecureData/Blog", th:["govern"] },
+{ c:"sec", p:"Microsoft Purview", t:"Stronger data loss prevention for Copilot", s:"preview", d:"Blocks Copilot from referencing files with sensitive information even when they are not labeled, and extends prompt protection to attachments, linked files and text.", w:"Reduces the risk that unlabeled sensitive files surface in AI answers, a common blocker for Copilot rollouts.", u:"https://aka.ms/SecureData/Blog", k:1, th:["govern"] },
+{ c:"sec", p:"Microsoft Purview", t:"Data security for AI agents on Windows endpoints", s:"preview", d:"Control what data local AI agents can access and share, applying protections to individual agents or groups of agents.", u:"https://aka.ms/SecureData/Blog", th:["govern"] },
+
+// Windows, Edge & endpoints
+{ c:"win", p:"Copilot on Windows", t:"Copilot file management, PC diagnostics and taskbar search", s:"preview", d:"Describe file tasks in plain language, get help diagnosing PC issues from Windows diagnostic data, and reach Copilot from the new Windows Search on the taskbar, with IT policy controls.", u:"https://aka.ms/WindowsAtIgnite2026" },
+{ c:"win", p:"Windows", t:"Process container controls for AI agents", s:"preview", d:"Give each running agent or app a protected workspace with limits on what it can talk to (COM and IPC), which networks it can reach and how it proves its identity.", u:"https://aka.ms/WindowsAtIgnite2026", th:["govern"] },
+{ c:"win", p:"Windows", t:"Learning and permissive mode for agent policies", s:"ga", d:"Observe how an agent normally communicates with system services before enforcing restrictions, so policies do not break legitimate workflows.", u:"https://aka.ms/WindowsAtIgnite2026", th:["govern"] },
+{ c:"win", p:"Windows", t:"Windows Endpoint Security Platform", s:"ga", d:"A safer way for approved security products to protect devices while improving reliability.", u:"https://aka.ms/WindowsAtIgnite2026" },
+{ c:"win", p:"Windows", t:"Windows baseline protection", s:"limited", d:"Applies and maintains critical security settings from boot, enforcing hardware-rooted security and integrity features.", n:"In private preview.", u:"https://aka.ms/WindowsAtIgnite2026" },
+{ c:"win", p:"Windows + Intune", t:"Declarative device management", s:"preview", d:"IT defines the desired outcome and Windows works to apply and maintain it.", u:"https://aka.ms/WindowsAtIgnite2026" },
+{ c:"win", p:"Windows + Intune", t:"Windows management expansions", s:"limited", d:"Intune and Windows Autopatch support for Windows Server 2028 in client-like scenarios, automatic updates for all Windows apps through Enterprise App Management, experience controls for new Windows features, and OS reliability reporting in Autopatch.", n:"All in private preview.", u:"https://aka.ms/WindowsAtIgnite2026" },
+{ c:"win", p:"Windows 365", t:"Direct Stream enhancements", s:"ga", d:"More resilient connectivity and high-fidelity multimedia for Windows 365 Cloud PCs and Azure Virtual Desktop across variable networks.", n:"NVIDIA GPU streaming with up to two 4K streams at 60 frames per second comes in preview early next year in select regions.", u:"https://aka.ms/W365Ignite26Blog" },
+{ c:"win", p:"Windows 365", t:"Windows 365 admin assistant", s:"preview", d:"An AI experience in Intune to monitor Cloud PC health, investigate issues and identify likely causes.", u:"https://aka.ms/W365Ignite26Blog" },
+{ c:"win", p:"Windows 365", t:"Windows Mobile Application Management for Cloud PC access", s:"preview", d:"Apply security and data protection policies to the Windows App while the device accessing the Cloud PC stays unmanaged.", u:"https://aka.ms/W365Ignite26Blog" },
+{ c:"win", p:"Windows 365", t:"Context-based redirections", s:"ga", d:"Allow or restrict clipboard, drive, printer and USB redirection based on each connection's trust level, using Entra authentication context.", u:"https://aka.ms/W365Ignite26Blog" },
+{ c:"win", p:"Windows 365 for Agents", t:"Copilot Credits for Windows 365 for Agents", s:"ga", d:"Windows 365 for Agents is now eligible for Copilot Credits, for unified AI billing, governance, reporting and cost management. It is available as a computer-use tool in Copilot Studio.", n:"Use in the Microsoft Copilot harness in Copilot Studio is in preview in December.", u:"https://aka.ms/W365Ignite26Blog", th:["apps"] },
+{ c:"win", p:"Windows 365 for Agents", t:"Windows 365 for Agents MCP for Microsoft Foundry", s:"announced", d:"Foundry builders will be able to use the Windows 365 for Agents MCP server so agents run computer-use tasks on governed Cloud PCs.", n:"Preview early next year.", w:"A governed way for Foundry agents to operate legacy apps that have no API.", u:"https://aka.ms/W365Ignite26Blog", k:1, th:["infra"] },
+{ c:"win", p:"Windows 365 for Agents", t:"Agent identities for on-premises apps and persistent Cloud PCs", s:"preview", d:"Agents on Windows 365 for Agents Cloud PCs can reach on-premises apps using agent identities, and persistent Cloud PCs (in Frontier) support always-on personal agents.", u:"https://aka.ms/W365Ignite26Blog", th:["govern"] },
+{ c:"win", p:"Windows 365", t:"Cloud PCs for local AI models", s:"ga", d:"Cloud PCs with up to 32 vCPUs and GPUs run the latest local AI models, including with Foundry Local, at predictable subscription cost.", u:"https://aka.ms/WindowsAtIgnite2026", th:["infra"] },
+{ c:"win", p:"Windows Server", t:"Windows Server 2025 with AVD Hybrid for AI development", s:"limited", d:"Multi-user AI development environments managed through Windows Server and Azure Virtual Desktop, running models in environments you manage.", n:"In private preview.", u:"https://aka.ms/WindowsAtIgnite2026", th:["infra"] },
+{ c:"win", p:"Edge for Business", t:"Skills recorder for Copilot Cowork", s:"preview", d:"Record a browser workflow and turn it into a reusable, shareable Cowork skill that runs the same steps every time within the employee's permissions. IT controls when it is enabled.", u:"https://aka.ms/EdgeIgnite26" },
+{ c:"win", p:"Edge for Business", t:"Managed agent browsing", s:"preview", d:"IT can require Microsoft and third-party agents to use Edge for Business for browser tasks. Each agent works in its own window with its own Entra agent identity and visual cues.", u:"https://aka.ms/EdgeIgnite26", th:["govern"] },
+{ c:"win", p:"Edge for Business", t:"Extension safety", s:"ga", d:"An organization-wide extension inventory with Akamai and Spin.AI risk scores at extension and version level.", n:"Extension leak control, which stops selected extensions reading protected pages, is in preview.", u:"https://aka.ms/EdgeIgnite26" },
+{ c:"win", p:"Edge for Business", t:"Microsoft Sentinel connector for Edge for Business", s:"preview", d:"Brings browser security events and audit logs into Sentinel for investigation and hunting.", u:"https://aka.ms/EdgeIgnite26" },
+{ c:"win", p:"Edge for Business", t:"Global Secure Access in Edge for Business", s:"preview", d:"Reach private web apps through the signed-in work profile on Windows, with no separate VPN client, network agent or extension.", u:"https://aka.ms/EdgeIgnite26" }
+];
+</script>
+<script>
+(function () {
+  const CATS = [
+    { id: "data", name: "Data & analytics", blurb: "Microsoft Fabric, Fabric IQ, OneLake and Power BI", color: "#0f766e" },
+    { id: "db", name: "Databases", blurb: "PostgreSQL, Azure SQL, Cosmos DB, DocumentDB and Redis", color: "#1d4a7a" },
+    { id: "iq", name: "Microsoft IQ & knowledge", blurb: "The Microsoft IQ platform, Foundry IQ, Web IQ and Work IQ. Fabric IQ updates are under Data & analytics", color: "#7c3aed" },
+    { id: "ai", name: "Foundry, models & agents", blurb: "Models, evaluation, optimization and training", color: "#b11f4b" },
+    { id: "apps", name: "Apps & developers", blurb: "Fabric apps, Power BI apps, Copilot Code, SDKs and modernization", color: "#c2410c" },
+    { id: "infra", name: "Infrastructure & operations", blurb: "Compute, AKS, confidential computing, agentic ops and Windows Server", color: "#475569" },
+    { id: "copilot", name: "Copilot & business apps", blurb: "The Microsoft Copilot app, Dynamics 365 and Salesforce", color: "#0369a1" },
+    { id: "sec", name: "Security & governance", blurb: "Agent 365, Defender, Entra, Purview, Intune and Perception", color: "#b45309" },
+    { id: "win", name: "Windows, Edge & endpoints", blurb: "Windows, Windows 365 and Edge for Business", color: "#15803d" }
+  ];
+  const STATUS = [
+    { id: "ga", name: "Generally available", short: "GA", color: "#16a34a", def: "Released for production use, under the product's normal terms and support." },
+    { id: "preview", name: "Public preview", short: "Preview", color: "#d97706", def: "Available to try now. Features, pricing and support can change before general availability." },
+    { id: "limited", name: "Private or limited preview", short: "Private preview", color: "#7c3aed", def: "Limited preview, private preview, early access program or pilot. Usually requires sign-up or invitation." },
+    { id: "frontier", name: "Frontier program", short: "Frontier", color: "#0284c7", def: "Rolling out through Microsoft's Frontier program, which gives customers early access to new Copilot experiences." },
+    { id: "announced", name: "Announced, coming later", short: "Coming later", color: "#64748b", def: "Announced with a future date, or without a release status in the source. Check the linked announcement for timing." }
+  ];
+  const THEMES = [
+    { id: "context", name: "Your context is the advantage", text: "Microsoft IQ packages business data, documents, work signals and web knowledge as reusable, governed context for every agent." },
+    { id: "apps", name: "From trusted data to working apps", text: "Fabric apps, Power BI app creation, Copilot Code and HorizonDB shorten the path from a semantic model or idea to a governed app." },
+    { id: "postgres", name: "PostgreSQL gets two homes", text: "Azure HorizonDB is generally available for mission-critical apps, and Fabric HorizonDB brings serverless PostgreSQL into Fabric." },
+    { id: "govern", name: "Every agent gets an identity and guardrails", text: "Agent 365, Entra Agent ID, Defender, Purview, Intune and Windows add discovery, risk scoring, runtime protection and isolation for agents." },
+    { id: "improve", name: "Agents that improve in production", text: "Evaluations, insights, the agent optimizer, training and new decision models turn production signals into measurable gains." },
+    { id: "infra", name: "AI on infrastructure you control", text: "Foundry on your own AKS clusters, agent sandboxes, Cobalt 200, confidential computing and Windows Server 2028 hybrid AI." }
+  ];
+  const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
+  const QUICK = ["Fabric", "OneLake", "Power BI", "Foundry", "PostgreSQL", "MCP", "Agent 365", "Copilot", "Salesforce", "Claude"];
+  const ROLES = [
+    { id: "data", name: "Data & analytics teams", cats: ["data", "db", "iq"] },
+    { id: "dev", name: "AI & app developers", cats: ["ai", "iq", "apps", "db"] },
+    { id: "it", name: "IT, security & governance", cats: ["sec", "win", "infra"] },
+    { id: "biz", name: "Business & productivity leads", cats: ["copilot", "apps"] },
+    { id: "platform", name: "Cloud platform teams", cats: ["infra", "db", "ai"] }
+  ];
+  const roleById = Object.fromEntries(ROLES.map(r => [r.id, r]));
+  const stById = Object.fromEntries(STATUS.map(s => [s.id, s]));
+  const slug = s => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  ITEMS.forEach((it, i) => { it.id = slug(it.t); it.i = i; it.th = it.th || []; it.text = [it.t, it.p, it.d, it.w || "", it.n || "", catById[it.c].name, stById[it.s].name].join(" ").toLowerCase(); });
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STORE = "ignite26-shortlist";
+  let saved = new Set();
+  try { saved = new Set(JSON.parse(localStorage.getItem(STORE) || "[]")); } catch (e) { saved = new Set(); }
+  const state = { role: null, cat: "all", status: new Set(), theme: null, q: "", picks: false, only: false, group: "cat" };
+
+  function sourceLabel(u) {
+    if (u.includes("news.microsoft.com")) return "Book of News";
+    if (u.includes("community.fabric.microsoft.com")) return "Fabric Updates Blog";
+    if (u.includes("introducing-the-new-microsoft-iq")) return "Microsoft IQ launch blog";
+    if (u.includes("azure.microsoft.com/en-us/blog")) return "Azure Blog";
+    if (u.includes("techcommunity.microsoft.com") || u.includes("aka.ms/cowork")) return "Tech Community blog";
+    if (u.includes("MicrosoftIgnite26Blog")) return "Microsoft Copilot blog";
+    if (u.includes("microsoft.com/en-us/security/blog")) return "Microsoft Security Blog";
+    return "Announcement";
+  }
+
+  function matches(it, skip) {
+    if (state.role && !roleById[state.role].cats.includes(it.c)) return false;
+    if (skip !== "cat" && state.cat !== "all" && it.c !== state.cat) return false;
+    if (skip !== "status" && state.status.size && !state.status.has(it.s)) return false;
+    if (state.theme && !it.th.includes(state.theme)) return false;
+    if (state.picks && !it.k) return false;
+    if (state.only && !saved.has(it.id)) return false;
+    if (state.q) { const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean); if (!terms.every(t => it.text.includes(t))) return false; }
+    return true;
+  }
+
+  function hl(s) {
+    const safe = esc(s);
+    if (!state.q.trim()) return safe;
+    const terms = state.q.trim().split(/\s+/).filter(t => t.length > 1).map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!terms.length) return safe;
+    return safe.replace(new RegExp("(" + terms.join("|") + ")(?![^<]*>)", "gi"), "<mark>$1</mark>");
+  }
+
+  function countUp(el, target) {
+    if (reduceMotion) { el.textContent = target; return; }
+    const start = performance.now(), dur = 900;
+    (function step(now) { const p = Math.min(1, (now - start) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(start);
+  }
+
+  function renderStatic() {
+    const by = s => ITEMS.filter(i => i.s === s).length;
+    const stats = [["all", ITEMS.length, "announcements"], ...STATUS.map(s => [s.id, by(s.id), s.name.toLowerCase()])];
+    $("stats").innerHTML = stats.map(([id, n, label]) => `<button class="stat" type="button" data-st="${id}"><b data-n="${n}">0</b><span>${esc(label)}</span></button>`).join("");
+    $("stats").querySelectorAll("b").forEach(b => countUp(b, +b.dataset.n));
+    $("stats").addEventListener("click", e => {
+      const b = e.target.closest(".stat"); if (!b) return;
+      state.status = b.dataset.st === "all" ? new Set() : new Set([b.dataset.st]);
+      update(); $("explorer").scrollIntoView();
+    });
+
+    $("themes").innerHTML = THEMES.map(t => `<button class="theme" type="button" data-th="${t.id}" aria-pressed="false"><span class="num">${ITEMS.filter(i => i.th.includes(t.id)).length}</span><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p></button>`).join("");
+    $("themes").addEventListener("click", e => {
+      const b = e.target.closest(".theme"); if (!b) return;
+      state.theme = state.theme === b.dataset.th ? null : b.dataset.th;
+      update(); if (state.theme) $("explorer").scrollIntoView();
+    });
+
+    const max = Math.max(...CATS.map(c => ITEMS.filter(i => i.c === c.id).length));
+    $("glanceRows").innerHTML = CATS.map(c => {
+      const list = ITEMS.filter(i => i.c === c.id);
+      const segs = STATUS.map(s => { const n = list.filter(i => i.s === s.id).length; return n ? `<i style="width:${(n / max) * 100}%;background:${s.color}" title="${esc(s.name)}: ${n}"></i>` : ""; }).join("");
+      const parts = STATUS.map(s => [s.short, list.filter(i => i.s === s.id).length]).filter(x => x[1]).map(x => x[1] + " " + x[0]).join(", ");
+      return `<button class="grow" type="button" data-cat="${c.id}" aria-pressed="false" aria-label="${esc(c.name)}: ${list.length} updates (${esc(parts)})"><span class="gname"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="bar">${segs}</span><span class="gtot">${list.length}</span></button>`;
+    }).join("");
+    $("glanceRows").addEventListener("click", e => {
+      const b = e.target.closest(".grow"); if (!b) return;
+      state.cat = state.cat === b.dataset.cat ? "all" : b.dataset.cat;
+      update(); $("explorer").scrollIntoView();
+    });
+    $("legend").innerHTML = STATUS.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
+    $("defs").innerHTML = STATUS.map(s => `<div class="def"><span class="pill s-${s.id}">${esc(s.name)}</span><br>${esc(s.def)}</div>`).join("");
+  }
+
+  function renderChips() {
+    $("roleChips").innerHTML = `<span class="lbl">View as</span>` + [{ id: "", name: "Everyone" }, ...ROLES].map(r =>
+      `<button class="chip" type="button" data-role="${r.id}" aria-pressed="${(state.role || "") === r.id}">${esc(r.name)}</button>`).join("");
+    const cc = c => ITEMS.filter(i => matches(i, "cat") && (c === "all" || i.c === c)).length;
+    const visibleCats = state.role ? CATS.filter(c => roleById[state.role].cats.includes(c.id)) : CATS;
+    $("catChips").innerHTML = `<span class="lbl">Area</span>` + [{ id: "all", name: "All areas" }, ...visibleCats].map(c =>
+      `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${c.color ? `<span class="dot" style="background:${c.color}"></span>` : ""}${esc(c.name)} <span class="c">${cc(c.id)}</span></button>`).join("");
+    const sc = s => ITEMS.filter(i => matches(i, "status") && i.s === s).length;
+    $("statusChips").innerHTML = `<span class="lbl">Status</span>` + STATUS.map(s =>
+      `<button class="chip st" type="button" data-st="${s.id}" aria-pressed="${state.status.has(s.id)}" style="${state.status.has(s.id) ? `background:${s.color};border-color:${s.color}` : ""}"><span class="dot" style="background:${s.color}"></span>${esc(s.name)} <span class="c">${sc(s.id)}</span></button>`).join("");
+    $("quickChips").innerHTML = `<span class="lbl">Quick search</span>` + QUICK.map(q =>
+      `<button class="chip" type="button" data-q="${esc(q)}" aria-pressed="${state.q.toLowerCase() === q.toLowerCase()}">${esc(q)}</button>`).join("");
+  }
+
+  function cardHtml(it) {
+    const c = catById[it.c], s = stById[it.s], on = saved.has(it.id);
+    return `<article class="card" style="--cat:${c.color}" id="item-${it.id}">
+      <div class="ctop"><span class="prod">${hl(it.p)}</span><span class="pill s-${it.s}">${esc(s.name)}</span></div>
+      <h4>${hl(it.t)}</h4>
+      <p>${hl(it.d)}</p>
+      ${it.n ? `<p class="note">${hl(it.n)}</p>` : ""}
+      ${it.w ? `<div class="why"><b>Why it matters:</b> ${hl(it.w)}</div>` : ""}
+      <div class="cfoot"><span><a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(sourceLabel(it.u))} &#8599;</a>${it.k ? ` &nbsp;<span class="pick">DATA &amp; AI PICK</span>` : ""}</span>
+      <button class="star" type="button" data-id="${it.id}" aria-pressed="${on}" aria-label="${on ? "Remove from" : "Save to"} shortlist: ${esc(it.t)}">${on ? "&#9733; Saved" : "&#9734; Save"}</button></div>
+    </article>`;
+  }
+
+  function renderResults() {
+    const list = ITEMS.filter(i => matches(i));
+    let groups;
+    if (state.group === "cat") groups = CATS.map(c => ({ title: c.name, sub: c.blurb, color: c.color, items: list.filter(i => i.c === c.id) }));
+    else if (state.group === "status") groups = STATUS.map(s => ({ title: s.name, sub: s.def, color: s.color, items: list.filter(i => i.s === s.id) }));
+    else groups = [{ title: null, items: list }];
+    $("results").innerHTML = groups.filter(g => g.items.length).map(g =>
+      `<div class="group">${g.title ? `<div class="ghead"><h3><span class="dot" style="background:${g.color}"></span>${esc(g.title)}</h3><small>${g.items.length} ${g.items.length === 1 ? "update" : "updates"} &middot; ${esc(g.sub)}</small></div>` : ""}<div class="cards">${g.items.map(cardHtml).join("")}</div></div>`).join("");
+    $("empty").style.display = list.length ? "none" : "block";
+    const filtered = state.role || state.cat !== "all" || state.status.size || state.theme || state.q || state.picks || state.only;
+    $("count").textContent = filtered ? `Showing ${list.length} of ${ITEMS.length} updates` : `Showing all ${ITEMS.length} updates`;
+    const th = THEMES.find(t => t.id === state.theme);
+    $("activeTheme").style.display = th ? "inline-flex" : "none";
+    $("activeThemeName").textContent = th ? "Theme: " + th.name : "";
+  }
+
+  function renderShortlist() {
+    const list = ITEMS.filter(i => saved.has(i.id));
+    $("fabCount").textContent = list.length;
+    $("drawerBody").innerHTML = list.length
+      ? `<ol>${list.map(i => `<li><a href="#item-${i.id}" data-jump="${i.id}">${esc(i.t)}</a><small>${esc(i.p)} &middot; ${esc(stById[i.s].name)}</small></li>`).join("")}</ol>`
+      : `<p class="note" style="font-style:normal">Nothing saved yet. Select <b>Save</b> on any announcement to collect it here. Your shortlist stays in this browser.</p>`;
+    $("showList").setAttribute("aria-pressed", state.only);
+    $("showList").textContent = state.only ? "Show all" : "Show only these";
+  }
+
+  function syncControls() {
+    $("q").value = state.q;
+    const active = (state.role ? 1 : 0) + (state.cat !== "all" ? 1 : 0) + state.status.size + (state.theme ? 1 : 0);
+    $("filtersBtn").textContent = active ? `Filters (${active})` : "Filters";
+    $("picksBtn").setAttribute("aria-pressed", state.picks);
+    $("groupSel").value = state.group;
+    document.querySelectorAll(".theme").forEach(b => b.setAttribute("aria-pressed", b.dataset.th === state.theme));
+    document.querySelectorAll(".grow").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
+  }
+
+  function writeHash() {
+    const p = new URLSearchParams();
+    if (state.role) p.set("role", state.role);
+    if (state.cat !== "all") p.set("area", state.cat);
+    if (state.status.size) p.set("status", [...state.status].join(","));
+    if (state.theme) p.set("theme", state.theme);
+    if (state.q) p.set("q", state.q);
+    if (state.picks) p.set("picks", "1");
+    if (state.group !== "cat") p.set("group", state.group);
+    const h = p.toString();
+    history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  }
+
+  function readHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (roleById[p.get("role")]) state.role = p.get("role");
+    if (catById[p.get("area")]) state.cat = p.get("area");
+    if (p.get("status")) state.status = new Set(p.get("status").split(",").filter(s => stById[s]));
+    if (THEMES.some(t => t.id === p.get("theme"))) state.theme = p.get("theme");
+    if (p.get("q")) state.q = p.get("q");
+    state.picks = p.get("picks") === "1";
+    if (["cat", "status", "none"].includes(p.get("group"))) state.group = p.get("group");
+  }
+
+  function update() { syncControls(); renderChips(); renderResults(); renderShortlist(); writeHash(); }
+
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1900); }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); toast(msg); }
+    catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast(msg); }
+  }
+  function persist() { try { localStorage.setItem(STORE, JSON.stringify([...saved])); } catch (e) {} }
+  function openDrawer(open) { $("drawer").classList.toggle("open", open); $("fab").setAttribute("aria-expanded", open); if (open) $("closeDrawer").focus(); }
+
+  let qTimer;
+  $("q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 120); });
+  $("picksBtn").addEventListener("click", () => { state.picks = !state.picks; update(); });
+  $("groupSel").addEventListener("change", e => { state.group = e.target.value; update(); });
+  $("resetBtn").addEventListener("click", () => { Object.assign(state, { role: null, cat: "all", status: new Set(), theme: null, q: "", picks: false, only: false, group: "cat" }); update(); });
+  $("shareBtn").addEventListener("click", () => copy(location.href, "Link to this view copied"));
+  $("clearTheme").addEventListener("click", () => { state.theme = null; update(); });
+  $("roleChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.role = b.dataset.role || null; state.cat = "all"; update(); });
+  $("catChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.cat; update(); });
+  $("statusChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const s = b.dataset.st; state.status.has(s) ? state.status.delete(s) : state.status.add(s); update(); });
+  $("quickChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.q = state.q.toLowerCase() === b.dataset.q.toLowerCase() ? "" : b.dataset.q; update(); });
+  $("results").addEventListener("click", e => {
+    const b = e.target.closest(".star"); if (!b) return;
+    const id = b.dataset.id; const on = !saved.has(id);
+    on ? saved.add(id) : saved.delete(id); persist();
+    b.setAttribute("aria-pressed", on); b.innerHTML = on ? "&#9733; Saved" : "&#9734; Save";
+    b.setAttribute("aria-label", (on ? "Remove from" : "Save to") + " shortlist: " + ITEMS.find(i => i.id === id).t);
+    if (state.only && !on) renderResults();
+    renderShortlist(); toast(on ? "Saved to your shortlist" : "Removed from your shortlist");
+  });
+  $("fab").addEventListener("click", () => openDrawer(!$("drawer").classList.contains("open")));
+  $("closeDrawer").addEventListener("click", () => { openDrawer(false); $("fab").focus(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && $("drawer").classList.contains("open")) { openDrawer(false); $("fab").focus(); }
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); $("q").focus(); }
+  });
+  $("drawerBody").addEventListener("click", e => {
+    const a = e.target.closest("[data-jump]"); if (!a) return; e.preventDefault();
+    let el = document.getElementById("item-" + a.dataset.jump);
+    if (!el) { Object.assign(state, { role: null, cat: "all", status: new Set(), theme: null, q: "", picks: false }); update(); el = document.getElementById("item-" + a.dataset.jump); }
+    openDrawer(false); el.scrollIntoView({ block: "center" }); el.animate && !reduceMotion && el.animate([{ boxShadow: "0 0 0 4px #e0a400" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1400 });
+  });
+  $("copyList").addEventListener("click", () => {
+    const list = ITEMS.filter(i => saved.has(i.id));
+    if (!list.length) { toast("Your shortlist is empty"); return; }
+    const text = "Microsoft Ignite 2026: my shortlist\n\n" + list.map((i, n) => `${n + 1}. ${i.t} (${stById[i.s].name})\n   ${i.d}\n   Source: ${i.u}`).join("\n\n");
+    copy(text, "Shortlist copied as text");
+  });
+  $("showList").addEventListener("click", () => { state.only = !state.only; update(); if (state.only) { openDrawer(false); $("explorer").scrollIntoView(); } });
+  $("clearList").addEventListener("click", () => { saved.clear(); persist(); state.only = false; update(); toast("Shortlist cleared"); });
+
+  const root = document.documentElement;
+  function setTheme(t) { root.dataset.theme = t; $("themeBtn").textContent = t === "dark" ? "Light mode" : "Dark mode"; try { localStorage.setItem("ignite26-theme", t); } catch (e) {} }
+  let pref = null; try { pref = localStorage.getItem("ignite26-theme"); } catch (e) {}
+  setTheme(pref || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  $("themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+  const toolbar = $("toolbar");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      const stuck = !e.isIntersecting && e.boundingClientRect.top < 0;
+      toolbar.classList.toggle("stuck", stuck);
+      if (!stuck) { toolbar.classList.remove("expanded"); $("filtersBtn").setAttribute("aria-expanded", "false"); }
+    }).observe($("tbSentinel"));
+  }
+  $("filtersBtn").addEventListener("click", () => { const open = toolbar.classList.toggle("expanded"); $("filtersBtn").setAttribute("aria-expanded", open); });
+
+  readHash();
+  renderStatic();
+  update();
+  window.addEventListener("hashchange", () => { Object.assign(state, { role: null, cat: "all", status: new Set(), theme: null, q: "", picks: false, group: "cat" }); readHash(); update(); $("explorer").scrollIntoView(); });
+})();
+</script>
+</body>
+</html>
