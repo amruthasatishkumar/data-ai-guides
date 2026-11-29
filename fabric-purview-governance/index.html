@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data governance with Microsoft Fabric and Microsoft Purview: what changed and what's next | Data &amp; AI Guides</title>
+<meta name="description" content="A plain-language guide to Microsoft's data governance direction: the OneLake catalog in Microsoft Fabric for governance, Microsoft Purview for security and compliance, what is available now, and what is next.">
+<style>
+  :root {
+    color-scheme: light;
+    --paper:#faf7f2; --card:#ffffff; --ink:#1f2328; --soft:#5d636b; --rule:#e6dfd3; --accent:#0e6b62; --coral:#c2502f; --tint:#f2ece2;
+    --fabric:#0e6b62; --fabric-bg:#e3f2ef; --purview:#5b3fa8; --purview-bg:#eee9fa; --enforce:#1d4a7a; --enforce-bg:#e3edf8;
+    --ga:#17703a; --ga-bg:#e5f3e9; --pre:#9a5708; --pre-bg:#fbeedb; --plan:#0b6aa0; --plan-bg:#e2f0f9; --dir:#4b5563; --dir-bg:#eceef1; --ret:#a1281f; --ret-bg:#fbe6e3;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",Aptos,Arial,sans-serif; line-height:1.6; }
+  a { color:var(--accent); }
+  button, input { font:inherit; color:inherit; }
+  :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+  .col { max-width:1080px; margin:0 auto; padding:0 24px; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  header.mast { padding:22px 0 30px; border-bottom:1px solid var(--rule); }
+  .crumbs { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+  .crumbs a { text-decoration:none; }
+  .kicker { margin-top:28px; font-size:12.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--coral); }
+  h1 { font-family:Georgia,serif; font-size:44px; line-height:1.1; margin:10px 0 14px; max-width:880px; letter-spacing:-.01em; }
+  .dek { font-size:18.5px; color:var(--soft); max-width:780px; margin:0; }
+  .oneline { margin-top:22px; background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--accent); border-radius:4px; padding:16px 20px; max-width:900px; }
+  .oneline b { display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); margin-bottom:4px; }
+  .oneline p { margin:0; font-size:17px; }
+  .note { margin-top:16px; max-width:900px; font-size:13.5px; color:var(--soft); border-left:3px solid var(--coral); padding:2px 0 2px 12px; }
+
+  nav.toc { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--rule); }
+  .tocrow { display:flex; gap:4px; overflow-x:auto; padding:8px 0; }
+  .toc a { white-space:nowrap; text-decoration:none; color:var(--soft); font-weight:600; font-size:14px; padding:6px 11px; border-radius:8px; }
+  .toc a:hover { background:var(--tint); color:var(--ink); }
+  .toc a.on { background:var(--ink); color:var(--paper); }
+
+  section.part { padding-top:44px; padding-bottom:8px; }
+  .phead { display:grid; grid-template-columns:90px 1fr; gap:20px; border-top:2px solid var(--ink); padding-top:14px; margin-bottom:18px; }
+  .pnum { font-family:Georgia,serif; font-size:52px; line-height:.9; color:var(--rule); }
+  .phead h2 { font-family:Georgia,serif; font-size:30px; margin:0 0 6px; line-height:1.15; }
+  .phead p { margin:0; color:var(--soft); max-width:780px; font-size:16px; }
+  .body { margin-left:110px; }
+
+  .chip { display:inline-block; border-radius:12px; padding:2px 9px; font-weight:700; font-size:11.5px; white-space:nowrap; }
+  .s-ga { color:var(--ga); background:var(--ga-bg); } .s-preview { color:var(--pre); background:var(--pre-bg); }
+  .s-planned { color:var(--plan); background:var(--plan-bg); } .s-direction { color:var(--dir); background:var(--dir-bg); } .s-retiring { color:var(--ret); background:var(--ret-bg); }
+
+  /* timeline */
+  .timeline { list-style:none; margin:0; padding:0; border-left:2px solid var(--rule); }
+  .timeline li { position:relative; padding:0 0 22px 24px; }
+  .timeline li::before { content:""; position:absolute; left:-8px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--card); border:3px solid var(--accent); }
+  .timeline li.future::before { border-color:var(--ret); }
+  .timeline .when { font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); }
+  .timeline h3 { margin:2px 0 4px; font-size:17.5px; }
+  .timeline p { margin:0; font-size:15px; max-width:760px; }
+  .changes { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
+  .box { background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:16px 18px; }
+  .box h3 { margin:0 0 8px; font-size:16px; }
+  .box ul { margin:0; padding-left:18px; font-size:14.5px; }
+  .box li { margin-bottom:4px; }
+  .box.stay { border-top:4px solid var(--ga); } .box.go { border-top:4px solid var(--ret); }
+
+  /* layers */
+  .layers { display:grid; gap:10px; }
+  .layer { display:grid; grid-template-columns:200px 1fr; gap:0; border-radius:4px; overflow:hidden; border:1px solid var(--rule); background:var(--card); cursor:pointer; text-align:left; padding:0; width:100%; }
+  .layer .tag { padding:16px 18px; color:#fff; font-weight:700; font-size:15px; display:flex; flex-direction:column; justify-content:center; }
+  .layer .tag small { font-weight:500; opacity:.85; font-size:12.5px; }
+  .layer .desc { padding:14px 18px; font-size:15px; }
+  .layer .desc b { display:block; font-size:16px; margin-bottom:2px; }
+  .layer[aria-expanded="true"] { box-shadow:0 0 0 2px var(--ink); }
+  .l-gov .tag { background:var(--fabric); } .l-enf .tag { background:var(--enforce); } .l-pro .tag { background:var(--purview); } .l-con .tag { background:#7a6a55; }
+  .layer-detail { display:none; background:var(--card); border:1px solid var(--rule); border-top:0; margin-top:-10px; padding:12px 18px 14px 218px; font-size:14.5px; border-radius:0 0 4px 4px; }
+  .layer-detail.open { display:block; }
+  .layer-detail ul { margin:4px 0; padding-left:18px; }
+  .rule3 { margin-top:16px; font-size:15px; background:var(--tint); border-radius:4px; padding:12px 16px; }
+
+  /* job finder */
+  .finder { display:grid; grid-template-columns:minmax(240px,.9fr) 1.4fr; gap:18px; }
+  @media (max-width:900px) { .answer { order:-1; } }
+  .jobs { display:grid; gap:6px; align-content:start; }
+  .job { text-align:left; background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:9px 12px; cursor:pointer; font-size:14.5px; font-weight:600; }
+  .job:hover { border-color:var(--ink); }
+  .job[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .answer { background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:20px 22px; position:sticky; top:70px; align-self:start; }
+  .answer .who { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:12px; color:#fff; margin-bottom:8px; }
+  .who-fabric { background:var(--fabric); } .who-purview { background:var(--purview); } .who-both { background:linear-gradient(90deg,var(--fabric),var(--purview)); } .who-partner { background:#7a6a55; } .who-enforce { background:var(--enforce); }
+  .answer h3 { font-family:Georgia,serif; font-size:22px; margin:0 0 8px; line-height:1.25; }
+  .answer p { margin:0 0 10px; font-size:15px; }
+  .answer .watch { font-size:14px; background:var(--tint); border-radius:4px; padding:8px 12px; }
+  .answer .links { font-size:13.5px; margin-top:10px; }
+
+  /* capability explorer */
+  .ctools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  .fchip { border:1px solid var(--rule); background:var(--card); border-radius:18px; padding:5px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .fchip[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .ctools input { flex:1 1 220px; border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:7px 11px; font-size:14px; }
+  .lbl { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); }
+  .cgroup { margin:18px 0 6px; }
+  .cgroup h3 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); margin:0 0 8px; display:flex; gap:8px; align-items:center; }
+  .cgroup h3 .bar { width:14px; height:14px; border-radius:3px; }
+  .caps { border-top:1px solid var(--rule); }
+  details.cap { border-bottom:1px solid var(--rule); }
+  details.cap summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto auto 16px; gap:12px; align-items:center; padding:10px 4px; }
+  details.cap summary::-webkit-details-marker { display:none; }
+  details.cap summary::after { content:"+"; color:var(--soft); font-size:18px; text-align:center; }
+  details.cap[open] summary::after { content:"\2212"; }
+  .cap .t { font-weight:600; font-size:15px; }
+  .cap .when { font-size:12.5px; color:var(--soft); white-space:nowrap; }
+  .cap .d { padding:0 30px 12px 4px; font-size:14.5px; }
+  .cap .d p { margin:0 0 6px; }
+  .cap .src { font-size:13px; font-weight:600; text-decoration:none; }
+  .empty { display:none; color:var(--soft); padding:10px 0; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px 18px; font-size:13px; color:var(--soft); margin:6px 0 0; }
+
+  /* start here */
+  .paths { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .path { background:var(--card); border:1px solid var(--rule); border-radius:20px; padding:8px 14px; font-weight:600; font-size:14px; cursor:pointer; }
+  .path[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .plan { background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:20px 24px; }
+  .plan h3 { font-family:Georgia,serif; font-size:22px; margin:0 0 6px; }
+  .plan .sum { margin:0 0 12px; font-size:15.5px; }
+  .plan ol { margin:0 0 10px; padding-left:22px; font-size:15px; }
+  .plan li { margin-bottom:6px; }
+  .plan .avoid { font-size:14.5px; border-left:3px solid var(--coral); padding:2px 0 2px 12px; margin:10px 0 0; }
+
+  /* mapping */
+  .map { width:100%; border-collapse:collapse; font-size:14.5px; background:var(--card); border:1px solid var(--rule); }
+  .map th { text-align:left; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); padding:10px 12px; border-bottom:2px solid var(--ink); background:var(--tint); }
+  .map td { padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .map td:first-child { font-weight:600; width:24%; }
+  .fit { font-size:11.5px; font-weight:700; border-radius:10px; padding:2px 8px; white-space:nowrap; }
+  .fit-yes { color:var(--ga); background:var(--ga-bg); } .fit-part { color:var(--pre); background:var(--pre-bg); } .fit-pv { color:var(--purview); background:var(--purview-bg); }
+
+  /* steps */
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .steps li { background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:14px 14px 12px; font-size:14px; }
+  .steps li::before { counter-increment:s; content:counter(s); display:block; font-family:Georgia,serif; font-size:28px; color:var(--coral); line-height:1; margin-bottom:6px; }
+  .steps b { display:block; font-size:15px; margin-bottom:4px; }
+
+  /* faq */
+  .faq details { background:var(--card); border:1px solid var(--rule); border-radius:6px; margin-bottom:8px; padding:0 16px; }
+  .faq summary { cursor:pointer; font-weight:600; padding:12px 0; font-size:15.5px; }
+  .faq details[open] summary { border-bottom:1px dashed var(--rule); }
+  .faq p { margin:10px 0 12px; font-size:15px; }
+
+  .sources ul { columns:2; column-gap:30px; padding-left:18px; font-size:14px; }
+  .sources li { margin-bottom:6px; break-inside:avoid; }
+  .site-foot { max-width:1080px; margin:36px auto 28px; padding:14px 24px 0; border-top:1px solid var(--rule); font:13px/1.55 "Segoe UI",Arial,sans-serif; color:var(--soft); }
+  .site-foot a { color:var(--accent); }
+  mark { background:#ffe9a6; color:inherit; padding:0 1px; border-radius:2px; }
+
+  @media (max-width:900px) {
+    h1 { font-size:32px; }
+    .phead { grid-template-columns:1fr; gap:2px; } .pnum { font-size:36px; }
+    .body { margin-left:0; }
+    .changes, .finder { grid-template-columns:1fr; }
+    .answer { position:static; }
+    .layer { grid-template-columns:1fr; } .layer-detail { padding-left:18px; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .sources ul { columns:1; }
+    .map td:first-child { width:auto; }
+    details.cap summary { grid-template-columns:1fr auto 16px; } details.cap summary .when { display:none; }
+  }
+  @media (max-width:560px) { .steps { grid-template-columns:1fr; } .map thead { display:none; } .map td { display:block; border-bottom:0; padding:6px 12px; } .map tr { display:block; border-bottom:1px solid var(--rule); padding:6px 0; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  @media print { nav.toc { display:none; } details, .box, .plan { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="col">
+    <div class="crumbs"><a href="../">&larr; Data &amp; AI Guides</a><a href="../onelake/">Deep dive: OneLake guide &rarr;</a></div>
+    <div class="kicker">Data governance &middot; Microsoft Fabric &amp; Microsoft Purview</div>
+    <h1>Data governance with Fabric and Purview: what changed, what's available, what's next</h1>
+    <p class="dek">Microsoft has made the OneLake catalog in Microsoft Fabric its data governance product, and Microsoft Purview its home for data security and compliance. This guide explains what that means in plain terms, which tool does which job, what you can use today, and how to plan your next steps.</p>
+    <div class="oneline"><b>In one sentence</b><p>Govern your data in <strong>Microsoft Fabric</strong> with the OneLake catalog, protect and audit it with <strong>Microsoft Purview</strong>, and if you use Purview Data Governance today, plan your move before support ends on <strong>November 12, 2027</strong>.</p></div>
+    <p class="note">Independent explainer put together by Amrutha Satishkumar from public Microsoft announcements and documentation, and shared as is. It is not updated regularly, so check the linked sources before you rely on a release status or date. It is personal work and is not official guidance from any organization.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="col"><div class="tocrow" id="toc">
+  <a href="#changed">What changed</a><a href="#who">Who does what</a><a href="#finder">Find the right tool</a><a href="#now">Available now and next</a><a href="#start">Where to start</a><a href="#moving">Moving from Purview DG</a><a href="#faq">Questions</a><a href="#sources">Sources</a>
+</div></div></nav>
+
+<main>
+  <section class="part col" id="changed" aria-labelledby="h-changed">
+    <div class="phead"><div class="pnum" aria-hidden="true">01</div><div><h2 id="h-changed">What changed</h2><p>Governance is moving into the data platform. Security and compliance stay in Purview.</p></div></div>
+    <div class="body">
+      <ol class="timeline">
+        <li><div class="when">February 2026</div><h3>The OneLake catalog becomes the place to explore, govern and secure Fabric data</h3><p>Microsoft describes the OneLake catalog, with its Explore, Govern and Secure tabs, as the single place to discover, manage and govern data across OneLake, used by more than 230,000 organizations at the time.</p></li>
+        <li><div class="when">November 12, 2026</div><h3>Microsoft announces Fabric as its data governance solution</h3><p>Purview Data Governance will be retired, and Microsoft starts supporting customers to transition to Fabric. New Purview data governance accounts can no longer be created, and existing capabilities stay in maintenance mode.</p></li>
+        <li><div class="when">November 17, 2026 &middot; Microsoft Ignite</div><h3>"OneLake catalog is now Microsoft's data governance product"</h3><p>Microsoft confirms new governance innovation will land in the OneLake catalog, calls it a new model rather than a feature-for-feature replacement, and announces a strategic partnership with Atlan to extend governance beyond OneLake.</p></li>
+        <li class="future"><div class="when">November 12, 2027</div><h3>Support for Purview Data Governance ends</h3><p>Customers with contractual obligations or in highly regulated industries are asked to engage their Microsoft account team early so their scenarios can be assessed individually.</p></li>
+      </ol>
+      <div class="changes">
+        <div class="box go"><h3><span class="chip s-retiring">Retiring</span> Purview Data Governance</h3><ul><li>Microsoft Purview Unified Catalog</li><li>Classic Microsoft Purview data governance capabilities (formerly Azure Purview)</li><li>No new accounts; maintenance mode until support ends November 12, 2027</li></ul></div>
+        <div class="box stay"><h3><span class="chip s-ga">Not affected</span> Purview data security and compliance</h3><ul><li>Information Protection and sensitivity labels</li><li>Data Loss Prevention</li><li>Insider Risk Management and Data Security Posture Management</li><li>Audit, eDiscovery and the rest of Purview security and compliance, which Microsoft says it will keep investing in</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part col" id="who" aria-labelledby="h-who">
+    <div class="phead"><div class="pnum" aria-hidden="true">02</div><div><h2 id="h-who">Who does what</h2><p>Think in layers rather than products. Select a layer to see what sits in it.</p></div></div>
+    <div class="body">
+      <div class="layers" id="layers"></div>
+      <p class="rule3"><b>The rule of thumb Microsoft architects use:</b> use the OneLake catalog to discover, understand and govern Fabric data; use OneLake security and Fabric controls to enforce access on the actual data path; and use Microsoft Purview to classify, protect, monitor, investigate and demonstrate compliance.</p>
+    </div>
+  </section>
+
+  <section class="part col" id="finder" aria-labelledby="h-finder">
+    <div class="phead"><div class="pnum" aria-hidden="true">03</div><div><h2 id="h-finder">Find the right tool for the job</h2><p>Pick what you are trying to do. The answer shows where it lives, how ready it is, and what to watch for.</p></div></div>
+    <div class="body finder">
+      <div class="jobs" id="jobs" role="group" aria-label="Governance jobs"></div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="part col" id="now" aria-labelledby="h-now">
+    <div class="phead"><div class="pnum" aria-hidden="true">04</div><div><h2 id="h-now">What is available now, and what is next</h2><p>Every capability with the release status Microsoft has published. Filter by status, or search.</p></div></div>
+    <div class="body">
+      <div class="ctools">
+        <span class="lbl">Show</span><span id="statusChips"></span>
+        <label class="vh" for="capq">Search capabilities</label><input id="capq" type="search" placeholder="Search, for example: lineage, labels, DLP, RLS" autocomplete="off">
+      </div>
+      <div id="caps"></div>
+      <p class="empty" id="capEmpty">Nothing matches this filter.</p>
+      <div class="legend"><span><span class="chip s-ga">Available</span> generally available</span><span><span class="chip s-preview">Preview</span> public preview</span><span><span class="chip s-planned">On the roadmap</span> on the public Fabric roadmap or announced with a date</span><span><span class="chip s-direction">Direction</span> announced without a date</span></div>
+      <p class="note" style="margin-top:14px">Quarters come from the public <a href="https://roadmap.fabric.microsoft.com/?product=administration%2Cgovernanceandsecurity">Microsoft Fabric roadmap</a> and Microsoft announcements. Microsoft notes that roadmap timelines and functionality are subject to change, so treat future dates as targets, not commitments.</p>
+    </div>
+  </section>
+
+  <section class="part col" id="start" aria-labelledby="h-start">
+    <div class="phead"><div class="pnum" aria-hidden="true">05</div><div><h2 id="h-start">Where to start</h2><p>Choose the description closest to your situation.</p></div></div>
+    <div class="body">
+      <div class="paths" id="paths" role="group" aria-label="Your starting point"></div>
+      <div class="plan" id="plan" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="part col" id="moving" aria-labelledby="h-moving">
+    <div class="phead"><div class="pnum" aria-hidden="true">06</div><div><h2 id="h-moving">Moving from Purview Data Governance</h2><p>Plan by the outcome you need, not by the old product menu. This is a different model, so some outcomes move now, some need a bridge, and some need a redesign.</p></div></div>
+    <div class="body">
+      <ol class="steps">
+        <li><b>Inventory</b>Sources, scans, domains, owners, glossary terms, lineage, quality rules, workflows, policies, APIs and reports.</li>
+        <li><b>Classify</b>Put each need in a bucket: move now, coexist for a while, bridge with a process or partner, or redesign.</li>
+        <li><b>Design</b>Domains, workspaces, owners, who can certify, tags, OneLake security roles and the handoff to Purview.</li>
+        <li><b>Pilot</b>One domain end to end, including one identity that should be denied access, and one analytics or AI use case.</li>
+        <li><b>Move in waves</b>Retire a Purview dependency only when it passes your acceptance criteria.</li>
+      </ol>
+      <h3 style="font-family:Georgia,serif;font-size:21px;margin:28px 0 10px">Where each governance outcome lands today</h3>
+      <table class="map" id="map"><thead><tr><th>Outcome you rely on</th><th>Where it lives today</th><th>Fit</th><th>What to do</th></tr></thead><tbody></tbody></table>
+      <p class="note" style="margin-top:12px">Adapted from <a href="https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422">From Purview Data Governance to the Fabric OneLake catalog</a>, written by Microsoft architects. "Partial" means part of the outcome is covered and part is not.</p>
+    </div>
+  </section>
+
+  <section class="part col faq" id="faq" aria-labelledby="h-faq">
+    <div class="phead"><div class="pnum" aria-hidden="true">07</div><div><h2 id="h-faq">Common questions</h2><p>Short, direct answers.</p></div></div>
+    <div class="body" id="faqBody"></div>
+  </section>
+
+  <section class="part col sources" id="sources" aria-labelledby="h-sources">
+    <div class="phead"><div class="pnum" aria-hidden="true">08</div><div><h2 id="h-sources">Sources</h2><p>Public Microsoft announcements and documentation, reviewed on November 29, 2026.</p></div></div>
+    <div class="body">
+      <ul>
+        <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/a-next-step-in-the-evolution-of-the-microsoft-data-governance-strategy/4572227">A next step in the evolution of the Microsoft Data Governance strategy</a> (Microsoft Security Blog, Nov 12, 2026)</li>
+        <li><a href="https://learn.microsoft.com/en-us/purview/data-governance-purview-portal">Data governance in the Microsoft Purview portal: retirement notice</a> (Microsoft Learn)</li>
+        <li><a href="https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-the-unified-foundation-for-data-context-governance-and-ai/5423035">OneLake: The unified foundation for data, context, governance, and AI</a> (Fabric Updates Blog, Nov 17, 2026)</li>
+        <li><a href="https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-catalog-the-trusted-catalog-for-organizations-worldwide/5161117">OneLake catalog: The trusted catalog for organizations worldwide</a> (Fabric Updates Blog)</li>
+        <li><a href="https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric">Use Microsoft Purview to protect Microsoft Fabric</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview">OneLake catalog overview</a> and <a href="https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-govern">Govern your Fabric data</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/fabric/governance/fabric-policies-overview">What are Microsoft Fabric policies (preview)?</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/fabric/governance/information-protection">Information protection in Microsoft Fabric</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/purview/dlp-powerbi-get-started">Data loss prevention policies for Fabric and Power BI</a> (Microsoft Learn)</li>
+        <li><a href="https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-onelake-security">OneLake security</a> (Microsoft Learn)</li>
+        <li><a href="https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422">From Purview Data Governance to the Fabric OneLake catalog</a> (Analytics on Azure Blog, Nov 13, 2026)</li>
+        <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/secure-the-data-that-fuels-ai-with-microsoft-purview/4573266">Secure the data that fuels AI with Microsoft Purview</a> (Microsoft Security Blog, Ignite 2026)</li>
+        <li><a href="https://roadmap.fabric.microsoft.com/?product=administration%2Cgovernanceandsecurity">Microsoft Fabric roadmap: Administration, Governance and Security</a> and <a href="https://roadmap.fabric.microsoft.com/?product=onelake">OneLake</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <b>Last updated:</b> November 29, 2026. Content checked against Microsoft Learn, the public Microsoft Fabric roadmap and Microsoft's announcements on November 29, 2026.<br>
+  Product features change often, especially in preview. For the latest information, always check the official Microsoft documentation linked in the Sources section, and talk to your Microsoft account team about your specific environment.<br>
+  This is an independent explainer, not official product documentation. <a href="../">More guides</a>
+</footer>
+
+<script>
+const L = {
+  announce: "https://techcommunity.microsoft.com/blog/microsoft-security-blog/a-next-step-in-the-evolution-of-the-microsoft-data-governance-strategy/4572227",
+  retire: "https://learn.microsoft.com/en-us/purview/data-governance-purview-portal",
+  ignite: "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-the-unified-foundation-for-data-context-governance-and-ai/5423035",
+  olcBlog: "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-catalog-the-trusted-catalog-for-organizations-worldwide/5161117",
+  pvFabric: "https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric",
+  olc: "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview",
+  explore: "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-explore",
+  govern: "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-govern",
+  secure: "https://learn.microsoft.com/en-us/fabric/governance/secure-your-data",
+  lineage: "https://learn.microsoft.com/en-us/fabric/governance/lineage",
+  policies: "https://learn.microsoft.com/en-us/fabric/governance/fabric-policies-overview",
+  domains: "https://learn.microsoft.com/en-us/fabric/governance/domains",
+  tags: "https://learn.microsoft.com/en-us/fabric/governance/tags-overview",
+  endorse: "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview",
+  labels: "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+  dlp: "https://learn.microsoft.com/en-us/purview/dlp-powerbi-get-started",
+  olsec: "https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-onelake-security",
+  genai: "https://learn.microsoft.com/en-us/purview/ai-microsoft-purview",
+  roadmap: "https://roadmap.fabric.microsoft.com/?product=administration%2Cgovernanceandsecurity",
+  roadmapOL: "https://roadmap.fabric.microsoft.com/?product=onelake",
+  transition: "https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422",
+  pvIgnite: "https://techcommunity.microsoft.com/blog/microsoft-security-blog/secure-the-data-that-fuels-ai-with-microsoft-purview/4573266"
+};
+
+const LAYERS = [
+  { cls: "l-con", tag: "Connect", sub: "Bring data into view", title: "Shortcuts, mirroring, catalog federation and sharing",
+    text: "The OneLake catalog governs data that lives in or is connected to OneLake, so the first step is making data visible there, usually without copying it.",
+    items: ["Shortcuts and mirroring for multi-cloud, on-premises and database sources", "Catalog federation for tables from other catalogs, such as AWS Glue and Dremio", "IQ sharing to receive data and context from other Fabric tenants (preview)"] },
+  { cls: "l-gov", tag: "Govern", sub: "Microsoft Fabric", title: "The OneLake catalog: Explore and Govern",
+    text: "The primary experience for discovering, understanding and governing Fabric data, included with Fabric rather than billed through separate meters.",
+    items: ["Explore: discovery with lineage, permissions and business context on every item", "Govern: governance insights, recommended actions, domains, tags, endorsement and policies", "Embedded where people work, including Teams, Excel, Copilot Studio and Foundry"] },
+  { cls: "l-enf", tag: "Enforce access", sub: "Microsoft Fabric", title: "The OneLake catalog Secure tab, OneLake security and Fabric controls",
+    text: "Controls who can reach the actual data: workspace roles, item permissions and OneLake security roles with row-level and column-level security.",
+    items: ["See every user's access across workspaces for access reviews", "Create and manage OneLake security roles, including row-level and column-level security", "Remember that managing an item and reading its data are separate permissions"] },
+  { cls: "l-pro", tag: "Protect and comply", sub: "Microsoft Purview", title: "Information Protection, DLP, Audit, Insider Risk and AI protections",
+    text: "Purview classifies, protects, monitors and investigates, inside Fabric and across the wider estate. These are Purview capabilities with Purview licensing.",
+    items: ["Sensitivity labels on Fabric items, with downstream inheritance", "Data loss prevention for structured data such as lakehouses, warehouses and semantic models", "Audit, Insider Risk Management and protections for Fabric Copilots and agents"] }
+];
+
+const JOBS = [
+  { q: "Find and understand trusted data", who: "fabric", whoText: "Fabric: OneLake catalog", status: "ga",
+    a: "Use the OneLake catalog Explore tab. It is permission-trimmed, filters by domain, workspace, item type, tags and endorsement, and shows descriptions, schema, lineage and permissions on each item. It is also embedded in Teams, Excel and Copilot Studio.",
+    watch: "Explore focuses on Fabric items. Sources that are not represented in Fabric through shortcuts, mirroring or federation will not appear automatically.",
+    links: [["OneLake catalog overview", "olc"], ["Explore", "explore"]] },
+  { q: "See the governance health of my data estate", who: "fabric", whoText: "Fabric: OneLake catalog Govern", status: "ga",
+    a: "Use the Govern tab. Admins get a tenant-wide view and data owners get a view of the items they own, both with governance insights, recommended actions, sensitivity label coverage and DLP coverage. You can ask Copilot to explore the data and scope insights to a domain.",
+    watch: "Governance insights are a posture view, not a data quality rules engine.",
+    links: [["Govern your Fabric data", "govern"]] },
+  { q: "Organize data by business area and owner", who: "fabric", whoText: "Fabric: domains, tags, endorsement", status: "ga",
+    a: "Use domains and subdomains to group workspaces by business area and delegate administration, tags to add context, and endorsement (promoted, certified, master data) to signal which items people can trust.",
+    watch: "There is no dedicated data steward role, so keep a responsibility matrix for stewardship duties.",
+    links: [["Domains", "domains"], ["Tags", "tags"], ["Endorsement", "endorse"]] },
+  { q: "Trace where data comes from and what a change will affect", who: "fabric", whoText: "Fabric: lineage and impact analysis", status: "ga",
+    a: "Use Fabric lineage and impact analysis for supported items, from source to report. A public API to query upstream and downstream relations is in preview.",
+    watch: "For cross-system or very granular lineage outside Fabric, plan a separate method or a partner.",
+    links: [["Lineage in Fabric", "lineage"]] },
+  { q: "Control who can see which tables, rows and columns", who: "enforce", whoText: "Fabric: OneLake security", status: "ga",
+    a: "Use OneLake security roles, which are generally available, to grant access to tables, folders or schemas, with row-level and column-level security. Manage roles centrally from the OneLake catalog Secure tab.",
+    watch: "OneLake security grants access; it does not support deny roles. Test the real query path, because managing an item and reading its data are separate permissions.",
+    links: [["OneLake security", "olsec"], ["Secure your data", "secure"]] },
+  { q: "Set guardrails such as who can share or create items", who: "fabric", whoText: "Fabric: Fabric policies", status: "preview",
+    a: "Use Fabric policies (preview) from the Policies center in Govern. Today they cover external data sharing, item creation and workspace settings editing, with Allow as the only effect.",
+    watch: "Fabric policies are not yet available in the West Europe, North Europe and West US capacity regions. Treat them as a foundation, not universal policy coverage.",
+    links: [["Fabric policies", "policies"]] },
+  { q: "Classify and label sensitive data", who: "purview", whoText: "Purview: Information Protection", status: "ga",
+    a: "Use Purview sensitivity labels. They can be set on all Fabric items, flow downstream to dependent items, and stay with exported data on supported export paths. Label-based access restrictions are generally available.",
+    watch: "Some behaviors, such as mandatory labeling and labeled export, are fully supported for Power BI items and only partly for other Fabric items. Purview licensing applies.",
+    links: [["Information protection in Fabric", "labels"]] },
+  { q: "Stop sensitive data from being shared or moved", who: "purview", whoText: "Purview: Data Loss Prevention", status: "ga",
+    a: "Use Purview DLP policies for Fabric. They cover semantic models, lakehouses, warehouses, KQL databases, mirrored databases, SQL databases and Cosmos databases, using labels and sensitive information types, with policy tips and alerts.",
+    watch: "DLP applies to Delta tables in workspaces on Fabric or Premium capacity, and some data types and DirectQuery models are not supported. Purview licensing applies.",
+    links: [["DLP for Fabric and Power BI", "dlp"]] },
+  { q: "Audit and investigate activity", who: "purview", whoText: "Purview: Audit and Insider Risk", status: "ga",
+    a: "All Fabric user activities are logged in the Purview audit log. Purview Insider Risk Management has ready-to-use indicators for Fabric activity, such as Power BI and lakehouse operations.",
+    watch: "Correlate evidence across identity, data and actions; a single report is rarely proof on its own.",
+    links: [["Purview with Fabric", "pvFabric"]] },
+  { q: "Govern how Copilot and agents use Fabric data", who: "both", whoText: "Fabric and Purview together", status: "ga",
+    a: "Agents work within the same permissions, sensitivity labels, endorsements and lineage that govern the data. Purview adds risk discovery in prompts and responses, audit for AI interactions, and retention and eDiscovery for AI-generated content in supported Fabric Copilots and agents.",
+    watch: "For each AI use case, document whose permissions it uses, what it can retrieve, what it can do, and what is audited and retained.",
+    links: [["Purview with Fabric", "pvFabric"], ["Purview for generative AI", "genai"]] },
+  { q: "Define business metrics and meaning once", who: "fabric", whoText: "Fabric: semantic models and semantic views", status: "preview",
+    a: "Power BI semantic models already carry governed business definitions. Semantic views (preview) let you define tables, relationships and metrics alongside your data in OneLake in an open format, and reuse them across AI and BI experiences.",
+    watch: "Glossary and critical data element depth is not a one-to-one match for Purview Data Governance today.",
+    links: [["Ignite 2026 OneLake announcement", "ignite"]] },
+  { q: "Govern data that lives outside Fabric", who: "partner", whoText: "Connect to OneLake, or extend with a partner", status: "ga",
+    a: "First bring the data into view through shortcuts, mirroring or catalog federation, so the OneLake catalog can govern it without copying it. Where needs reach beyond Fabric, such as cross-estate lineage or non-Microsoft sources, Microsoft names Atlan as its preferred governance partner, and Fabric also integrates with Alation, Collibra and Informatica.",
+    watch: "Data connectivity is not the same as enterprise metadata scanning. Decide how you will cover sources that are not connected.",
+    links: [["Ignite 2026 OneLake announcement", "ignite"], ["Announcement", "announce"]] }
+];
+
+const CAPS = [
+  // group, title, status, when, desc, link key
+  ["Discover", "OneLake catalog", "ga", "GA Q4 2024", "The central place to discover, explore, govern and secure Fabric data, with Explore, Govern and Secure tabs.", "olc"],
+  ["Discover", "Richer exploration down to tables and columns", "ga", "GA Q1 2026", "Drill into lakehouses, warehouses, databases and mirrored items, with lineage, permissions and monitoring in the item view.", "olcBlog"],
+  ["Discover", "Copilot summaries and automatic descriptions", "preview", "Preview Q4 2025 to Q1 2026", "Copilot summarizes semantic models and drafts descriptions so owners can curate items faster.", "roadmap"],
+  ["Discover", "OneLake catalog in Excel Get Data", "preview", "Preview Q3 2026", "Find catalog data from Excel. The catalog is also embedded in Teams, Copilot Studio and Foundry.", "roadmap"],
+  ["Discover", "OneLake catalog public APIs", "preview", "Preview Q1 2026", "Search and discover catalog items programmatically, alongside the Fabric MCP and Fabric CLI.", "roadmap"],
+  ["Discover", "Find Fabric items and tables from Copilot CLI", "planned", "Planned GA Q4 2026", "Discover catalog items and tables from the Copilot command line.", "roadmap"],
+  ["Discover", "Catalog Search API for OneLake and semantic model tables", "planned", "Planned preview Q4 2026", "Expands the Catalog Search API from items to OneLake tables and semantic model tables.", "roadmap"],
+  ["Govern", "Govern tab for data owners", "ga", "GA Q3 2025", "Governance insights and recommended actions for the items you own: curation, endorsement, and sensitivity label coverage.", "govern"],
+  ["Govern", "Govern tab for administrators", "ga", "GA Q1 2026", "A tenant-wide view of items, workspaces, capacities and domains, including sensitivity posture and DLP coverage, with Copilot to explore.", "govern"],
+  ["Govern", "Centralized management in Govern", "ga", "GA Q3 2026", "Manage domains, tags, capacities and other organization-wide settings from the Govern section.", "roadmap"],
+  ["Govern", "Domains and subdomains", "ga", "Available", "Group workspaces by business area and delegate administration for federated ownership.", "domains"],
+  ["Govern", "Tags and endorsement", "ga", "Available", "Tags (GA Q2 2025) and workspace tags (GA Q1 2026) add context. Promoted, certified and master data endorsements signal trusted items.", "tags"],
+  ["Govern", "Lineage and impact analysis", "ga", "Available", "Trace how data flows across supported Fabric items, from source to report. Querying relations through a public API is in preview (Q3 2026).", "lineage"],
+  ["Govern", "Govern Skills for Fabric", "ga", "GA Q3 2026", "AI-assisted governance health assessments that help identify gaps and prioritize action.", "roadmap"],
+  ["Govern", "Curation and Protection Skills", "direction", "Announced at Ignite 2026", "Extend AI-assisted governance to improve metadata quality and identify protection gaps.", "ignite"],
+  ["Govern", "Fabric policies", "preview", "Preview", "Condition-based Allow rules for external data sharing, item creation and workspace settings. Not yet available in West Europe, North Europe and West US.", "policies"],
+  ["Govern", "Data quality, glossaries, granular lineage and more guardrails", "direction", "Announced direction, no dates", "Microsoft says it will keep expanding the OneLake catalog with data quality, enhanced curation with glossaries, enhanced granular lineage and additional policies.", "ignite"],
+  ["Secure", "OneLake security", "ga", "GA Q1 2026", "Role-based access to tables, folders and schemas, with row-level and column-level security. ReadWrite permission and granular APIs reached GA in Q2 2026.", "olsec"],
+  ["Secure", "Secure tab in the OneLake catalog", "preview", "Preview Q3 2025", "See users, roles and permissions across workspaces, and create or edit OneLake security roles in one place.", "secure"],
+  ["Secure", "Dynamic and multi-table row-level security", "planned", "Planned preview Q1 2027", "Richer row-level security patterns in OneLake security.", "roadmapOL"],
+  ["Connect", "Shortcuts and mirroring", "ga", "Available", "Bring multi-cloud, on-premises and database sources into OneLake, usually without copying data, so they can be governed in the catalog.", "olcBlog"],
+  ["Connect", "Catalog federation", "ga", "GA, Ignite 2026", "Tables from Dremio, AWS Glue, Google Lakehouse runtime catalog, Azure Monitor logs and AVEVA CONNECT appear in OneLake with no data movement.", "ignite"],
+  ["Connect", "Azure Databricks native storage in OneLake", "ga", "GA, Ignite 2026", "Azure Databricks customers can store data natively in OneLake and work from a single copy with a shared governance model.", "ignite"],
+  ["Connect", "Salesforce Data 360 shortcut", "preview", "Preview, Ignite 2026", "Bring Salesforce customer data into OneLake with zero ETL.", "ignite"],
+  ["Connect", "IQ sharing, including ontologies", "preview", "Preview", "Share data and its business context with other Fabric tenants without copying it.", "ignite"],
+  ["Connect", "Semantic views", "preview", "Preview, Ignite 2026", "Define tables, relationships and metrics once alongside the data in OneLake, in an open format, and reuse them across AI and BI.", "ignite"],
+  ["Connect", "AI Search in Foundry with OneLake security", "preview", "Preview, Ignite 2026", "Agents built on indexed OneLake data return only what each user is allowed to see.", "ignite"],
+  ["Protect with Purview", "Sensitivity labels on Fabric items", "ga", "Available", "Labels on all Fabric items, with default labeling and downstream inheritance. Mandatory labeling and labeled export are fully supported for Power BI items.", "labels"],
+  ["Protect with Purview", "Restrict access with label-based protection", "ga", "GA Q3 2025", "Use protection settings in sensitivity labels to restrict access to Fabric content.", "roadmap"],
+  ["Protect with Purview", "Data loss prevention for structured data in OneLake", "ga", "GA Q3 2025", "Policies for semantic models, lakehouses, warehouses, KQL, mirrored, SQL and Cosmos databases, based on labels and sensitive info types.", "dlp"],
+  ["Protect with Purview", "Label and DLP coverage in the OneLake catalog", "ga", "Available", "See where sensitive data is detected and how DLP is adopted across workspaces from the Govern tab.", "dlp"],
+  ["Protect with Purview", "Purview Audit for Fabric", "ga", "Available", "All Fabric user activities are logged in the Purview audit log.", "pvFabric"],
+  ["Protect with Purview", "Insider Risk Management indicators for Fabric", "ga", "Available", "Ready-to-use indicators for Fabric activities such as Power BI and lakehouse operations.", "pvFabric"],
+  ["Protect with Purview", "Purview for Fabric Copilots and agents", "ga", "Available", "Risk discovery in prompts and responses, audit for AI interactions, and retention and eDiscovery for AI-generated content.", "genai"],
+  ["Purview at Ignite 2026", "Auto-labeling at larger scale", "ga", "GA", "Label up to 500,000 SharePoint and OneDrive files per day and simulate up to 20 million matches.", "pvIgnite"],
+  ["Purview at Ignite 2026", "Unified classification management", "preview", "Preview", "Manage sensitive information types, exact data match, trainable classifiers and fingerprints in one place.", "pvIgnite"],
+  ["Purview at Ignite 2026", "Unified Agent Risk signals", "preview", "Preview", "Purview agent activity and sensitive-data signals feed the unified agent risk score in Agent 365.", "pvIgnite"],
+  ["Purview at Ignite 2026", "DLP for Copilot on unlabeled files", "planned", "Preview January 2027", "Stop Copilot from processing files with sensitive data even when they are not labeled, including prompt attachments and linked files.", "pvIgnite"],
+  ["Purview at Ignite 2026", "DLP for local AI agents", "planned", "Preview January 2027", "Block local agents from processing sensitive data in prompts, files and tool calls, with policies scoped to specific agents.", "pvIgnite"],
+  ["Purview at Ignite 2026", "Enhanced built-in classifiers and recurring classification refresh", "planned", "Starting January 2027", "More precise built-in sensitive information types, and automatic reclassification of older content when classifiers change (preview).", "pvIgnite"]
+];
+
+const PATHS = [
+  { id: "new", label: "We are new to data governance",
+    title: "Start in Fabric with the OneLake catalog",
+    sum: "Microsoft Fabric is now Microsoft's data governance solution, so the OneLake catalog is the natural place to begin.",
+    steps: ["Bring your most important sources into OneLake through shortcuts, mirroring or catalog federation.", "Design domains around business areas, assign owners, and agree who can certify data.", "Use the Govern tab to track curation, endorsement and label coverage, and act on recommended actions.", "Use OneLake security for table, row and column access, and test with someone who should be denied.", "Add Purview sensitivity labels and DLP where you handle sensitive data."],
+    avoid: "Avoid starting a new deployment on Purview Data Governance, because new accounts can no longer be created and support ends November 12, 2027." },
+  { id: "unified", label: "We use Purview Unified Catalog",
+    title: "Plan your transition to the OneLake catalog now",
+    sum: "Your capabilities stay in maintenance mode until support ends on November 12, 2027, so there is time, but planning should start now.",
+    steps: ["Inventory what you rely on: sources, domains, glossary terms, lineage, quality rules, workflows, APIs and reports.", "Map each outcome to the table in section 06: move now, coexist, bridge, or redesign.", "Pilot one business domain end to end in Fabric before moving in waves.", "Keep Purview Information Protection, DLP, Audit and Insider Risk; they are not affected.", "If you have contractual obligations or are in a highly regulated industry, engage your Microsoft account team early."],
+    avoid: "Do not wait for a feature-for-feature match. Microsoft describes the OneLake catalog as a new model, not a one-to-one replacement." },
+  { id: "classic", label: "We use classic Azure Purview",
+    title: "Plan your move directly to Fabric",
+    sum: "Classic Microsoft Purview data governance (formerly Azure Purview) is part of the same retirement, so plan toward Fabric rather than another Purview governance experience.",
+    steps: ["List the scans, collections, glossary, lineage and API integrations that production processes depend on.", "Decide which sources to bring into OneLake and which need a partner or another approach.", "Map collections and ownership to Fabric domains, subdomains and owners.", "Validate that any API integrations have a Fabric equivalent before you switch them off.", "Engage your Microsoft account team for help with your environment."],
+    avoid: "Avoid migrating to Purview Unified Catalog first; it is retiring on the same date." },
+  { id: "security", label: "We use Purview for labels and DLP",
+    title: "Nothing to retire; extend protection into Fabric",
+    sum: "Purview data security and compliance is not affected, and Microsoft says it will keep investing in it.",
+    steps: ["Turn on sensitivity labels for Fabric items and review default labeling and inheritance.", "Extend DLP policies to Fabric structured data such as lakehouses, warehouses and semantic models.", "Use the OneLake catalog Govern tab to see label and DLP coverage across workspaces.", "Review Purview protections for Fabric Copilots and agents.", "Use the OneLake catalog for discovery and governance of the data itself."],
+    avoid: "Check licensing: these are Purview capabilities that need Purview licensing, separate from Fabric capacity." },
+  { id: "mixed", label: "Our data is spread across many platforms",
+    title: "Connect first, then extend where needed",
+    sum: "The OneLake catalog governs data in or connected to OneLake, so make more of your estate visible there, and use a partner for what remains.",
+    steps: ["Connect sources through shortcuts, mirroring and catalog federation (Dremio, AWS Glue, Google and more), without copying data.", "For Azure Databricks, consider native storage in OneLake for a shared governance model.", "Govern what is connected in the OneLake catalog and protect it with Purview.", "For cross-estate lineage or non-Microsoft sources, evaluate Atlan, Microsoft's preferred partner, or other integrated partners such as Alation, Collibra and Informatica.", "Decide where each source's system of record for governance will be."],
+    avoid: "Avoid recreating a separate catalog of catalogs as the default; start from bringing data into OneLake." }
+];
+
+const MAP = [
+  ["Catalog search and browse", "OneLake catalog Explore, item details, Catalog Search API", "yes", "Move Fabric discovery now. Keep separate discovery for external sources not represented in Fabric."],
+  ["Collections, domains, ownership", "Fabric domains and subdomains, domain admins, owners", "yes", "Map organizational boundaries and accountabilities. Keep a responsibility matrix for stewardship duties."],
+  ["Glossary and critical data elements", "Tags, descriptions, endorsement; semantic models and semantic views", "part", "Export and preserve terms and ownership. Do not expect full glossary or critical data element parity."],
+  ["Data products and publishing", "Domains, endorsement, sharing, discoverable semantic models", "part", "Define the product owner, health, lifecycle and access process outside the catalog where needed."],
+  ["Lineage and impact analysis", "Fabric lineage and impact analysis for supported items", "part", "Move supported paths. Keep another method for cross-system or granular lineage."],
+  ["Governance health", "Governance insights and recommended actions", "yes", "Use as the primary posture view for Fabric data."],
+  ["Data quality", "Freshness and curation insights; workload and source tools", "part", "Governance insights are not a rules, profiling and scoring engine. Validate before treating anything as a replacement."],
+  ["Access requests and workflows", "Item sharing, request access, source controls", "part", "Keep request, approval, expiry and evidence processes where Fabric does not cover them end to end."],
+  ["Classification and sensitive-data protection", "Purview sensitivity labels and DLP on supported Fabric items", "pv", "Keep this in Purview. Validate item types, inheritance, export and licensing."],
+  ["Access policy and enforcement", "Fabric policies (preview); workspace, item and OneLake permissions", "part", "Enforce on the specific data path now. Do not assume universal policy coverage."],
+  ["External metadata scanning", "Shortcuts, mirroring, catalog federation, sharing, admin APIs", "part", "Connectivity is not enterprise metadata scanning. Plan a bridge or partner for uncovered sources."],
+  ["APIs and extensibility", "Catalog Search REST API, Fabric admin and metadata APIs", "part", "Validate fields, identities and scale. Do not assume compatibility with existing Purview API integrations."],
+  ["Audit, risk and compliance", "Purview Audit, DLP and Insider Risk, plus Fabric evidence", "pv", "Correlate evidence across identity, data, actions and retention."],
+  ["AI and agent governance", "OneLake permissions, labels and lineage; Purview AI protections", "part", "Pilot one end-to-end AI path and verify grounding, permissions, actions and retained evidence."]
+];
+
+const FAQ = [
+  ["Is Microsoft Purview going away?", "No. Only Purview Data Governance is being retired: Microsoft Purview Unified Catalog and classic Purview data governance capabilities (formerly Azure Purview). Purview data security and compliance, including Information Protection, DLP, Insider Risk Management, Data Security Posture Management, Audit and eDiscovery, is not affected, and Microsoft says it will keep investing in it."],
+  ["When does support for Purview Data Governance end?", "November 12, 2027. New Purview data governance accounts can no longer be created, and existing capabilities remain in maintenance mode until then."],
+  ["Is the OneLake catalog a one-to-one replacement for Purview Data Governance?", "No. Microsoft describes it as a new model rather than a feature-for-feature replacement. It governs data that lives in or is connected to OneLake, so plan by the outcomes you need, and expect some to move now, some to need a bridge or partner, and some to be redesigned."],
+  ["Does governance in Fabric cost extra?", "Microsoft says OneLake catalog governance is included in Fabric capacity rather than billed through separate meters. Fabric policies are also included with the Fabric license. Purview security and compliance capabilities, such as sensitivity labels and DLP, need Purview licensing."],
+  ["Do we have to move or copy our data into OneLake?", "Not necessarily. Shortcuts, mirroring, catalog federation and sharing let the OneLake catalog govern data from Azure, other clouds, on-premises and third-party sources, usually without copying it."],
+  ["What about data and tools outside Microsoft Fabric?", "Microsoft acknowledges some needs reach beyond Fabric today. It has named Atlan as its preferred data governance partner to extend governance beyond OneLake, and Fabric also integrates with Alation, Collibra and Informatica."],
+  ["How does this help with AI and agents?", "Because the catalog sits alongside the data agents use, the same permissions, sensitivity labels, endorsements and lineage that govern your data also govern how AI uses it. Purview adds protection, audit and retention for AI interactions in supported Fabric Copilots and agents."],
+  ["Will there be more governance features in Fabric?", "Yes. Microsoft says new governance innovation will land in the OneLake catalog, and has named data quality, enhanced curation with glossaries, enhanced granular lineage and additional policies as areas of continued investment. Use the public Fabric roadmap for dates, and treat them as targets."],
+  ["We are in a regulated industry or have contractual obligations. What should we do?", "Microsoft asks these customers to engage their Microsoft account team early, because these scenarios need to be assessed individually."]
+];
+</script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const STATUS = { ga: "Available", preview: "Preview", planned: "On the roadmap", direction: "Direction" };
+  const pill = s => `<span class="chip s-${s}">${STATUS[s]}</span>`;
+  const link = (text, key) => `<a href="${esc(L[key])}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+  // Layers
+  $("layers").innerHTML = LAYERS.map((l, i) => `
+    <button type="button" class="layer ${l.cls}" aria-expanded="false" aria-controls="ld-${i}" data-i="${i}">
+      <span class="tag">${esc(l.tag)}<small>${esc(l.sub)}</small></span>
+      <span class="desc"><b>${esc(l.title)}</b>${esc(l.text)}</span>
+    </button>
+    <div class="layer-detail" id="ld-${i}"><ul>${l.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  $("layers").addEventListener("click", e => {
+    const b = e.target.closest(".layer"); if (!b) return;
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open); $("ld-" + b.dataset.i).classList.toggle("open", open);
+  });
+
+  // Job finder
+  const WHO = { fabric: "who-fabric", purview: "who-purview", both: "who-both", partner: "who-partner", enforce: "who-enforce" };
+  const mobile = () => window.matchMedia("(max-width:900px)").matches;
+  function showJob(i, scroll) {
+    const j = JOBS[i];
+    document.querySelectorAll(".job").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    $("answer").innerHTML = `<span class="who ${WHO[j.who]}">${esc(j.whoText)}</span> ${pill(j.status)}
+      <h3>${esc(j.q)}</h3><p>${esc(j.a)}</p><p class="watch"><b>Watch for:</b> ${esc(j.watch)}</p>
+      <p class="links">Learn more: ${j.links.map(([t, k]) => link(t, k)).join(" &middot; ")}</p>`;
+    if (scroll && mobile()) $("answer").scrollIntoView({ block: "start" });
+  }
+  $("jobs").innerHTML = JOBS.map((j, i) => `<button type="button" class="job" aria-pressed="false" data-i="${i}">${esc(j.q)}</button>`).join("");
+  $("jobs").addEventListener("click", e => { const b = e.target.closest(".job"); if (b) showJob(+b.dataset.i, true); });
+  showJob(0);
+
+  // Capability explorer
+  const state = { status: "all", q: "" };
+  const GROUPS = [["Discover", "#0e6b62"], ["Govern", "#0e6b62"], ["Secure", "#1d4a7a"], ["Connect", "#7a6a55"], ["Protect with Purview", "#5b3fa8"], ["Purview at Ignite 2026", "#5b3fa8"]];
+  const GROUP_NOTE = { "Discover": "OneLake catalog", "Govern": "OneLake catalog", "Secure": "OneLake catalog and OneLake security", "Connect": "Bring data into OneLake", "Protect with Purview": "Purview capabilities in Fabric", "Purview at Ignite 2026": "Broader Purview updates" };
+  const counts = s => s === "all" ? CAPS.length : CAPS.filter(c => c[2] === s).length;
+  $("statusChips").innerHTML = [["all", "Everything"], ["ga", "Available"], ["preview", "Preview"], ["planned", "On the roadmap"], ["direction", "Direction"]]
+    .map(([k, t]) => `<button type="button" class="fchip" data-s="${k}" aria-pressed="${k === "all"}">${t} (${counts(k)})</button>`).join(" ");
+  function hl(s) {
+    const safe = esc(s); const terms = state.q.split(/\s+/).filter(t => t.length > 1).map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    return terms.length ? safe.replace(new RegExp("(" + terms.join("|") + ")(?![^<]*>)", "gi"), "<mark>$1</mark>") : safe;
+  }
+  function renderCaps() {
+    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const vis = CAPS.filter(c => (state.status === "all" || c[2] === state.status) && terms.every(t => (c[0] + " " + c[1] + " " + c[3] + " " + c[4]).toLowerCase().includes(t)));
+    $("caps").innerHTML = GROUPS.map(([g, color]) => {
+      const rows = vis.filter(c => c[0] === g); if (!rows.length) return "";
+      return `<div class="cgroup"><h3><span class="bar" style="background:${color}"></span>${esc(g)} <span style="text-transform:none;letter-spacing:0;font-weight:400">&middot; ${esc(GROUP_NOTE[g])}</span></h3><div class="caps">${rows.map(c => `
+        <details class="cap"${state.q ? " open" : ""}><summary><span class="t">${hl(c[1])}</span><span class="when">${esc(c[3])}</span>${pill(c[2])}</summary>
+        <div class="d"><p>${hl(c[4])}</p>${link("Source", c[5])}</div></details>`).join("")}</div></div>`;
+    }).join("");
+    $("capEmpty").style.display = vis.length ? "none" : "block";
+  }
+  $("statusChips").addEventListener("click", e => {
+    const b = e.target.closest(".fchip"); if (!b) return; state.status = b.dataset.s;
+    document.querySelectorAll(".fchip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderCaps();
+  });
+  let t; $("capq").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); renderCaps(); }, 150); });
+  renderCaps();
+
+  // Where to start
+  function showPath(id) {
+    const p = PATHS.find(x => x.id === id);
+    document.querySelectorAll(".path").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+    $("plan").innerHTML = `<h3>${esc(p.title)}</h3><p class="sum">${esc(p.sum)}</p><ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol><p class="avoid"><b>Avoid:</b> ${esc(p.avoid)}</p>`;
+  }
+  $("paths").innerHTML = PATHS.map(p => `<button type="button" class="path" data-id="${p.id}" aria-pressed="false">${esc(p.label)}</button>`).join("");
+  $("paths").addEventListener("click", e => { const b = e.target.closest(".path"); if (b) showPath(b.dataset.id); });
+  showPath("unified");
+
+  // Mapping
+  const FIT = { yes: ["fit-yes", "Covered"], part: ["fit-part", "Partial"], pv: ["fit-pv", "Purview"] };
+  document.querySelector("#map tbody").innerHTML = MAP.map(([o, w, f, d]) => `<tr><td>${esc(o)}</td><td>${esc(w)}</td><td><span class="fit ${FIT[f][0]}">${FIT[f][1]}</span></td><td>${esc(d)}</td></tr>`).join("");
+
+  // FAQ
+  $("faqBody").innerHTML = FAQ.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  // Section highlight in the table of contents
+  if ("IntersectionObserver" in window) {
+    const links = [...document.querySelectorAll("#toc a")];
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section.part").forEach(s => obs.observe(s));
+  }
+})();
+</script>
+</body>
+</html>

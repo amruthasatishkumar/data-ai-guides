@@ -6,6 +6,7 @@ Interactive explainers on data and AI platform topics, published with GitHub Pag
 
 | Guide | Link |
 |---|---|
+| Data governance with Fabric and Purview: what changed and what's next | [Open](https://amruthasatishkumar.github.io/data-ai-guides/fabric-purview-governance/) |
 | Data & AI at Ignite 2026 | [Open](https://amruthasatishkumar.github.io/data-ai-guides/ignite-2026-data-ai/) |
 | Microsoft Ignite 2026: every announcement, sorted | [Open](https://amruthasatishkumar.github.io/data-ai-guides/ignite-2026-announcements/) |
 | OneLake at a glance (visual tour) | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake-at-a-glance/) |
