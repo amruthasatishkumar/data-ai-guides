@@ -6,6 +6,7 @@ Interactive explainers on data and AI platform topics, published with GitHub Pag
 
 | Guide | Link |
 |---|---|
+| Data & AI at Ignite 2026: the curated cut | [Open](https://amruthasatishkumar.github.io/data-ai-guides/ignite-2026-data-ai/) |
 | Microsoft Ignite 2026: every announcement, sorted | [Open](https://amruthasatishkumar.github.io/data-ai-guides/ignite-2026-announcements/) |
 | OneLake at a glance (visual tour) | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake-at-a-glance/) |
 | OneLake: an interactive guide | [Open](https://amruthasatishkumar.github.io/data-ai-guides/onelake/) |

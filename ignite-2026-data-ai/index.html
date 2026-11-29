@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &amp; AI at Microsoft Ignite 2026: the curated cut | Data &amp; AI Guides</title>
+<meta name="description" content="A curated look at the Microsoft Ignite 2026 announcements for data and AI teams: Fabric, Fabric IQ, databases, Microsoft IQ and Foundry.">
+<style>
+  :root {
+    --paper:#faf7f2; --card:#ffffff; --ink:#1f2328; --soft:#5d636b; --rule:#e6dfd3; --accent:#0e6b62; --coral:#c2502f; --tint:#f2ece2;
+    --ga:#17703a; --ga-bg:#e5f3e9; --pre:#9a5708; --pre-bg:#fbeedb; --lim:#6a2fc4; --lim-bg:#efe8fb; --fr:#0b6aa0; --fr-bg:#e2f0f9; --ann:#4b5563; --ann-bg:#eceef1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#14171b; --card:#1c2026; --ink:#e8e4dc; --soft:#a9a49b; --rule:#2e333a; --accent:#5ccfbf; --coral:#f08a68; --tint:#22272e;
+      --ga:#7fe0a2; --ga-bg:#173323; --pre:#f3c271; --pre-bg:#3a2c12; --lim:#c7aaff; --lim-bg:#2c2346; --fr:#82c8f2; --fr-bg:#13304a; --ann:#c8cfd8; --ann-bg:#283039; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",Aptos,Arial,sans-serif; line-height:1.6; }
+  a { color:var(--accent); }
+  button, input { font:inherit; color:inherit; }
+  :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+  .col { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  header.masthead { padding:22px 0 30px; border-bottom:1px solid var(--rule); }
+  .crumbs { display:flex; justify-content:space-between; gap:12px; font-size:14px; color:var(--soft); }
+  .crumbs a { text-decoration:none; }
+  .kicker { margin-top:30px; font-size:12.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--coral); }
+  h1 { font-family:Georgia,serif; font-weight:700; font-size:46px; line-height:1.08; margin:10px 0 14px; max-width:820px; letter-spacing:-.01em; }
+  h1 em { font-style:italic; color:var(--accent); }
+  .dek { font-size:18.5px; color:var(--soft); max-width:760px; margin:0; }
+  .byline { margin-top:18px; display:flex; flex-wrap:wrap; gap:6px 22px; font-size:14px; color:var(--soft); }
+  .byline b { color:var(--ink); }
+  .note { margin-top:18px; max-width:860px; font-size:13.5px; color:var(--soft); border-left:3px solid var(--coral); padding:2px 0 2px 12px; }
+
+  section.five { padding:34px 24px 10px; }
+  .label { font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin:0 0 14px; }
+  .five ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); border-top:2px solid var(--ink); }
+  .five li { padding:14px 16px 6px 0; border-right:1px solid var(--rule); margin-right:16px; }
+  .five li:last-child { border-right:0; margin-right:0; }
+  .five .n { font-family:Georgia,serif; font-size:34px; line-height:1; color:var(--coral); }
+  .five h3 { font-size:16px; margin:8px 0 6px; line-height:1.3; }
+  .five p { font-size:13.8px; color:var(--soft); margin:0 0 8px; }
+  .five button { background:none; border:0; padding:0; color:var(--accent); font-weight:600; font-size:13.5px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+
+  nav.tabs { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--rule); margin-top:26px; }
+  .navrow { display:flex; align-items:center; gap:12px; }
+  .tabrow { display:flex; align-items:center; gap:4px; overflow-x:auto; padding:8px 0; flex:1; min-width:0; }
+  .tab { white-space:nowrap; text-decoration:none; color:var(--soft); font-weight:600; font-size:14.5px; padding:7px 12px; border-radius:8px; }
+  .tab small { font-weight:700; opacity:.7; margin-left:5px; }
+  .tab:hover { color:var(--ink); background:var(--tint); }
+  .tab.on { color:var(--paper); background:var(--ink); }
+  .tools { flex:none; display:flex; gap:8px; align-items:center; }
+  .tools input { width:180px; border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:6px 10px; font-size:14px; }
+  .toggle { border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:6px 10px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .toggle[aria-pressed="true"] { background:var(--ga); color:#fff; border-color:var(--ga); }
+  .status-line { font-size:13.5px; color:var(--soft); margin:10px 0 0; min-height:20px; }
+
+  section.chapter { padding-top:40px; padding-bottom:10px; }
+  .chead { display:grid; grid-template-columns:120px 1fr; gap:24px; align-items:start; border-top:2px solid var(--ink); padding-top:16px; }
+  .cnum { font-family:Georgia,serif; font-size:64px; line-height:.9; color:var(--rule); }
+  .chead h2 { font-family:Georgia,serif; font-size:32px; margin:0 0 4px; line-height:1.15; }
+  .chead .scope { font-size:13.5px; color:var(--soft); margin:0 0 10px; }
+  .chead .summary { font-size:16.5px; margin:0 0 10px; max-width:760px; }
+  .mix { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border-radius:12px; padding:2px 9px; font-weight:700; font-size:11.5px; white-space:nowrap; }
+  .s-ga { color:var(--ga); background:var(--ga-bg); } .s-preview { color:var(--pre); background:var(--pre-bg); }
+  .s-limited { color:var(--lim); background:var(--lim-bg); } .s-frontier { color:var(--fr); background:var(--fr-bg); } .s-announced { color:var(--ann); background:var(--ann-bg); }
+
+  .sub { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); margin:26px 0 12px 144px; }
+  .features { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-left:144px; }
+  .feature { background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:18px 20px 14px; display:flex; flex-direction:column; transition:box-shadow .2s; }
+  .flash { box-shadow:0 0 0 3px var(--coral); }
+  .meta { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin-bottom:8px; }
+  .feature h4 { font-family:Georgia,serif; font-size:20px; line-height:1.25; margin:0 0 8px; }
+  .feature p { margin:0 0 10px; font-size:14.5px; }
+  .feature .why { font-size:14.5px; border-top:1px solid var(--rule); padding-top:10px; margin-top:auto; }
+  .feature .why b { color:var(--coral); }
+  .src { font-size:13px; font-weight:600; text-decoration:none; }
+  .fine { font-size:13px; color:var(--soft); font-style:italic; }
+
+  .list { margin-left:144px; border-top:1px solid var(--rule); }
+  details { border-bottom:1px solid var(--rule); transition:box-shadow .2s; }
+  summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto 16px; gap:12px; align-items:center; padding:11px 4px; }
+  summary::-webkit-details-marker { display:none; }
+  summary .t { font-weight:600; font-size:15px; }
+  summary .p { display:block; font-size:12.5px; color:var(--soft); font-weight:400; }
+  summary::after { content:"+"; font-size:18px; color:var(--soft); text-align:center; }
+  details[open] summary::after { content:"\2212"; }
+  details .body { padding:0 30px 14px 4px; font-size:14.5px; }
+  details .body p { margin:0 0 8px; }
+  mark { background:#ffe9a6; color:inherit; padding:0 1px; border-radius:2px; }
+  @media (prefers-color-scheme: dark) { mark { background:#5c4d0d; } }
+  .empty-ch { margin-left:144px; color:var(--soft); font-size:14px; padding:8px 0; }
+
+  section.more { margin-top:46px; margin-bottom:10px; }
+  .morecard { display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; background:var(--ink); color:var(--paper); border-radius:6px; padding:24px 28px; }
+  .morecard h2 { font-family:Georgia,serif; margin:0 0 6px; font-size:26px; }
+  .morecard p { margin:0; opacity:.85; }
+  .morecard a { background:var(--coral); color:#fff; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:6px; white-space:nowrap; }
+  .sources { margin-top:30px; font-size:14px; color:var(--soft); }
+  .sources ul { padding-left:18px; margin:8px 0; }
+  .site-foot { max-width:1040px; margin:30px auto 28px; padding:14px 24px 0; border-top:1px solid var(--rule); font:13px/1.55 "Segoe UI",Arial,sans-serif; color:var(--soft); }
+  .site-foot a { color:var(--accent); }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  @media (max-width:900px) {
+    h1 { font-size:34px; }
+    .five ol { grid-template-columns:1fr; }
+    .five li { border-right:0; margin-right:0; border-bottom:1px solid var(--rule); padding-right:0; }
+    .chead { grid-template-columns:1fr; gap:4px; } .cnum { font-size:40px; }
+    .sub, .features, .list, .empty-ch { margin-left:0; }
+    .features { grid-template-columns:1fr; }
+    .navrow { flex-wrap:wrap; gap:0; }
+    .tabrow { flex-basis:100%; }
+    .tools { width:100%; padding:0 0 8px; }
+    .tools input { flex:1; width:auto; min-width:0; }
+    .morecard { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  @media print { nav.tabs { display:none; } details, .feature { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="col">
+    <div class="crumbs"><a href="../">&larr; Data &amp; AI Guides</a><a href="../ignite-2026-announcements/">All 192 Ignite announcements &rarr;</a></div>
+    <div class="kicker">Microsoft Ignite 2026 &middot; Curated for data and AI teams</div>
+    <h1>Data &amp; AI at Ignite 2026: <em>the curated cut</em></h1>
+    <p class="dek">Ignite produced close to two hundred announcements, and the full list is a click away for anyone who wants it. This page keeps only what matters for data and AI work: Microsoft Fabric and Fabric IQ, databases, Microsoft IQ, and Microsoft Foundry, organized as four short chapters with the headlines first.</p>
+    <div class="byline" id="byline"></div>
+    <p class="note">Independent explainer put together by Amrutha Satishkumar and shared as is. It summarizes public Microsoft announcements and is not updated regularly, so check the linked sources before relying on a release status. It is personal work and is not official guidance from any organization.</p>
+  </div>
+</header>
+
+<main>
+  <section class="five col" aria-labelledby="fiveTitle">
+    <h2 class="label" id="fiveTitle">Five things to know</h2>
+    <ol id="five"></ol>
+  </section>
+
+  <nav class="tabs" aria-label="Chapters">
+    <div class="col navrow">
+      <div class="tabrow" id="tabs"></div>
+      <span class="tools">
+        <label class="vh" for="q">Search this page</label>
+        <input id="q" type="search" placeholder="Search this page" autocomplete="off">
+        <button class="toggle" id="gaOnly" type="button" aria-pressed="false">Available now only</button>
+      </span>
+    </div>
+  </nav>
+  <div class="col"><p class="status-line" id="statusLine" aria-live="polite"></p></div>
+
+  <div id="chapters"></div>
+
+  <section class="more col" aria-labelledby="moreTitle">
+    <div class="morecard">
+      <div><h2 id="moreTitle">Looking for everything else?</h2><p>Copilot, security, infrastructure, Windows and more: browse all 192 Ignite 2026 announcements across nine areas, with filters, themes and a shareable shortlist.</p></div>
+      <a href="../ignite-2026-announcements/">See all announcements</a>
+    </div>
+    <div class="sources">
+      <b>Sources, reviewed November 24, 2026.</b> Every item links to the Microsoft announcement it came from. The selection draws on:
+      <ul>
+        <li><a href="https://news.microsoft.com/events/ignite/2026/book-of-news/">Microsoft Ignite 2026 Book of News</a></li>
+        <li><a href="https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/microsoft-fabric-is-fueling-frontier-transformation/5422989">Microsoft Fabric is Fueling Frontier Transformation</a> (Fabric Updates Blog)</li>
+        <li><a href="https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/">Introducing the new Microsoft IQ</a> (Azure Blog)</li>
+        <li><a href="https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/">Microsoft Ignite 2026: What's new in Azure</a> (Azure Blog)</li>
+      </ul>
+      Status labels follow each source. Generally available features can still roll out in phases by tenant and region.
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <b>Last updated:</b> November 29, 2026. Content checked against the Microsoft Ignite 2026 Book of News and Microsoft's Ignite launch blogs on November 24, 2026.<br>
+  Product features change often, especially in preview. For the latest information, always check the linked announcements and the official product documentation on Microsoft Learn.<br>
+  This is an independent explainer, not official product documentation. <a href="../">More guides</a>
+</footer>
+
+<script>
+const BON = "https://news.microsoft.com/events/ignite/2026/book-of-news/";
+const FAB = "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/microsoft-fabric-is-fueling-frontier-transformation/5422989";
+const MIQ = "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/";
+const AZB = "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/";
+const ITEMS = [
+// Data & analytics (including Fabric apps and Power BI apps)
+{ c:"data", p:"Fabric IQ", t:"Semantic views in Fabric IQ", s:"preview", d:"The first semantic layer based on the Apache Ossie open standard. Define governed business metrics and semantics directly where the data lives in OneLake, in an open format built for interoperability.", w:"Brings Power BI style semantic modeling to the wider data estate, so every engine and agent can share the same metric definitions.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric IQ and Power BI semantic models in Microsoft Copilot", s:"ga", d:"Users get answers in Copilot grounded in trusted semantic models and business context. Copilot Chat and Cowork users get Fabric IQ without consuming additional Copilot Credits.", w:"The measures analysts already maintain become the answers people get in Copilot, so numbers match the reports.", u:MIQ, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric data agents in Microsoft Copilot", s:"announced", d:"Fabric data agents are coming to Microsoft Copilot, so users can attach a data agent to a prompt and combine its answer with Work IQ context.", n:"General availability is coming soon, according to the Fabric and Microsoft IQ announcements.", w:"Data agents you have already built and tuned in Fabric become usable where people work every day.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ + Excel", t:"Fabric IQ in Excel with Edit with Copilot", s:"preview", d:"Ask questions of governed semantic models from Excel and create live, Fabric-connected PivotTables.", w:"Brings governed metrics into the tool many finance and operations teams still live in.", u:MIQ, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric IQ connectors for ChatGPT and Claude", s:"preview", d:"Bring insights from Power BI semantic models into ChatGPT and Claude, so a revenue figure there matches the one in your quarterly business review.", w:"Lets organizations that use several AI assistants keep one governed source of business metrics.", u:BON, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ + GitHub Copilot", t:"Fabric IQ ontologies in GitHub Copilot", s:"preview", d:"Gives developers governed business context as they write code, so generated code reflects how the business works.", u:FAB, th:["context","apps"] },
+{ c:"data", p:"Fabric IQ", t:"Fabric IQ MCP", s:"ga", d:"Connect any compatible agent or app to Fabric IQ under your existing Fabric permissions.", w:"A standard, permission-aware way to bring Fabric business context into custom agents and third-party tools.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"Data agents and ontologies in Fabric IQ MCP and Skills for Fabric", s:"preview", d:"Fabric IQ MCP and Skills for Fabric now also support Fabric data agents and ontologies.", u:FAB, th:["context"] },
+{ c:"data", p:"Fabric IQ", t:"IQ sharing for ontologies", s:"preview", d:"Share Fabric IQ ontologies with customers and partners, so business context crosses company boundaries along with the data. Partners can build an ontology once and share it.", n:"Several partners are building IQ sharing integrations, with availability coming soon.", w:"Software providers can ship business context with their data, so customers do not have to recreate definitions.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"Microsoft Fabric", t:"Observability for Fabric data agents and operations agents", s:"preview", d:"Troubleshoot agent issues where you already work: the Azure portal, the Fabric Monitor hub, Foundry observability, or a coding agent through MCP or APIs. Agent traces also land in Workspace Monitoring.", n:"Exporting Fabric data agent insights to Azure Monitor and Application Insights is coming soon.", w:"Production data agents need the same tracing and incident workflow as any other workload before teams can trust them at scale.", u:FAB, k:1, th:["govern","improve"] },
+{ c:"data", p:"OneLake + Salesforce", t:"Share Salesforce Data 360 data into OneLake with zero ETL", s:"preview", d:"Salesforce Data 360 customer data can be shared securely into OneLake with no ETL and no duplication, ready for analytics and AI.", w:"CRM data joins the rest of the estate in OneLake without building and maintaining extract pipelines.", u:FAB, k:1, th:["context"] },
+{ c:"data", p:"OneLake + Salesforce", t:"Salesforce Data 360 Data Federation with Fabric OneLake", s:"ga", d:"Query and analyze supported OneLake data directly from Salesforce Data 360 over a two-way, zero copy connection, leaving the source data in Fabric.", w:"CRM workflows can use enterprise financial and operational data without copying it out of Fabric.", u:"https://aka.ms/AA1457n5", k:1, th:["context"] },
+{ c:"data", p:"OneLake + Microsoft Foundry", t:"Azure AI Search support for OneLake with OneLake security", s:"preview", d:"Agents and apps built on indexed OneLake data return only what each user is allowed to see, using the OneLake security permissions you already defined.", w:"Removes one of the hardest parts of retrieval over governed data: rebuilding fine-grained access controls in the search index.", u:FAB, k:1, th:["context","govern"] },
+{ c:"data", p:"OneLake catalog", t:"OneLake catalog becomes the focal point of data governance", s:"announced", d:"Microsoft is positioning the OneLake catalog at the center of its data governance strategy, with new capabilities that bring data, business context and governance together for AI.", n:"Details and statuses are in the OneLake Ignite blog post linked from the Fabric announcement.", u:FAB, th:["govern"] },
+{ c:"data", p:"Microsoft Fabric", t:"Copilot Credits as a billing option for Fabric", s:"announced", d:"A new usage-based billing option for Microsoft Fabric alongside existing capacity-based options. Apps built in Microsoft Copilot that use Fabric backend services consume Copilot Credits.", w:"Worth factoring into cost planning: some Fabric usage can now be billed per use instead of only through capacity.", u:AZB, k:1, th:["apps"] },
+{ c:"data", p:"Microsoft Fabric", t:"Rayfin and Fabric apps are generally available", s:"ga", d:"Rayfin is the open-source SDK and CLI, and Fabric apps the managed experience, for building and deploying complete business apps on Fabric with databases, authentication, data APIs, security and governance built in. Use SQL database or Fabric HorizonDB, connect to semantic models, warehouses and lakehouses, and govern apps centrally in the OneLake Governance hub. More than 100,000 apps were built during preview.", w:"Removes the separate backend stack from data apps and keeps them on governed data and existing access controls.", u:"https://aka.ms/FabricApps-Ignite26", k:1, th:["apps"] },
+{ c:"data", p:"Microsoft Fabric", t:"Conversational experiences embedded in Fabric apps", s:"preview", d:"Embed chat experiences powered by Power BI semantic models and Fabric data agents into custom apps.", u:FAB, k:1, w:"Puts governed Q&A over business data inside line-of-business apps, not just in reports.", th:["apps","context"] },
+{ c:"data", p:"Power BI", t:"Data app creation in Power BI Desktop", s:"preview", d:"Start from a trusted semantic model, describe the app in natural language, then generate, edit and publish it to Fabric. Apps can capture input and write data back. Available to Power BI Pro, with Premium Per User support in the coming months, and Pro customers gain Fabric database capabilities.", w:"Report authors can build planning, approval and data collection apps on the same semantic model, within existing licensing.", u:"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/microsoft-fabric-is-fueling-frontier-transformation/5422989", k:1, th:["apps"] },
+{ c:"data", p:"Microsoft Copilot + Fabric", t:"Build apps in Microsoft Copilot with a Fabric backend", s:"frontier", d:"Business users describe the app they need in Copilot, with the option of Fabric as a ready-made backend for databases, storage and data APIs. Apps that use these services consume Copilot Credits.", u:FAB, k:1, w:"Ideas from business teams can become apps on governed data without IT assembling infrastructure first.", th:["apps"] },
+
+// Databases
+{ c:"db", p:"Azure HorizonDB", t:"Azure HorizonDB is generally available", s:"ga", d:"A fully managed, PostgreSQL-compatible database for mission-critical apps, with built-in vector search, Microsoft Entra ID authentication, private endpoints, customer-managed keys and multi-zone replication.", w:"Transactions, vectors and AI in one PostgreSQL service, so retrieval and application data do not need separate stores.", u:"https://aka.ms/ignite26/horizondb", k:1, th:["postgres","apps"] },
+{ c:"db", p:"Azure HorizonDB", t:"AI model management, AI Functions and AI Pipelines in Azure HorizonDB", s:"preview", d:"Manage generative and ranking models alongside your data, and invoke models directly from SQL queries without affecting application performance.", u:"https://aka.ms/ignite26/horizondb", th:["postgres"] },
+{ c:"db", p:"Azure HorizonDB", t:"Mirroring Azure HorizonDB into Microsoft Fabric", s:"preview", d:"Make Azure HorizonDB operational data available in Fabric for analytics alongside other business data.", w:"Operational PostgreSQL data reaches OneLake for analytics and AI without hand-built pipelines.", u:"https://aka.ms/ignite26/horizondb", k:1, th:["postgres"] },
+{ c:"db", p:"PostgreSQL", t:"PostgreSQL extension for Visual Studio Code", s:"ga", d:"AI-enabled database management, query plans and monitoring inside VS Code.", u:"https://aka.ms/ignite26/horizondb", th:["postgres"] },
+{ c:"db", p:"Microsoft Fabric", t:"Microsoft Fabric HorizonDB: serverless PostgreSQL in Fabric", s:"preview", d:"A Fabric-native PostgreSQL database. Databases provision in seconds, scale automatically, pause when idle and resume on the next query. It also serves as the PostgreSQL backend for Fabric apps.", w:"Built for the bursty, short-lived databases that agents and prototypes create, on the same governed platform as your analytics.", u:"https://aka.ms/ignite26/horizondb", k:1, th:["postgres","apps"] },
+{ c:"db", p:"Microsoft Fabric", t:"Translytical queries in Fabric HorizonDB", s:"preview", d:"One PostgreSQL query joins live tables in Fabric HorizonDB with analytical data in OneLake, running on Fabric Data Warehouse scale-out compute, with no data movement or new query language.", w:"Apps and agents can act on live and historical data together instead of stitching two systems.", u:"https://aka.ms/ignite26/horizondb", k:1, th:["postgres","apps"] },
+{ c:"db", p:"Microsoft Fabric", t:"Fabric HorizonDB mirroring and reverse ETL", s:"preview", d:"Fabric HorizonDB tables copy into Fabric for analytics with no separate pipelines, and enriched data from Fabric Data Warehouse flows back so apps and agents can read it quickly.", u:"https://aka.ms/ignite26/horizondb", th:["postgres"] },
+{ c:"db", p:"Microsoft Fabric", t:"Database Hub in Fabric is generally available", s:"ga", d:"One place to discover, monitor and manage databases across Azure, Fabric, on-premises environments and other clouds.", w:"A single view of the database estate helps teams spot bottlenecks early and apply governance consistently.", u:"https://aka.ms/ignite26/databases", k:1, th:["govern"] },
+{ c:"db", p:"Microsoft Fabric + PostgreSQL", t:"Database agents for SQL and PostgreSQL", s:"preview", d:"AI-assisted operations that watch operational signals, detect engine-specific issues, explain why they matter, and recommend fixes or carry out approved actions within existing permissions. Available in Database Hub and the PostgreSQL extension for VS Code.", w:"Moves database teams from reactive monitoring toward assisted operations, with people approving every action.", u:"https://aka.ms/ignite26/databases", k:1, th:["govern"] },
+{ c:"db", p:"Azure Cosmos DB", t:"Azure Cosmos DB Shell", s:"ga", d:"An interactive shell in VS Code and the Azure portal to explore resources, query and manage data, with MCP integration for AI-assisted workflows.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"AI-assisted data modeler in the Cosmos DB extension for VS Code", s:"preview", d:"Account insights, AI-powered recommendations and guided data modeling for partition keys and container configuration, inside VS Code.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"Rust SDK for Azure Cosmos DB", s:"ga", d:"A native Rust client with built-in performance and resilience features for distributed production applications.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"Semantic reranker in Azure Cosmos DB", s:"ga", d:"Uses an AI model to reorder candidate search results by the meaning and context of the query and content.", w:"Better retrieval quality for RAG and agent grounding directly in the operational database.", u:"https://aka.ms/ignite26/cosmosdb", k:1, th:["context"] },
+{ c:"db", p:"Azure Cosmos DB", t:"Relevance scores in Cosmos DB full-text search", s:"ga", d:"FuzzyBM25 score projection makes full-text search relevance scores available to applications.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure Cosmos DB", t:"Azure Backup for Azure Cosmos DB", s:"ga", d:"An independent, vault-based protection layer with central backup policies, monitoring, retention and recovery.", u:"https://aka.ms/ignite26/cosmosdb" },
+{ c:"db", p:"Azure DocumentDB", t:"Azure DocumentDB extension for Visual Studio Code", s:"ga", d:"Connect to clusters, browse databases and collections, inspect documents and run queries in VS Code.", u:"https://aka.ms/ignite26/documentdb" },
+{ c:"db", p:"Azure DocumentDB", t:"Near-instant Azure DocumentDB cluster provisioning", s:"ga", d:"New M10 through M30 clusters are ready much faster, so developers and AI agents can start testing sooner.", u:"https://aka.ms/ignite26/documentdb" },
+{ c:"db", p:"Azure DocumentDB", t:"DocumentDB enabled by Azure Arc", s:"preview", d:"Run MongoDB-compatible workloads across hybrid and multicloud environments for sovereignty, residency and infrastructure-control needs.", u:"https://aka.ms/ignite26/documentdb", th:["infra"] },
+{ c:"db", p:"Azure DocumentDB", t:"DocumentDB on Azure Local", s:"preview", d:"Run MongoDB-compatible document workloads on Azure Local infrastructure, keeping apps and data in your own environment.", u:"https://aka.ms/ignite26/documentdb", th:["infra"] },
+{ c:"db", p:"Azure DocumentDB", t:"Fine-grained RBAC for DocumentDB databases and collections", s:"preview", d:"Scope custom roles and permissions to individual databases and collections for least-privilege access.", u:"https://aka.ms/ignite26/documentdb" },
+{ c:"db", p:"Azure Managed Redis", t:"Redis 8 in Azure Managed Redis", s:"preview", d:"JSON, search, time series, vector search and other data types in one Redis version, for recommendations, reuse of similar AI responses, and agent context and memory.", u:"https://aka.ms/ignite26/AMR" },
+{ c:"db", p:"Azure Managed Redis", t:"Azure Managed Redis agent kit", s:"preview", d:"Brings Redis and Azure guidance into AI-assisted development, reviewing how apps use Azure Managed Redis and suggesting reliability, networking and performance changes.", u:"https://aka.ms/ignite26/AMR" },
+{ c:"db", p:"Azure SQL", t:"Zone redundancy for SQL Managed Instance Next-gen General Purpose", s:"ga", d:"Service components spread across availability zones in supported regions to protect against datacenter outages, with no application changes.", u:"https://aka.ms/ignite26/mssql" },
+{ c:"db", p:"Azure SQL", t:"Flexible memory for zone-redundant SQL Managed Instance", s:"ga", d:"On Premium-series hardware, adjust memory independently of processor cores.", u:"https://aka.ms/ignite26/mssql" },
+{ c:"db", p:"Azure SQL", t:"Managed Instance link for multi-database availability groups", s:"ga", d:"One link replicates every database in a SQL Server Always On availability group to Azure SQL Managed Instance in near real time, for minimal-downtime migration and disaster recovery in Azure.", u:"https://aka.ms/ignite26/mssql" },
+{ c:"db", p:"Azure SQL", t:"Azure SQL Database container for local development", s:"preview", d:"Run the Azure SQL Database engine locally with no subscription or credit card, using the same T-SQL, system views, protocol and driver behavior. Supports ledger, vector search, embedding workflows and CI testing. Local development is free.", w:"Faster inner-loop development and CI tests against the real engine, including its vector features.", u:"https://aka.ms/ignite26/mssql", k:1, th:["apps"] },
+{ c:"db", p:"Azure Database Migration Service", t:"Oracle to PostgreSQL data migration in Azure DMS", s:"preview", d:"Combined with assessment, schema conversion and application conversion in the PostgreSQL extension for VS Code, this gives a first-party path from Oracle to PostgreSQL.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database Migration Service", t:"Migrate Azure Database for PostgreSQL to Azure HorizonDB with DMS", s:"preview", d:"A managed move with connectivity validation, data copy, continuous sync for online migrations, monitoring and planned cutover.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Burstable v2 compute for PostgreSQL", s:"preview", d:"More flexible compute for development and workloads with changing demand.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Cobalt 200 compute for Azure Database for PostgreSQL", s:"ga", d:"Microsoft-designed Arm64 compute alongside the Intel and AMD x64 options.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres","infra"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"AMD v6 confidential compute for PostgreSQL", s:"ga", d:"Helps protect data while it is in use.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Immutable point-in-time restore for PostgreSQL", s:"ga", d:"Protects backups against changes or deletion.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"Snapshot-based Azure Backup for PostgreSQL (version 2)", s:"preview", d:"Azure Backup for flexible server and elastic clusters supports larger databases with snapshot-based backups and direct restore.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+{ c:"db", p:"Azure Database for PostgreSQL", t:"In-place conversion to zone-redundant high availability", s:"ga", d:"Convert same-zone high availability to zone-redundant high availability without recreating servers.", u:"https://aka.ms/Ignite26/Postgres_on_Azure", th:["postgres"] },
+
+// Microsoft IQ & knowledge
+{ c:"iq", p:"Microsoft IQ", t:"Microsoft IQ, the enterprise context management platform", s:"ga", d:"Brings Work IQ, Fabric IQ, Foundry IQ and Web IQ together with more than 350 third-party connectors, plus continuous improvement in Foundry, so apps and agents reuse what the organization knows. Built on products customers already use, with no new SKU or subscription.", w:"Instead of rebuilding context for every agent, data definitions, documents and work signals are captured once, governed in one place and reused.", u:MIQ, k:1, th:["context"] },
+{ c:"iq", p:"Microsoft IQ", t:"Enterprise context available to any agent through MCP", s:"ga", d:"Context capabilities are generally available across Microsoft Copilot, GitHub Copilot, Microsoft Foundry and any agent harness through the Model Context Protocol.", u:BON, k:1, w:"The same governed context reaches Microsoft and third-party agents, so you are not locked into one assistant.", th:["context"] },
+{ c:"iq", p:"Microsoft IQ", t:"Reusable plugins, skills, tools and agents", s:"ga", d:"Discover and reuse the building blocks of enterprise AI in Microsoft Copilot and through Microsoft IQ APIs: plugins, skills with reusable instructions, callable tools, and published agents.", u:BON, th:["context"] },
+{ c:"iq", p:"Microsoft IQ", t:"Business plugins in Microsoft IQ", s:"frontier", d:"Domain experts curate scenario guidance once, telling agents which context, tools, skills and authoritative sources to use. Guidance is inherited through the organizational hierarchy and governed with sensitivity labels, change auditing and insights.", w:"A way to make expert know-how repeatable across agents, with fewer tokens spent on irrelevant context.", u:BON, k:1, th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"Knowledge graphs in Foundry IQ", s:"preview", d:"Connect entities and relationships across documents and organize content into topics, so agents can trace connections (for example from a regulation to suppliers to affected products) and answer broad, collection-level questions with citations.", w:"Grounding that follows relationships across documents, not just matching passages.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"Microsoft-Retriever-1", s:"preview", d:"A new retrieval model that runs iterative search and query planning for faster, more efficient agent grounding.", u:"https://aka.ms/miq-ignitelaunchblog", th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"Foundry IQ Serverless", s:"preview", d:"A Foundry IQ resource in every new Foundry project, on a usage-based, serverless plan with no capacity to provision and free monthly allowances.", n:"Generally available in December 2026, according to the Microsoft IQ launch blog.", w:"Lowers the cost and effort of starting with grounded agents: pay for the knowledge agents use, not reserved capacity.", u:MIQ, k:1, th:["context"] },
+{ c:"iq", p:"Foundry IQ", t:"SharePoint indexed knowledge source in Foundry IQ", s:"ga", d:"Bring SharePoint content into Foundry IQ retrieval while respecting source permissions.", w:"A supported, permission-aware path to ground custom agents in SharePoint content.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["context","govern"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ for every Azure customer", s:"ga", d:"Bring fresh web knowledge (pages, news, images and videos) into agents and apps, with no waitlist and pricing starting at $1 per 1,000 calls.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Auto and Auto Advanced modes", s:"ga", d:"Auto unifies Web, Images, Videos, News, Places and Weather in one call. Auto Advanced evaluates results, refines the query and retrieves more for complex questions.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Scopes", s:"ga", d:"Include or exclude specific URLs, domains, sites and paths that agents can use for grounding.", u:"https://aka.ms/webiqnews", th:["context","govern"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Places and Weather", s:"ga", d:"Places covers 207.5 million real-world entities for location-aware experiences, and Weather brings Microsoft weather intelligence into agents.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Web IQ Commerce", s:"limited", d:"Structured product data across more than 40 billion listings, including IDs, images, pricing, availability and multi-merchant offers, for shopping agents. In private preview.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Health-aware ranking in Web IQ", s:"ga", d:"Ranks credible, cited health sources ahead of forums and blogs, using source credibility signals informed by National Academy of Medicine principles. No new integration or SKU.", u:"https://aka.ms/webiqnews", th:["context"] },
+{ c:"iq", p:"Web IQ", t:"Bring Your Own License in Web IQ", s:"announced", d:"Combine content you license from publishers with Web IQ web results.", n:"The Microsoft IQ launch blog lists this as a new enterprise control without a release status.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Business Applications in Work IQ", s:"ga", d:"Adds CRM and ERP records to the grounding set, giving agents a fuller view of the business.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Work IQ Retrieve", s:"ga", d:"Returns grounded, permission-trimmed Microsoft 365 content and federated connector data in a single call.", w:"A simpler, permission-aware retrieval call for custom agents that need Microsoft 365 context.", u:MIQ, k:1, th:["context","govern"] },
+{ c:"iq", p:"Work IQ", t:"Real-time meeting context in Work IQ", s:"ga", d:"Lets agents act on meeting content while the meeting is still in progress.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Long-running tasks and agent-to-agent support in Work IQ", s:"ga", d:"Agents can manage multi-step work and ask clarifying questions along the way.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Granular MCP policies in Work IQ", s:"ga", d:"Scope Work IQ access by path, audience and trusted app, rather than relying on one tenant-wide switch.", u:MIQ, th:["context","govern"] },
+{ c:"iq", p:"Work IQ", t:"Work IQ plugins for OpenAI and Anthropic", s:"ga", d:"Extend Work IQ organizational context into the ChatGPT and Claude ecosystems.", n:"The Book of News describes the Anthropic integration as coming soon; the Microsoft IQ launch blog lists both plugins as generally available.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Work IQ memory and Office content creation", s:"preview", d:"Agents remember useful user and organizational context, and create and edit real Word, Excel and PowerPoint content.", n:"The Book of News lists memory as generally available; the Microsoft IQ launch blog lists it as public preview, which is used here.", u:MIQ, th:["context"] },
+{ c:"iq", p:"Work IQ", t:"Listen events and human-approval policies in Work IQ", s:"preview", d:"Agents can respond when something happens, such as a new message or business event, and agent policies can require human approval before consequential actions.", u:MIQ, th:["context","govern"] },
+
+// Foundry, models & agents
+{ c:"ai", p:"Microsoft Foundry", t:"Multi-turn evaluation", s:"ga", d:"Assess entire conversations, not single responses, against your quality standards.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Safety evaluation in rubric evaluators", s:"preview", d:"Generate task-specific rubric evaluators from curated, verified golden datasets, now with safety support in preview alongside quality evaluation.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve","govern"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Insights in Foundry", s:"ga", d:"Automatically analyzes production signals, groups recurring failures such as hallucinations and token spikes, and ranks the most frequent issues and fixes to investigate.", w:"Turns raw traces into a prioritized list of what to fix next in a production agent.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Human annotation of agent traces", s:"preview", d:"Add expert ratings, comments and expected answers to traces, and curate golden datasets so evaluations reflect the business's judgment.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Agent optimizer", s:"ga", d:"Proposes and tests candidate agent changes against your evaluations, then ranks them so you can compare results and choose what to deploy.", w:"A measured, repeatable way to improve quality or cut cost per successful outcome, with approval before anything ships.", u:"https://aka.ms/miq-ignitelaunchblog", k:1, th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Managed Training", s:"preview", d:"An automated, end-to-end way to adapt supported models with organizational data when agent changes stop producing gains, tested against the same baseline.", u:"https://aka.ms/miq-ignitelaunchblog", th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Programmed Training", s:"preview", d:"AI engineers write their own training loops, including supervised fine-tuning and reinforcement learning, on supported open-weight models while Foundry runs the compute.", u:MIQ, th:["improve"] },
+{ c:"ai", p:"Microsoft Foundry", t:"Microsoft-Decision-1.1", s:"ga", d:"A fast, low-cost model for structured decisions such as routing, classification, prioritization and verification, with calibrated confidence scores. Built on Gemma 4 26B A4B, adds image input, and is more than twice as fast as Microsoft-Decision-1. Available in Foundry, OpenRouter and Vercel.", w:"Replaces hard-coded rules and reserves larger, costlier models for the steps that need deep reasoning.", u:"https://aka.ms/decision-model-ga", k:1, th:["improve"] },
+{ c:"ai", p:"Microsoft AI models", t:"MAI-Code-2 and MAI-Code-2-Flash", s:"ga", d:"MAI-Code-2 handles demanding agentic coding, and MAI-Code-2-Flash handles high-volume everyday coding. Both are generally available in GitHub.", n:"MAI-Code-2-Flash is in private preview in Foundry.", u:"https://aka.ms/foundrymodelsignite2026" },
+{ c:"ai", p:"Microsoft AI models", t:"MAI-Image-2.7 and MAI-Image-2.7-Flash", s:"preview", d:"Sharper editing and more consistent image generation, to keep one look across a campaign.", u:"https://aka.ms/foundrymodelsignite2026" },
+{ c:"ai", p:"Microsoft AI models", t:"MAI-Cyber-2-Flash", s:"preview", d:"A model built for cybersecurity: code vulnerability discovery, validation and remediation. Available in preview only within Codename MDASH.", u:"https://aka.ms/foundrymodelsignite2026", th:["govern"] },
+{ c:"ai", p:"Foundry Models", t:"Expanded model router", s:"announced", d:"Model router now draws on a pool of the top 50 models in Foundry, works in AI Gateway, and supports the messages and responses APIs, so apps can optimize for quality, cost and performance automatically.", n:"The source describes these updates without a release status.", u:"https://aka.ms/foundrymodelsignite2026", th:["improve"] },
+{ c:"ai", p:"Foundry Models", t:"Video generation models from fal", s:"preview", d:"Kling, LTX and MiniMax video models are available in Foundry. Foundry offers more than 11,000 models in total.", u:"https://aka.ms/foundrymodelsignite2026" },
+{ c:"ai", p:"Foundry Models", t:"Baseten on Foundry", s:"preview", d:"Baseten's inference platform in Foundry for running open models optimized for speed, throughput and cost, with serverless pay-as-you-go deployment globally or in the US Data Zone.", u:"https://aka.ms/foundrymodelsignite2026", th:["infra"] }
+];
+</script>
+<script>
+(function () {
+  const CHAPTERS = [
+    { id: "data", tab: "Data & analytics", name: "Data & analytics", scope: "Microsoft Fabric, Fabric IQ, OneLake, Fabric apps and Power BI",
+      summary: "Fabric IQ became the way to bring governed business metrics into Copilot, Excel, ChatGPT and Claude. Semantic views brought an open semantic layer to OneLake, and Fabric apps reached general availability, with natural-language app creation coming to Power BI Pro." },
+    { id: "db", tab: "Databases", name: "Databases", scope: "PostgreSQL, Azure SQL, Cosmos DB, DocumentDB, Redis and Database Hub",
+      summary: "PostgreSQL now has two homes: Azure HorizonDB is generally available, and Fabric HorizonDB brings serverless PostgreSQL into Fabric. Database Hub is generally available with AI database agents in preview, and Azure SQL, Cosmos DB, DocumentDB and Redis all shipped developer, retrieval and resilience updates." },
+    { id: "iq", tab: "Microsoft IQ", name: "Microsoft IQ & knowledge", scope: "The Microsoft IQ platform, Foundry IQ, Web IQ and Work IQ",
+      summary: "Microsoft IQ is now the context platform for every agent, with no new SKU. Foundry IQ adds knowledge graphs and a serverless option, Web IQ opens to every Azure customer, and Work IQ moves from providing context to helping agents act. Fabric IQ updates sit in the Data & analytics chapter." },
+    { id: "ai", tab: "Foundry & models", name: "Foundry, models & agents", scope: "Evaluation, optimization, training and models in Microsoft Foundry",
+      summary: "The emphasis moved from building agents to improving them in production. Multi-turn evaluation, insights and the agent optimizer are generally available, training is in preview, and new models cover fast decisions, coding and images." }
+  ];
+  const FIVE = [
+    { title: "Context becomes the platform", text: "Microsoft IQ packages business data, documents, work signals and web knowledge as reusable, governed context for every agent.", id: "microsoft-iq-the-enterprise-context-management-platform" },
+    { title: "Your metrics travel with you", text: "Fabric IQ brings Power BI semantic models into Copilot, Excel, ChatGPT and Claude, so the numbers match your reports.", id: "fabric-iq-and-power-bi-semantic-models-in-microsoft-copilot" },
+    { title: "From semantic model to app", text: "Fabric apps are generally available, and Power BI Desktop can generate write-back apps from a trusted model.", id: "rayfin-and-fabric-apps-are-generally-available" },
+    { title: "PostgreSQL in two places", text: "Azure HorizonDB for mission-critical apps, and serverless Fabric HorizonDB that joins live data with OneLake in one query.", id: "microsoft-fabric-horizondb-serverless-postgresql-in-fabric" },
+    { title: "Agents that get better", text: "Foundry's insights and agent optimizer turn production traces into measured, approved improvements.", id: "agent-optimizer" }
+  ];
+  const HEADLINES = {
+    data: ["fabric-iq-and-power-bi-semantic-models-in-microsoft-copilot", "semantic-views-in-fabric-iq", "rayfin-and-fabric-apps-are-generally-available", "data-app-creation-in-power-bi-desktop"],
+    db: ["azure-horizondb-is-generally-available", "microsoft-fabric-horizondb-serverless-postgresql-in-fabric", "database-hub-in-fabric-is-generally-available", "azure-sql-database-container-for-local-development"],
+    iq: ["microsoft-iq-the-enterprise-context-management-platform", "business-plugins-in-microsoft-iq", "knowledge-graphs-in-foundry-iq", "foundry-iq-serverless"],
+    ai: ["agent-optimizer", "insights-in-foundry", "microsoft-decision-1-1", "programmed-training"]
+  };
+  const STATUS = { ga: "Generally available", preview: "Public preview", limited: "Private or limited preview", frontier: "Frontier program", announced: "Announced, coming later" };
+  const slug = s => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = id => document.getElementById(id);
+  ITEMS.forEach(it => { it.id = slug(it.t); it.text = [it.t, it.p, it.d, it.w || "", it.n || "", STATUS[it.s]].join(" ").toLowerCase(); });
+  const state = { q: "", ga: false };
+
+  function source(u) {
+    if (u.includes("news.microsoft.com")) return "Book of News";
+    if (u.includes("community.fabric.microsoft.com")) return "Fabric Updates Blog";
+    if (u.includes("introducing-the-new-microsoft-iq") || u.includes("miq-ignitelaunchblog")) return "Microsoft IQ launch blog";
+    if (u.includes("azure.microsoft.com")) return "Azure Blog";
+    return "Microsoft announcement";
+  }
+  function hl(s) {
+    const safe = esc(s);
+    const terms = state.q.split(/\s+/).filter(t => t.length > 1).map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    return terms.length ? safe.replace(new RegExp("(" + terms.join("|") + ")(?![^<]*>)", "gi"), "<mark>$1</mark>") : safe;
+  }
+  const visible = it => (!state.ga || it.s === "ga") && (!state.q || state.q.toLowerCase().split(/\s+/).filter(Boolean).every(t => it.text.includes(t)));
+  const pill = s => `<span class="chip s-${s}">${esc(STATUS[s])}</span>`;
+
+  function feature(it) {
+    return `<article class="feature" id="item-${it.id}"><div class="meta"><span>${hl(it.p)}</span>${pill(it.s)}</div>
+      <h4>${hl(it.t)}</h4><p>${hl(it.d)}</p>${it.n ? `<p class="fine">${hl(it.n)}</p>` : ""}
+      ${it.w ? `<div class="why"><b>Why it matters.</b> ${hl(it.w)}</div>` : ""}
+      <p style="margin:10px 0 0"><a class="src" href="${esc(it.u)}" target="_blank" rel="noopener">${esc(source(it.u))} &#8599;</a></p></article>`;
+  }
+  function row(it) {
+    return `<details id="item-${it.id}"><summary><span class="t">${hl(it.t)}<span class="p">${hl(it.p)}</span></span>${pill(it.s)}</summary>
+      <div class="body"><p>${hl(it.d)}</p>${it.n ? `<p class="fine">${hl(it.n)}</p>` : ""}${it.w ? `<p><b>Why it matters.</b> ${hl(it.w)}</p>` : ""}<a class="src" href="${esc(it.u)}" target="_blank" rel="noopener">${esc(source(it.u))} &#8599;</a></div></details>`;
+  }
+
+  function render() {
+    let total = 0;
+    $("chapters").innerHTML = CHAPTERS.map((ch, i) => {
+      const all = ITEMS.filter(it => it.c === ch.id), shown = all.filter(visible);
+      total += shown.length;
+      const mix = Object.keys(STATUS).map(s => [s, all.filter(it => it.s === s).length]).filter(x => x[1]).map(([s, n]) => `<span class="chip s-${s}">${n} ${esc(STATUS[s].toLowerCase())}</span>`).join("");
+      const order = HEADLINES[ch.id];
+      const heads = order.map(id => shown.find(it => it.id === id)).filter(Boolean), rest = shown.filter(it => !order.includes(it.id));
+      return `<section class="chapter col" id="${ch.id}" aria-labelledby="h-${ch.id}">
+        <div class="chead"><div class="cnum" aria-hidden="true">0${i + 1}</div><div>
+          <h2 id="h-${ch.id}">${esc(ch.name)}</h2><p class="scope">${esc(ch.scope)} &middot; ${all.length} updates</p>
+          <p class="summary">${esc(ch.summary)}</p><div class="mix">${mix}</div></div></div>
+        ${heads.length ? `<h3 class="sub">The headlines</h3><div class="features">${heads.map(feature).join("")}</div>` : ""}
+        ${rest.length ? `<h3 class="sub">Also announced</h3><div class="list">${rest.map(row).join("")}</div>` : ""}
+        ${shown.length ? "" : `<p class="empty-ch">Nothing in this chapter matches the current filter.</p>`}
+      </section>`;
+    }).join("");
+    const filtered = state.q || state.ga;
+    $("statusLine").textContent = filtered ? `Showing ${total} of ${ITEMS.length} updates${state.ga ? ", generally available only" : ""}${state.q ? `, matching "${state.q}"` : ""}.` : "";
+    if (state.q) document.querySelectorAll("#chapters details").forEach(d => { d.open = true; });
+    observe();
+  }
+
+  function jump(id) {
+    if (!document.getElementById("item-" + id)) { state.q = ""; state.ga = false; $("q").value = ""; $("gaOnly").setAttribute("aria-pressed", "false"); render(); }
+    const el = document.getElementById("item-" + id); if (!el) return;
+    if (el.tagName === "DETAILS") el.open = true;
+    el.scrollIntoView({ block: "center" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  }
+
+  const n = s => ITEMS.filter(i => i.s === s).length;
+  $("byline").innerHTML = `<span><b>${ITEMS.length}</b> updates in four chapters</span><span><b>${n("ga")}</b> generally available</span><span><b>${n("preview")}</b> in public preview</span><span>Sources reviewed November 24, 2026</span>`;
+  $("five").innerHTML = FIVE.map((f, i) => `<li><div class="n">${i + 1}</div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><button type="button" data-jump="${f.id}">Read more</button></li>`).join("");
+  $("five").addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (b) jump(b.dataset.jump); });
+  $("tabs").insertAdjacentHTML("afterbegin", CHAPTERS.map(ch => `<a class="tab" href="#${ch.id}" data-tab="${ch.id}">${esc(ch.tab)}<small>${ITEMS.filter(i => i.c === ch.id).length}</small></a>`).join(""));
+
+  let obs;
+  function observe() {
+    if (!("IntersectionObserver" in window)) return;
+    if (obs) obs.disconnect();
+    obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section.chapter").forEach(s => obs.observe(s));
+  }
+
+  let timer;
+  $("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 150); });
+  $("gaOnly").addEventListener("click", e => { state.ga = !state.ga; e.currentTarget.setAttribute("aria-pressed", state.ga); render(); });
+  render();
+  if (location.hash.startsWith("#item-")) jump(location.hash.slice(6));
+})();
+</script>
+</body>
+</html>
