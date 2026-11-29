@@ -745,10 +745,10 @@ const ITEMS = [
   $("clearList").addEventListener("click", () => { saved.clear(); persist(); state.only = false; update(); toast("Shortlist cleared"); });
 
   const root = document.documentElement;
-  function setTheme(t) { root.dataset.theme = t; $("themeBtn").textContent = t === "dark" ? "Light mode" : "Dark mode"; try { localStorage.setItem("ignite26-theme", t); } catch (e) {} }
-  let pref = null; try { pref = localStorage.getItem("ignite26-theme"); } catch (e) {}
-  setTheme(pref || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  $("themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+  function setTheme(t, save) { root.dataset.theme = t; $("themeBtn").textContent = t === "dark" ? "Light mode" : "Dark mode"; if (save) { try { localStorage.setItem("ignite26-theme-choice", t); } catch (e) {} } }
+  let pref = null; try { pref = localStorage.getItem("ignite26-theme-choice"); } catch (e) {}
+  setTheme(pref || "light");
+  $("themeBtn").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
 
   const toolbar = $("toolbar");
   if ("IntersectionObserver" in window) {
