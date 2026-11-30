@@ -607,7 +607,7 @@ document.querySelectorAll(".flip").forEach(f => { const t = () => f.classList.to
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll("nav.top a.l").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id)); }), { rootMargin:"-45% 0px -50% 0px" });
 document.querySelectorAll("section.scene[id]").forEach(s => obs.observe(s));
 
-$("foot").innerHTML = '<b>Last updated:</b> '+CHECKED+'. Content checked against Microsoft Learn documentation and official Microsoft announcements on '+CHECKED+'.<br>Product features change often, especially in preview. For the latest information, always check the official Microsoft Learn documentation, linked from the <a href="../onelake/#sources">detailed guide</a>. Icons are Microsoft product icons, used under Microsoft\'s icon terms.<br>This is an independent explainer, not official product documentation. <a href="../">More guides</a>';
+$("foot").innerHTML = '<b>Last updated:</b> '+CHECKED+'. Content checked against Microsoft Learn documentation and official Microsoft announcements on '+CHECKED+'.<br>Product features change often, especially in preview. For the latest information, always check the official Microsoft Learn documentation, linked from the <a href="../onelake/#sources">detailed guide</a>. Icons are Microsoft product icons, used under Microsoft\'s icon terms.<br>Personally curated by Amrutha Satishkumar. Not official Microsoft documentation. <a href="../">More guides</a>';
 </script>
 </body>
 </html>

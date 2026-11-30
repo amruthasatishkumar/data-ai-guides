@@ -875,7 +875,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); $("gsearch").focus(); }
   if (e.key === "Escape") { $("gsearch").value = ""; search(""); }
 });
-$("foot").innerHTML = '<b>Last updated:</b> '+CHECKED+'. Content checked against Microsoft Learn documentation and official Microsoft announcements on '+CHECKED+'.<br>Product features change often, especially in preview. For the latest information, always check the official Microsoft Learn documentation linked in the Sources section.<br>This is an independent explainer, not official product documentation. <a href="../">More guides</a>';
+$("foot").innerHTML = '<b>Last updated:</b> '+CHECKED+'. Content checked against Microsoft Learn documentation and official Microsoft announcements on '+CHECKED+'.<br>Product features change often, especially in preview. For the latest information, always check the official Microsoft Learn documentation linked in the Sources section.<br>Personally curated by Amrutha Satishkumar. Not official Microsoft documentation. <a href="../">More guides</a>';
 buildIndex();
 show(location.hash);
 </script>

@@ -28,8 +28,8 @@ Interactive explainers on data and AI platform topics, published with GitHub Pag
 4. Add a card for it in the root `index.html` and a row in the table above.
 5. Commit and push to `main`. GitHub Pages publishes it within a few minutes.
 
-These are independent explainers, not official product documentation. Always check the official documentation linked in each guide for the latest information.
+These guides are personally curated and are not official Microsoft documentation. Always check the official documentation linked in each guide for the latest information.
 
 ## Disclaimer
 
-These explainers were put together by Amrutha Satishkumar for specific purposes and are shared as is. You're welcome to reuse or reference them, but they are not maintained or updated regularly, so please verify the content against the official product documentation before relying on it. They are personal work and are not official guidance from any organization.
+Each guide is personally curated by Amrutha Satishkumar for a specific purpose, built from public product documentation and announcements, and linked to its sources. They are not official Microsoft documentation. Product details change often, so check the linked official documentation before you rely on a specific feature, status or date. You're welcome to reuse or reference them.
