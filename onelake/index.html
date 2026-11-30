@@ -192,7 +192,7 @@
 </main>
 
 <script>
-const CHECKED = "November 17, 2026";
+const CHECKED = "November 30, 2026";
 const L = "https://learn.microsoft.com/fabric/";
 const LINKS = {
   overview: L+"onelake/onelake-overview", shortcuts: L+"onelake/onelake-shortcuts", cache: L+"onelake/onelake-shortcuts#caching",
@@ -299,7 +299,7 @@ const ENFORCE = [
 ];
 
 const LIMITS = [
-  ["100,000","shortcuts per item"],["5","levels of shortcut nesting"],["100","external shortcut connections per item"],
+  ["100,000","shortcuts per item"],["5","shortcuts chained to other shortcuts (10 shortcuts allowed per path)"],["100","external shortcut connections per item"],
   ["1,000","tables per mirrored SQL, PostgreSQL or Oracle database"],["1 to 28 days","shortcut cache retention; files over 1 GB aren't cached"],
   ["7 days","default soft delete, configurable 1 to 365 days"],["90 days","external data sharing invitation expiry"],["F2","smallest Fabric capacity SKU"]
 ];
@@ -335,13 +335,13 @@ const PATTERNS = [
  { id:"snowflake", title:"Snowflake and Fabric on one copy", tag:"Both platforms work on one set of tables.",
    cols:{ src:[["Snowflake account"]],
           in:[["Snowflake database item","short","Snowflake stores Iceberg tables in OneLake"],["Mirroring","mirror","Snowflake tables into Delta"],["Catalog-linked database","copy","Snowflake reads Fabric tables"]],
-          lake:[["Iceberg tables in OneLake","lake","one copy for both"],["Mirrored Snowflake database","lake","with security roles"]],
+          lake:[["Iceberg tables in OneLake","lake","one copy for both"],["Mirrored Snowflake database","lake","as Delta"]],
           use:[["Snowflake queries"],["Fabric SQL, Spark, Power BI"],["Agents"]] },
    steps:["Option 1: let Snowflake store its Iceberg tables directly in OneLake. The tables appear in Fabric automatically, so both platforms query a single copy.",
-          "Option 2: mirror Snowflake into OneLake as Delta for Power BI and Fabric workloads, optionally bringing Snowflake security roles along.",
+          "Option 2: mirror Snowflake into OneLake as Delta for Power BI and Fabric workloads. Re-create any granular Snowflake security in Fabric, because it isn't carried over.",
           "Option 3: let Snowflake read Fabric tables through catalog-linked databases over the Iceberg REST Catalog.",
           "Snowflake stays the engine your teams know; OneLake becomes the shared, governed foundation."],
-   facts:[["Snowflake database item: Snowflake-managed Iceberg tables stored in OneLake","ga"],["Snowflake mirroring","ga"],["Mirroring Snowflake security roles","preview"],["Snowflake reading OneLake through catalog-linked databases","ga"],["Iceberg writes through the OneLake Iceberg REST Catalog","ga"]],
+   facts:[["Snowflake database item: Snowflake-managed Iceberg tables stored in OneLake","ga"],["Snowflake mirroring","ga"],["Snowflake reading OneLake through catalog-linked databases","ga"],["Iceberg writes through the OneLake Iceberg REST Catalog","ga"]],
    watch:["Mirrored views and change data feed are paid add-ons that consume capacity; core replication is free.","Pick one pattern per data set so there's a single owner for writes."],
    links:["snowflakeDb","snowflakeMirror","iceberg"] },
  { id:"databricks", title:"Azure Databricks with OneLake", tag:"Keep Databricks; share the data with Fabric and Power BI.",
@@ -389,7 +389,7 @@ const PATTERNS = [
           "Apply AI transformations to text files: summaries, translation, sentiment, PII and entity detection, kept in sync automatically.",
           "Index the content for retrieval with Microsoft Foundry, and add structured data over time.",
           "Add Fabric IQ business context so agents reason over data and meaning, always with each user's permissions."],
-   facts:[["OneDrive and SharePoint shortcuts","ga"],["AI transformations on text files","preview"],["AI functions in Spark and T-SQL","ga"],["Fabric data agents","ga"]],
+   facts:[["OneDrive and SharePoint shortcuts","ga"],["AI transformations on text files","preview"],["AI functions in Spark","ga"],["AI functions in T-SQL","preview"],["Fabric data agents","ga"]],
    watch:["SharePoint shortcuts need permissions on the whole parent folder chain, or they return target-not-found errors.","AI functions and transformations consume capacity; start with a sample."],
    links:["shortcuts","transform","aiFunctions"] },
  { id:"realtime", title:"Real-time data", tag:"Stream, analyze in seconds, and make the same data available to everything else.",
@@ -440,7 +440,7 @@ const IGNITE = [
   { t:"Fabric data agents in Microsoft Copilot", s:"soon", g:"Context for AI", d:"Attach a Fabric data agent directly in Microsoft Copilot, so people can ask questions of governed OneLake data where they already work. General availability announced as coming soon.", src:IQBLOG },
   { t:"Fabric IQ in Excel (Edit with Copilot)", s:"preview", g:"Context for AI", d:"Ask questions of governed semantic models and build live, Fabric-connected PivotTables in Excel.", src:IQBLOG },
   { t:"Fabric IQ ontologies in GitHub Copilot", s:"preview", g:"Context for AI", d:"Developers get governed business context from Fabric IQ ontologies inside GitHub Copilot.", src:IQBLOG },
-  { t:"IQ sharing now shares ontologies", s:"preview", g:"Sharing", d:"IQ sharing, which shares governed data and business context across organizations, now also shares Fabric IQ ontologies.", src:IQBLOG },
+  { t:"IQ sharing now shares ontologies", s:"soon", g:"Sharing", d:"IQ sharing, which shares governed data and business context across organizations, is coming to share Fabric IQ ontologies as well. Announced as coming soon to preview.", src:IQBLOG },
   { t:"Fabric IQ connectors for ChatGPT and Claude", s:"soon", g:"Context for AI", d:"Bring governed Power BI semantic model insights into ChatGPT and Claude.", src:IQBLOG },
   { t:"Fabric apps", s:"ga", g:"Apps on data", d:"Turn Fabric data into governed applications with the backend services apps need (databases, authentication, APIs) and direct access to trusted data in Fabric.", src:AZBLOG },
   { t:"Copilot integration in Fabric apps", s:"preview", g:"Apps on data", d:"Describe an app in natural language and Fabric provides the data backend. Frontier public preview.", src:AZBLOG },
@@ -450,17 +450,25 @@ const IGNITE = [
   { t:"Copilot Credits for Fabric", s:"new", g:"Pricing", d:"A new usage-based billing option for Microsoft Fabric, alongside capacity-based F SKUs.", src:AZBLOG },
   { t:"Foundry IQ knowledge graphs", s:"preview", g:"Context for AI", d:"Agents reason across relationships in unstructured enterprise knowledge.", src:IQBLOG },
   { t:"Foundry IQ Serverless", s:"soon", g:"Pricing", d:"Usage-based pricing for Foundry IQ with no capacity to provision and a free monthly allowance. Generally available in December 2026.", src:IQBLOG },
-  { t:"Microsoft Purview: classification at scale and DLP for AI", s:"new", g:"Security", d:"Enhanced built-in sensitive information types, larger-scale auto-labeling, and new data loss prevention controls that protect the data Copilot and agents use.", src:PVBLOG }
+  { t:"Microsoft Purview: classification at scale and DLP for AI", s:"soon", g:"Security", d:"Auto-labeling at larger scale is generally available now. New data loss prevention for the data Copilot and local agents use, recurring classification refresh and enhanced built-in sensitive information types follow in public preview from January 2027.", src:PVBLOG },
+  { t:"Semantic views in Fabric IQ", s:"preview", g:"Context for AI", d:"Define business metrics, datasets and relationships once in an open YAML format next to your OneLake data, and reuse them across BI and AI tools. Publishing one creates a read-only Direct Lake semantic model.", src:"https://learn.microsoft.com/fabric/fundamentals/semantic-views-overview" },
+  { t:"Native OneLake storage for Azure Databricks", s:"preview", g:"Interoperability", d:"Unity Catalog managed data can be stored directly in OneLake, with OneLake security on by default, so Databricks and Fabric share one copy.", src:"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/use-onelake-as-native-storage-for-azure-databricks/5377939" },
+  { t:"Advanced NL2SQL in Fabric data agents", s:"ga", g:"Context for AI", d:"Multi-step reasoning is now the default for text-to-SQL in standard-runtime data agents. Microsoft reports accuracy rising from 78.8% to 90.9% on its benchmark.", src:"https://learn.microsoft.com/fabric/data-science/data-agent-sql-sources" },
+  { t:"Fabric capability in Microsoft 365 Copilot Agent Builder", s:"ga", g:"Context for AI", d:"Makers add a Fabric capability so custom agents answer from Power BI reports and semantic models, under each user's existing permissions.", src:"https://learn.microsoft.com/fabric/iq/connectors/agent-builder-overview" },
+  { t:"Faster SQL analytics endpoint sync", s:"ga", g:"Performance", d:"A re-architected metadata sync with on-query refresh cuts the delay between a lakehouse write and the SQL endpoint seeing it from minutes to seconds. Generally available for new workspaces; existing endpoints upgrade in preview.", src:"https://learn.microsoft.com/fabric/data-engineering/sql-analytics-endpoint-metadata-sync" },
+  { t:"Workspace-level surge protection", s:"ga", g:"Pricing", d:"Capacity admins can cap or block a single workspace's runaway compute use while exempting critical workspaces.", src:"https://learn.microsoft.com/fabric/enterprise/surge-protection" },
+  { t:"Block and unblock Fabric apps", s:"preview", g:"Apps on data", d:"A new Apps view in the OneLake catalog Govern tab lists every Fabric app in the tenant and lets admins temporarily block one if a concern is found.", src:"https://learn.microsoft.com/fabric/governance/block-unblock-fabric-apps" }
 ];
 /* Shipped in the months before Ignite and worth knowing. */
 const RECENT = [
   ["Iceberg writes through the OneLake Iceberg REST Catalog","ga","Nov 2026","PyIceberg, Snowflake or DuckDB can create and write native Iceberg tables in OneLake."],
   ["Table and column descriptions and tags in table APIs","preview","Nov 2026","Richer metadata for catalogs, apps and agents."],
+  ["Native Iceberg writes","ga","Nov 2026","Clients that speak the Iceberg REST Catalog API can create native Iceberg tables, commit snapshots and get short-lived storage credentials."],
   ["OneLake catalog Govern experience","ga","Oct 2026","Governance health, recommendations and actions across tenant, domains and workspaces. Policies are in preview."],
   ["Google BigQuery mirroring","ga","Sep 2026","Continuous Delta copy of BigQuery in OneLake."],
-  ["Snowflake security role replication","preview","Sep 2026","Bring Snowflake roles and permissions into OneLake security when mirroring."],
   ["Dynamics 365 Business Central mirroring","preview","Sep 2026","Selected Business Central tables in OneLake."],
-  ["AWS Glue and Google Lakehouse Runtime Catalog","preview","Sep 2026","Federate external Iceberg catalogs into Fabric."],
+  ["Google Lakehouse Runtime Catalog","preview","Sep 2026","Federate an external Iceberg catalog into Fabric."],
+  ["AWS Glue catalog","preview","Jul 2026","Federate AWS Glue tables into Fabric as read-only OneLake data."],
   ["OneLake security","ga","May 2026","Row, column, table and folder security defined once and enforced across Fabric engines."]
 ];
 
@@ -472,14 +480,14 @@ const SHARING = [
 ];
 
 const AITABLE = [
-  ["Fabric data agents","Conversational Q&amp;A over lakehouses, warehouses, semantic models, KQL, mirrored databases and ontologies; use from Copilot Studio, Foundry and Microsoft 365 Copilot. Needs F2 or higher, or P1 or higher with Fabric enabled.","ga"],
+  ["Fabric data agents","Conversational Q&amp;A over lakehouses, warehouses, semantic models, KQL, mirrored databases and ontologies. Generally available, and usable from Microsoft 365 Copilot; consuming them from Copilot Studio or Microsoft Foundry is still in preview. Needs F2 or higher, or P1 or higher with Fabric enabled.","ga"],
   ["Fabric IQ","Business context for AI: data in OneLake, semantic models and ontologies, so agents reason over meaning, not just rows.","preview"],
   ["Fabric IQ ontology","A model of your business (entities, relationships, rules, metrics) bound to data where it lives, so agents share one vocabulary.","preview"],
   ["Fabric IQ MCP server","Semantic models for any MCP-compatible agent.","ga"],
   ["Local Fabric MCP server","Developer tools, including OneLake operations, from VS Code and other MCP clients.","ga"],
   ["Hosted OneLake MCP server","Browse OneLake files and table metadata from agents.","preview"],
   ["Table Read API","Rows as Apache Arrow from a consistent snapshot, with OneLake security enforced for the caller. Built for apps and agents.","preview"],
-  ["AI functions","Summarize, classify, translate and extract with one line in pandas, PySpark or T-SQL.","ga"],
+  ["AI functions","Summarize, classify, translate and extract with one line in pandas or PySpark (generally available) or in T-SQL (preview).","ga"],
   ["AI shortcut transformations","Enrich text files automatically as they land.","preview"]
 ];
 
@@ -488,7 +496,7 @@ const SOURCES = [
   ["Iceberg in OneLake","iceberg"],["OneLake table APIs","tableApis"],["ADLS and Blob API access","access"],["V-Order","vorder"],
   ["OneLake security","security"],["Data access control model","accessModel"],["SQL analytics endpoint and OneLake security","sqlModes"],
   ["Direct Lake security","directLakeSec"],["Outbound access protection","oap"],["Trusted workspace access","trusted"],["Customer-managed keys","cmk"],
-  ["OneLake catalog","catalog"],["Microsoft Purview and Fabric","purview"],["From Purview Data Governance to the OneLake catalog",GOVBLOG],["OneLake diagnostics","diagnostics"],["External data sharing","extShare"],
+  ["OneLake catalog","catalog"],["Microsoft Purview and Fabric","purview"],["From Purview Data Governance to the OneLake catalog",GOVBLOG],["Purview data governance retirement","https://learn.microsoft.com/purview/data-governance-purview-portal"],["OneLake diagnostics","diagnostics"],["External data sharing","extShare"],
   ["Fabric data agents","dataAgent"],["Fabric IQ","fabricIq"],["Ontology in Fabric IQ","ontology"],["AI functions","aiFunctions"],["OneLake consumption","consumption"],
   ["Storage tiers","tiers"],["Disaster recovery and soft delete","dr"],["Eventhouse OneLake availability","eventhouse"],["Warehouse and SQL connectivity (TDS)","tds"],
   ["Materialized lake views","mlv"],["Snowflake database item","snowflakeDb"],["Snowflake mirroring","snowflakeMirror"],["Azure Databricks and OneLake","databricks"],
@@ -507,7 +515,7 @@ const FAQ = [
  { t:"ingest", p:"A E", s:"ga", q:"What is a shortcut?", a:"A pointer, like a symbolic link, from a lakehouse or KQL database to data somewhere else. Nothing is copied; engines read it as if it were local. Internal shortcuts point to other OneLake items (even in other tenants); external ones point to other storage.", l:"shortcuts" },
  { t:"ingest", p:"A E", s:"ga", q:"Which sources can we shortcut to?", a:"Amazon S3, S3-compatible storage (cloud or on-premises), ADLS Gen2, Azure Blob, Google Cloud Storage, Dataverse, OneDrive and SharePoint, Iceberg tables and other OneLake items. Salesforce Data 360 is in preview. On-premises S3-compatible storage goes through the data gateway.", l:"shortcuts" },
  { t:"ingest", p:"A E", s:"", q:"Shortcut or mirroring: which one?", a:"Shortcut when the data is already files or open tables in storage: read it in place, no copy. Mirroring when the source is a database or catalog and you want a continuously updated Delta copy with no pipeline. Pipelines or copy jobs when you need heavy reshaping or there's no connector.", l:"mirroring" },
- { t:"ingest", p:"A E", s:"ga", q:"Which databases can be mirrored?", a:"Generally available: Azure SQL Database and Managed Instance, SQL Server 2016 to 2025, Cosmos DB (NoSQL), PostgreSQL flexible server, Oracle, Snowflake, Google BigQuery, SAP Datasphere, Azure Databricks Unity Catalog (metadata), Fabric SQL database and open mirroring. In preview: Azure Database for MySQL, Dremio, SharePoint lists, AWS Glue, Google Lakehouse Runtime Catalog, Azure Monitor and Dynamics 365 Business Central.", l:"mirroring" },
+ { t:"ingest", p:"A E", s:"ga", q:"Which databases can be mirrored?", a:"Generally available: Azure SQL Database and Managed Instance, SQL Server 2016 to 2025 (2016 to 2022 through the data gateway, 2025 through Azure Arc), Cosmos DB (NoSQL), PostgreSQL flexible server, Oracle, Snowflake, Google BigQuery, SAP Datasphere, Azure Databricks Unity Catalog (metadata), Fabric SQL database and open mirroring. In preview: Azure Database for MySQL, Dremio, SharePoint lists, AWS Glue, Google Lakehouse Runtime Catalog, Azure Monitor and Dynamics 365 Business Central.", l:"mirroring" },
  { t:"ingest", p:"L A", s:"ga", q:"Is mirroring free?", a:"Replication compute is free, and each purchased capacity unit (CU) includes 1 TB of mirroring storage, so an F64 includes 64 TB. You pay for storage above that, for the capacity used to query the data, and for paid add-ons such as change data feed and Snowflake mirrored views.", l:"mirrorCost" },
  { t:"ingest", p:"A E B", s:"ga", q:"How fresh is mirrored data?", a:"Database mirroring can publish changes as often as every 15 seconds, backing off when the source is quiet. Catalog mirroring (for example Unity Catalog) syncs metadata only and reads data in place, so it reflects changes in seconds to minutes.", l:"mirroring" },
  { t:"ingest", p:"E", s:"ga", q:"What are shortcut transformations?", a:"Shortcuts that keep a converted copy in sync: CSV, Parquet and JSON to Delta are generally available, Excel to Delta is in preview, and AI transformations on text (summary, translation, sentiment, PII and entity detection) are in preview.", l:"transform" },
@@ -522,7 +530,7 @@ const FAQ = [
  { t:"formats", p:"E B", s:"ga", q:"What is V-Order, and do we need it?", a:"A write-time Parquet layout optimization that makes Power BI, SQL and Direct Lake reads faster; files stay standard Parquet. It's always on for Warehouse, but off by default for Spark in new workspaces to favor write-heavy pipelines. Turn it on for tables that serve BI.", l:"vorder" },
  { t:"formats", p:"B A", s:"ga", q:"Can Tableau, Qlik or other SQL tools connect?", a:"Yes. The SQL analytics endpoint and Warehouse expose a TDS endpoint (the SQL Server protocol) with Microsoft Entra authentication, so SQL clients and BI tools connect as they would to SQL Server.", l:"tds" },
  { t:"formats", p:"E", s:"", q:"Can we use DuckDB, Polars or other open-source engines?", a:"Engines that read Delta or Iceberg over the ADLS APIs or the Iceberg REST Catalog work through these open interfaces. Check the engine's own documentation for authentication with Microsoft Entra ID.", l:"iceberg" },
- { t:"interop", p:"L A", s:"ga", q:"How does Snowflake work with OneLake?", a:"Three ways: Snowflake can store its Iceberg tables directly in OneLake so both platforms share one copy; Fabric can mirror Snowflake into Delta, optionally with Snowflake security roles (preview); and Snowflake can read Fabric tables through catalog-linked databases.", l:"snowflakeDb" },
+ { t:"interop", p:"L A", s:"ga", q:"How does Snowflake work with OneLake?", a:"Three ways: Snowflake can store its Iceberg tables directly in OneLake so both platforms share one copy; Fabric can mirror Snowflake into Delta (re-create any granular Snowflake security in Fabric, because it isn't carried over); and Snowflake can read Fabric tables through catalog-linked databases.", l:"snowflakeDb" },
  { t:"interop", p:"L A", s:"", q:"How does Azure Databricks work with OneLake?", a:"Databricks reads and writes OneLake over ABFS; Fabric can mirror a Unity Catalog (metadata only, generally available); Unity Catalog can federate queries to OneLake (preview); and OneLake can sit behind a Unity Catalog external location (preview). Unity Catalog stays the security authority for its tables.", l:"databricks" },
  { t:"interop", p:"B", s:"ga", q:"How does Power BI use OneLake?", a:"Direct Lake semantic models read Delta tables straight from OneLake, so reports are fast without importing or scheduling refreshes. Direct Lake on OneLake also enforces OneLake security.", l:"directLake" },
  { t:"security", p:"S A", s:"ga", q:"How do workspace roles and OneLake security relate?", a:"Workspace roles are the control plane: who can manage, edit and share items. OneLake security roles are the data plane: which tables, folders, rows and columns someone can read. Admins, Members and Contributors bypass OneLake data roles; Viewers and people with item access see only what the roles grant.", l:"accessModel" },
@@ -552,7 +560,7 @@ const FAQ = [
  { t:"ai", p:"A E", s:"preview", q:"Does an ontology copy our data?", a:"No. It's a virtual context layer. Bindings point to lakehouses, eventhouses, warehouses, SQL and mirrored databases, semantic models, shortcuts and views, and consuming experiences query the bound source live.", l:"ontology" },
  { t:"ai", p:"L A", s:"preview", q:"How do agents use an ontology?", a:"Agents ground their answers in your governed entities, relationships, rules and metrics instead of raw table schemas. The ontology agent helps generate definitions and bindings, answers business questions and proposes changes for you to review. At Ignite 2026, ontologies also came to GitHub Copilot and to IQ sharing, both in preview.", l:"ontology" },
  { t:"ai", p:"A E", s:"ga", q:"When do we need Graph in Fabric?", a:"Only when the path between things matters: multi-hop traversal, dependency analysis, reachability or shortest-path questions. Graph is an optional execution layer for an ontology; routine lookups, aggregations and metrics don't need it.", l:"ontology" },
- { t:"ai", p:"E", s:"ga", q:"Can we run AI over our tables?", a:"Yes. AI functions such as summarize, classify, translate and extract run with one line in pandas, PySpark or T-SQL. They consume capacity, so start with a sample.", l:"aiFunctions" },
+ { t:"ai", p:"E", s:"ga", q:"Can we run AI over our tables?", a:"Yes. AI functions such as summarize, classify, translate and extract run with one line in pandas or PySpark, which are generally available, or in T-SQL, which is in preview. They consume capacity, so start with a sample.", l:"aiFunctions" },
  { t:"cost", p:"L A", s:"ga", q:"How is OneLake billed?", a:"Storage is billed per GB per month, separately from capacity, with hot, cool and cold tiers. Reads, writes and listing through any engine consume capacity units (CUs) on the capacity doing the work. Use the estimator in the Cost tab for a quick number.", l:"consumption" },
  { t:"cost", p:"A", s:"ga", q:"Who pays for a shortcut read?", a:"OneLake to OneLake: the capacity doing the read pays the transaction CUs, and the source keeps paying for storage. Shortcuts to S3, ADLS or other external storage: Fabric charges no CUs for the read, and the storage provider bills its own transaction costs.", l:"consumption" },
  { t:"cost", p:"L A", s:"ga", q:"Can we lower storage costs?", a:"Yes. Lifecycle policies move data to cool (30-day minimum) or cold (90-day minimum) tiers, and item-size reporting shows where storage goes, including soft-deleted data.", l:"tiers" },
@@ -564,7 +572,7 @@ const FAQ = [
 const TOUGH = [
  { q:"Isn't this just lock-in to Microsoft?", a:"The data is Delta and Iceberg in ADLS-compatible storage, with open APIs and an Iceberg REST Catalog. Snowflake, Databricks, Spark and open-source engines can read it, and several can write it. What's Microsoft-specific is the managed service and the security layer on top, not the data." },
  { q:"We're a Databricks shop.", a:"Keep it. OneLake can be storage for Databricks, Fabric can mirror Unity Catalog, and Databricks can query OneLake. Use Fabric where it adds value, such as Power BI Direct Lake, Microsoft 365 integration and agents, on the same data. Unity Catalog stays the security authority for its tables." },
- { q:"We're a Snowflake shop.", a:"Snowflake can store its Iceberg tables in OneLake, so both platforms share one copy; Fabric can also mirror Snowflake and its security roles, and Snowflake can read Fabric data. Snowflake stays your engine; OneLake becomes the common, governed foundation." },
+ { q:"We're a Snowflake shop.", a:"Snowflake can store its Iceberg tables in OneLake, so both platforms share one copy; Fabric can also mirror Snowflake into Delta (granular Snowflake security isn't carried over, so re-create it in Fabric), and Snowflake can read Fabric data. Snowflake stays your engine; OneLake becomes the common, governed foundation." },
  { q:"Fabric security sounds complicated.", a:"Separate the two planes. Workspace roles decide who manages items; OneLake security decides what data people see. For consistent row and column rules: define OneLake roles on Delta tables, edit DefaultReader, use the SQL endpoint in user's identity mode and Direct Lake on OneLake. Remember that Contributors and above bypass data roles." },
  { q:"Mirroring is supposed to be free, but capacity went up.", a:"Replication compute is free and storage is included up to 1 TB per CU, but change data feed and Snowflake mirrored views are paid add-ons, and queries on mirrored data use capacity as normal. The Capacity Metrics app shows usage per item." },
  { q:"Shortcuts are slow.", a:"Ask where the data is and how it's reached. Gateway-routed shortcuts depend on gateway sizing; turn on shortcut caching for S3, GCS and gateway sources; compact small files; and mirror or transform hot data into Delta." },
@@ -713,11 +721,11 @@ const GOVMAP = [
   ["Lineage and impact","Fabric lineage and impact analysis for supported items","Cross-system or column-level lineage may need another tool."],
   ["Governance health","Govern: Governance Insights and Recommended Actions","The day-to-day posture view for Fabric data."],
   ["Who can see what","Secure: workspace roles and OneLake security roles in one view","Audit and change access from one place."],
-  ["Central rules","Fabric Policies in the Policies center","Allow-list rules for external sharing, item creation and workspace settings. Included with Fabric. "+st("preview")],
-  ["Labels and sensitive data","Microsoft Purview Information Protection","Sensitivity labels on all Fabric items, kept on supported exports. Needs Purview licensing."],
-  ["Data loss prevention","Microsoft Purview DLP","Policies on structured data in lakehouses, warehouses, databases and semantic models. Needs Purview licensing."],
-  ["Audit, risk and compliance","Purview Audit and Insider Risk Management","Fabric activity in the Purview audit log; risk indicators for lakehouse and Power BI activity."],
-  ["AI and agent governance","Purview AI controls with OneLake security","Risk discovery in prompts and responses, audit, retention and eDiscovery for supported Fabric Copilots and agents."]
+  ["Central rules","Fabric Policies in the Policies center","Allow-list rules for external sharing, item creation and workspace settings, assigned at tenant or capacity scope (not by domain). Included with Fabric. "+st("preview")],
+  ["Labels and sensitive data","Microsoft Purview Information Protection","Sensitivity labels on all Fabric items, kept on supported exports, with downstream inheritance. Labels inherited from a data source currently apply to Power BI semantic models only. Needs Purview licensing."],
+  ["Data loss prevention","Microsoft Purview DLP","Policies on structured data in lakehouses, warehouses, KQL, mirrored, SQL and Cosmos DB databases, and semantic models. Needs Purview licensing."],
+  ["Audit, risk and compliance","Purview Audit and Insider Risk Management","Fabric activity in the Purview audit log; risk indicators for lakehouse and Power BI activity. Insider Risk uses pay-as-you-go billing."],
+  ["AI and agent governance","Purview AI controls with OneLake security","Purview covers prompts and responses for Copilot in Power BI. Other Copilot experiences in Fabric and the Fabric data agent are in preview, with audit, insider risk, retention and eDiscovery supported but not yet labels or DLP. New DLP for Copilot and local agents arrives in preview in January 2027."]
 ];
 function renderPurview(){
   let h = '<h2>Microsoft Purview and the OneLake catalog</h2><p class="sub">Governance is moving closer to the data. For Fabric data, the OneLake catalog is now the primary place to discover and govern, and Microsoft Purview continues as the security and compliance layer that protects, audits and monitors it.</p>';
@@ -725,10 +733,19 @@ function renderPurview(){
        '<div class="card pillar"><b class="big">OneLake security</b>Enforce access on the data itself: tables, rows and columns, the same in every engine '+st("ga")+'.</div>' +
        '<div class="card pillar"><b class="big">Microsoft Purview</b>Classify, protect, monitor and prove compliance: labels, DLP, audit, insider risk and AI protection.</div></div>';
   h += '<div class="card gap" style="border-left:5px solid var(--violet)"><h3>What\'s changing</h3><p>The older approach scanned metadata from many systems into a separate catalog of catalogs. The Fabric approach is lake-first: bring data into OneLake through shortcuts, mirroring or sharing, keep governance context next to the data, and show it where people already work. Using Purview doesn\'t change where Fabric governance lives; it adds protection, audit, risk and compliance on top, including needs that reach beyond Fabric.</p></div>';
+  h += '<h3 class="gap">The dates to plan around</h3><div class="grid2"><div class="card"><h3>Retiring: Purview data governance</h3><p>Microsoft Purview Unified Catalog and classic Purview data governance (formerly Azure Purview) are being retired together. New accounts can no longer be created, and existing capabilities stay in maintenance mode through <b>November 12, 2027</b>. Purview Data Map scans of Fabric keep working during that window. '+ext("https://learn.microsoft.com/purview/data-governance-purview-portal","Learn")+'</p></div>' +
+       '<div class="card"><h3>Not affected: Purview security and compliance</h3><p>Sensitivity labels, data loss prevention, Insider Risk Management, Audit, eDiscovery and Data Security Posture Management continue and keep getting investment. They sit on top of whatever holds the data, including OneLake. '+ext(GOVBLOG,"Microsoft transition guidance")+'</p></div></div>';
   h += '<h3 class="gap">Who does what today</h3><table class="t"><tr><th>Governance outcome</th><th>Where it lives</th><th>Good to know</th></tr>' + GOVMAP.map(r => '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join("") + '</table>';
+  h += '<h3 class="gap">If you use this in Purview today</h3><table class="t"><tr><th>In Purview Data Governance</th><th>In Fabric</th><th>Plan</th></tr>' +
+       [["Data products","Domains, endorsement and sharing cover the intent loosely","Redesign by outcome. There is no one-to-one feature."],
+        ["Business glossary and critical data elements","Not shipped in the OneLake catalog yet; Microsoft lists richer glossaries as future investment","Coexist, or bridge with a partner, until it ships"],
+        ["Data quality","Governance Health shows posture, not rules or profiling; materialized lake view constraints cover pipeline checks (PySpark authoring in preview)","Coexist while Purview data quality remains in maintenance"],
+        ["Scans of sources outside Fabric","Federate external catalogs into OneLake (Iceberg REST) or connect data with shortcuts and mirroring","Bridge, or redesign around connecting rather than scanning"],
+        ["Lineage","Fabric lineage and impact analysis for supported items","Move for Fabric items; cross-system lineage may need another tool"]]
+       .map(r => '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join("") + '</table>';
   h += '<div class="grid2 gap"><div class="watch"><h4>Not one-to-one yet</h4><ul class="tight"><li>Scanning metadata from sources outside Fabric (connecting data isn\'t the same as scanning it).</li><li>Business glossary and critical data element depth.</li><li>Data quality rules, profiling and scoring workflows.</li><li>Broad, universal policy coverage.</li><li>Purview\'s live view of Fabric workspaces is in preview; validate it if Fabric metadata must land in Purview.</li></ul></div>' +
        '<div class="card"><h3>Moving from Purview Data Governance</h3><ol class="steps"><li><b>Inventory</b> sources, scans, domains, owners, glossary terms, lineage, quality rules, policies and reports.</li><li><b>Classify</b> each need: move now, coexist for a while, bridge with a process or partner, or redesign.</li><li><b>Design</b> domains, workspaces, owners, who can certify, tags, OneLake roles and the handoff to Purview.</li><li><b>Pilot</b> one domain end to end, including a user who should be denied.</li><li><b>Migrate in waves</b> and retire a Purview dependency only when it passes your acceptance criteria.</li></ol></div></div>';
-  h += '<p class="count gap">Sources: <a href="'+GOVBLOG+'" target="_blank" rel="noopener">From Purview Data Governance to the Fabric OneLake catalog</a> (Microsoft Community Hub, Nov 16, 2026) · '+ext("catalog","OneLake catalog")+' · '+ext("purview","Microsoft Purview and Fabric")+'</p>';
+  h += '<p class="count gap">Sources: <a href="'+GOVBLOG+'" target="_blank" rel="noopener">From Purview Data Governance to the Fabric OneLake catalog</a> (Microsoft Community Hub, Nov 16, 2026) · '+ext("catalog","OneLake catalog")+' · '+ext("purview","Microsoft Purview and Fabric")+' · <a href="../fabric-purview-governance/">Fabric and Purview data governance guide</a></p>';
   $("p-purview").innerHTML = h;
 }
 
@@ -751,7 +768,7 @@ function renderSharing(){
 }
 
 /* ---------- Cost ---------- */
-const SKUS = [2,4,8,16,32,64,128,256,512,1024,2048];
+const SKUS = [2,4,8,16,32,64,128,256,512,1024,2048,4096,8192];
 function renderCost(){
   let h = '<h2>Cost and reliability</h2><p class="sub">Storage and compute are billed separately. Prices below are Azure list prices for East US in US dollars, as of '+CHECKED+'. Your region, currency and agreement change them. '+ext("pricing","Official pricing page")+'</p>';
   h += '<div class="grid2"><div class="card"><h3>How billing works</h3><ul class="tight">' +
@@ -792,10 +809,10 @@ function renderCost(){
 let IGROUP = "all";
 function renderIgnite(){
   const groups = ["all"].concat([...new Set(IGNITE.map(x => x.g))]);
-  let h = '<h2>New at Microsoft Ignite 2026</h2><p class="sub">Announced on November 17, 2026 in official Microsoft posts. Statuses are as announced; check Microsoft Learn before planning production. The full OneLake announcement post: <a href="https://aka.ms/OneLakeIgnite26" target="_blank" rel="noopener">aka.ms/OneLakeIgnite26</a>.</p>';
+  let h = '<h2>New at Microsoft Ignite 2026, and since</h2><p class="sub">Announced at Ignite on November 17, 2026 and shipped through November 30, 2026, from official Microsoft posts and Learn. Statuses are as announced; check Microsoft Learn before planning production. The full OneLake announcement post: <a href="https://aka.ms/OneLakeIgnite26" target="_blank" rel="noopener">aka.ms/OneLakeIgnite26</a>.</p>';
   h += '<div class="filters">' + groups.map(g => '<button class="fbtn '+(IGROUP===g?"on":"")+'" data-g="'+g+'">'+(g==="all"?"All":g)+'</button>').join("") + '</div>';
   h += '<div class="news">' + IGNITE.filter(x => IGROUP==="all" || x.g===IGROUP).map(x => '<div class="card"><h3>'+x.t+' '+st(x.s)+'</h3>'+x.d+'<p class="meta">'+x.g+' · <a href="'+x.src+'" target="_blank" rel="noopener">Source</a></p></div>').join("") + '</div>';
-  h += '<h3 class="gap">Shipped in the months before Ignite</h3><table class="t"><tr><th>Capability</th><th>Status</th><th>When</th><th>Why it matters</th></tr>' + RECENT.map(r => '<tr><td>'+r[0]+'</td><td>'+st(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("") + '</table>';
+  h += '<h3 class="gap">Shipped in the months around Ignite</h3><table class="t"><tr><th>Capability</th><th>Status</th><th>When</th><th>Why it matters</th></tr>' + RECENT.map(r => '<tr><td>'+r[0]+'</td><td>'+st(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("") + '</table>';
   $("p-ignite").innerHTML = h;
   document.querySelectorAll("#p-ignite [data-g]").forEach(b => b.onclick = () => { IGROUP = b.dataset.g; renderIgnite(); });
 }
